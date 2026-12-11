@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>audio player | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico">
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+    <!-- Style -->
+    <link rel="stylesheet" type="text/css" href="./player.css"/>
+    <!-- Script -->
+    <script defer src="./player.js" ></script>
+  </head>
+
+  <body>
+
+    <audio id="sound" preload="metadata"></audio>
+
+    <wc-player>
+      <div id="LEFT">
+        <h2 id="trackDesc"></h2>
+        <input
+          id="timeLine"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="timeline"
+        />
+        <div id="transport">
+          <button id="playerButton" type="button">
+            <svg
+              id="playButton"
+              width="40pt"
+              height="40pt"
+              viewBox="0 0 40 40"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              style="stroke:none;"
+            >
+              <path d="M 34,20 12,8 V 32 Z" />
+            </svg>
+            <svg
+              id="pauseButton"
+              class="NOPE"
+              width="40pt"
+              height="40pt"
+              viewBox="0 0 40 40"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+              style="fill:none;stroke-width:4pt;stroke-linecap:butt;"
+            >
+              <path d="M 15,8 V 32" />
+              <path d="M 25,32 V 8" />
+            </svg>
+          </button>
+          <p id="TC">
+            00:00 / 00:00
+          </p>
+          <button id="mute" type="button">
+            M
+          </button>
+        </div>
+      </div>
+      <div id="RIGHT">
+        <input
+          id="fader"
+          type="range"
+          min="-30"
+          max="0"
+          value="0"
+          step="1"
+          aria-label="fader"
+        />
+        <p id="dBlabel">
+          <span id="numDB">0</span>&nbsp;dB
+        </p>
+      </div>
+    </wc-player>
+
+  </body>
+</html>

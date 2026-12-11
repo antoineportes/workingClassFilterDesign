@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <head>
+    <title>V: Poles an zeroes (part A) | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- Style -->
+    <link
+      rel="preload"
+      href="../assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="../assets/css/main.css"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../assets/favicon/favicon.ico">
+    <link rel="icon" href="../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="../assets/javascript/layout.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      defer
+      src="../assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
+
+
+
+  <body>
+
+
+    <nav>
+
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="../"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
+        </button>
+        <menu>
+          <!-- I. Analytic signals, part A -->
+          <li>
+            <a
+              href="./01-analytic-signals_A.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals,
+              <small>part <wc-caps>a</wc-caps></small>
+            </a>
+          </li>
+          <!-- I. Analytic signals, part B -->
+          <li>
+            <a
+              href="./01-analytic-signals_B.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals,
+              <small>part <wc-caps>b</wc-caps></small>
+            </a>
+          </li>
+          <!-- I. Analytic signals, part C -->
+          <li>
+            <a
+              href="./01-analytic-signals_C.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals,
+              <small>part <wc-caps>c</wc-caps></small>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <a
+              href="./02-RC.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </a>
+          </li>
+          <!-- III. = I + II -->
+          <li class="chapTop">
+            <a
+              href="./03-equals-one-plus-two.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $ <wc-caps>ii</wc-caps>
+            </a>
+          </li>
+          <!-- IV. Bode plots, part A -->
+          <li class="chapTop">
+            <a
+              href="./04-bode-plots_A.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots,
+              <small>part <wc-caps>a</wc-caps></small>
+            </a>
+          </li>
+          <!-- IV. Bode plots, part B -->
+          <li>
+            <a
+              href="./04-bode-plots_B.html"
+              rel="prev"
+            >
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots,
+              <small>part <wc-caps>b</wc-caps></small>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes, part A -->
+          <li class="chapTop">
+            <a
+              href="./05-poles-and-zeroes_A.html"
+              class="current"
+            >
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes,
+              <small>part <wc-caps>a</wc-caps></small>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes, part B -->
+          <li>
+            <a
+              href="./05-poles-and-zeroes_B.html"
+              rel="next"
+            >
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes,
+              <small>part <wc-caps>b</wc-caps></small>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes, part A -->
+          <li class="chapTop">
+            <a
+              href="./06-ones-and-zeroes_A.html"
+              rel="next"
+            >
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes,
+              <small>part  <wc-caps>a</wc-caps></small>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes, part B -->
+          <li>
+            <a
+              href="./06-ones-and-zeroes_B.html"
+              rel="next"
+            >
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes,
+              <small>part  <wc-caps>b</wc-caps></small>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes, part C -->
+          <li>
+            <a
+              href="./06-ones-and-zeroes_C.html"
+              rel="next"
+            >
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes,
+              <small>part  <wc-caps>b</wc-caps></small>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <a
+              href="./07-stephen-butterworth.html"
+              rel="next"
+            >
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </a>
+          </li>
+        </menu>
+      </div>
+
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
+
+
+
+    <!--  ======  ..C..O..S..M..I..C.. ..W..R..A..P..  ======  -->
+    <wc-cosmic-wrap style="--sectionOffset: 0">
+
+
+      <!-- ==== .L.E.F.T. .P.A.N.E.L. ==== -->
+      <aside>
+        <!-- Side-bar header -->
+        <header>
+          <!-- chapter title -->
+          <h2>
+            <em>Chapter V</em>
+            <br/>
+            Poles and zeroes
+            <br/>
+            <small>part <wc-caps>a</wc-caps></small>
+          </h2>
+          <!-- arrow -->
+          <button onclick="toggleSidebar()" title="(collapse side bar)">
+            <span>&xlarr;</span>
+          </button>
+        </header>
+        <details id="OG">
+          <summary>ASCII version</summary>
+          <menu>
+            <li>
+              <a
+                title="GitHub | antoineportes / Working-class-filter-design / Chapter 05: Poles and zeroes, part A"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 05_ Poles and zeroes, part A"
+              >view on GitHub</a>
+            </li>
+            <li>
+              <a
+                title="(new tab, just in case)
+(( right click, save as... for direct download ))"
+                target="_blank"
+                rel="noopener"
+                href="https://raw.githubusercontent.com/antoineportes/Working-class-filter-design/refs/heads/main/Chapter 05_ Poles and zeroes, part A"
+              >download raw text</a>
+            </li>
+          </menu>
+        </details>
+        <!-- Sections list -->
+        <nav>
+          <ul>
+            <!-- top -->
+            <li>
+              <a href="#top">
+                &uparrow; (Top)
+              </a>
+            </li>
+            <!-- #01  Polynomials: game rules -->
+            <li>
+              <a
+                href="#01"
+                data-target="01"
+                title="Polynomials: game rules"
+              >
+                Polynomials: game rules
+              </a>
+            </li>
+            <!-- #02  καὶ βασίλευε  —  divide & impera -->
+            <li>
+              <a
+                href="#02"
+                data-target="02"
+                title="καὶ βασίλευε  —  divide & impera"
+              >
+                <wc-greek>καὶ βασίλευε</wc-greek> &nbsp;—&nbsp; divide & impera
+              </a>
+            </li>
+            <!-- #03  Polynomials: game rules -->
+            <li>
+              <a
+                href="#03"
+                data-target="03"
+                title="Three theorems (but who's counting?)"
+              >
+                Three theorems (but who's counting?)
+              </a>
+            </li>
+            <!-- #04  Polynomials: game rules -->
+            <li>
+              <a
+                href="#04"
+                data-target="04"
+                title="Polypolynomials"
+              >
+                Polypolynomials
+              </a>
+            </li>
+            <!-- #05  Polynomials: game rules -->
+            <li>
+              <a
+                href="#05"
+                data-target="05"
+                title="I thought this was gonna be a book about filters..."
+              >
+                I thought this was gonna be a book about filters...
+              </a>
+            </li>
+            <!-- #APPENDIX:  Polynomials: game rules -->
+            <li>
+              <a
+                href="#APPENDIX"
+                data-target="APPENDIX"
+                title="Infinitic"
+              >
+                Infinitic
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="handle"></div>
+      </aside>
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <main>
+
+
+        <!-- == CHAPTER == -->
+        <wc-chapter id="top">
+          <!-- = Chapter title = -->
+          <h2>
+            <em>Chapter V</em>:
+            Poles and zeroes
+            <br/>
+            <small>part <wc-caps>a</wc-caps></small>
+          </h2>
+
+
+          <!-- section #01 -->
+          <section id="01">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Je t'inventerai des mots insensés que tu comprendras</q>
+                <footer>
+                  — Jacques Brel
+                  (<cite>Ne me quitte pas</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Polynomials: game rules
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy. $ +\pi$?
+            </wc-ppp>
+
+            <wc-ppp>
+              <wc-math class="Z s">
+                $$
+                  \frac{
+                    \text{This is a test...}
+                  }{
+                    \mathtt{... it doesn't have to make any sense}
+                  }
+                  \,+\,
+                  {\LARGE\int}\limits_{\text{up}}^{\mathtt{down}} 42 d\Omega
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \mathtt{test}^{\mathtt{to_the test}}
+                $$
+              </wc-math>
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #01 -->
+
+
+          <!-- section #02 -->
+          <section id="02">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>If the kids are united, they will never be divided.</q>
+                <footer>
+                  — Sham <wc-caps>69</wc-caps>
+                  (<cite>If the kids are united</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              <wc-greek>καὶ βασίλευε</wc-greek> &nbsp;—&nbsp; divide & impera
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #02 -->
+
+
+          <!-- section #03 -->
+          <section id="03">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Well it's a-<wc-caps>1</wc-caps> for the money,
+                <br/>
+                <wc-caps>2</wc-caps> for the show,
+                <br/>
+                <wc-caps>3</wc-caps> to get a-ready now: go cat go!</q>
+                <footer>
+                  — Carl Perkins
+                  (<cite>Blue Suede Shoes</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Three theorems (but who's counting?)
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #03 -->
+
+
+          <!-- section #04 -->
+          <section id="04">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Polly says her back hurts
+                <br/>
+                She's just as bored as me</q>
+                <footer>
+                  — Kurt Cobain
+                  (<cite>Polly</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Polypolynomials
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #04 -->
+
+
+          <!-- section #05 -->
+          <section id="05">
+            <!-- section title -->
+            <h3>
+              I thought this was gonna be a book about filters...
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #05 -->
+
+
+          <!-- APPENDIX -->
+          <section id="APPENDIX">
+            <!-- section title -->
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Who's that kid in the back of the room?
+                <br/>
+                [...]
+                <br/>
+                Where did he get that crazy smile?
+                <br/>
+                Where did he get that crazy smile?
+                <br/>
+                [...]
+                <br/>
+                He's talking to himself again</q>
+                <footer>
+                  — Jello Biafra
+                  (<cite>Insight</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <h3>
+              Infinitic
+            </h3>
+
+            <wc-ppp>
+              <p>
+                Arithmetic on polynomials is unavoidable in filter theory.
+              </p>
+              <p class="n">
+                Calculus on polynomials is really just for fun.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Then we need a fun notation system for differentiation...
+              </p>
+              <p class="n">
+                Right now:
+              </p>
+              <dl class="y">
+                <dt>
+                  first derivative:
+                </dt>
+                <dd>
+                  $ df/dx \:=\: f'(x) $
+                </dd>
+                <dt>
+                  second derivative:
+                </dt>
+                <dd>
+                  $ d^2\!f/(dx)^2 \:=\: f''(x) $
+                </dd>
+                <dt>
+                  third derivative:
+                </dt>
+                <dd>
+                  $ d^3\!f/(dx)^3 \:=\: f'''(x) $
+                </dd>
+              </dl>
+              <p>
+                Ok, but, $ n $<sup>th</sup> derivative?
+              </p>
+              <p class="zz">
+                Lagrange $ \to $ game over.
+              </p>
+              <p>
+                Leibniz: $ \; d^n\!f/(dx)^n \; $ ... no fun.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Let's reissue the analogue warmth of vintage operational calculus.
+              </p>
+              <p class="n">
+                Heaviside's not dead:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p \;=\; d/dx
+                  \quad\implies\quad
+                  p^n f(x) \;=\; d^n\!f/(dx)^n
+                $$
+              </wc-math>
+              <p>
+                Ok.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                A polynomial is a sum of functions;
+                <br/>
+                each of which is a constant factor times a function;
+                <br/>
+                which is an integer-power exponentiation.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <h4>
+                Power rule
+              </h4>
+              <p class="n">
+                (Assuming: $ n $ and $ k $ are integers,
+                $ \; n \,\ge\, 0 \; $, $ \; 0 \,\le\, k \,\le\, n \; $.)
+              </p>
+              <!-- p^1 -->
+              <wc-math class="Z s">
+                $$
+                  px^n \;=\; nx^{n-1}
+                $$
+              </wc-math>
+              <!-- p^2 -->
+              <wc-math class="N x s">
+                $$
+                  \implies\quad p^2x^n
+                  \;=\;
+                  p\left( nx^{n-1} \right) \;=\; np\left( x^{n-1} \right)
+                  \;=\;
+                  n(n-1)x^{n-2}
+                $$
+              </wc-math>
+              <wc-math class="x s S">
+                $$
+                  \hphantom{ \implies\quad p^2x^n }
+                  \;=\;
+                  \frac{n!}{ (n-2)! } x^{n-2}
+                $$
+              </wc-math>
+              <!-- p^3 -->
+              <wc-math class="N x s">
+                $$
+                  \implies\quad p^3x^n
+                  \;=\;
+                  p\left(
+                    \frac{n!}{ (n-2)! } x^{n-2}
+                  \right)
+                  \;=\;
+                  \frac{n!}{ (n-2)! } px^{n-2}
+                $$
+              </wc-math>
+              <wc-math class="x s S">
+                $$
+                  \hphantom{ \implies\quad p^3x^n }
+                  \;=\;
+                  \frac{n!}{ (n-2)! } (n-2)! x^{n-3}
+                  \;=\;
+                  \frac{n!}{ (n-3)! } x^{n-3}
+                $$
+              </wc-math>
+              <wc-math class="x">
+                $$
+                  \cdots\!\cdots
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \implies\quad
+                  p^k x^n
+                  \;=\;
+                  \frac{n!}{ (n-k)! } x^{n-k}
+                  \;=\;
+                  \binom{n}{k} k! \, x^{n-k}
+                $$
+              </wc-math>
+              <p>
+                At $ \; k \,=\, n \; $:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \frac{n!}{ (n-n)! } x^{n-n} \;=\; n!
+                $$
+              </wc-math>
+              <p>
+                is a constant.
+              </p>
+              <p class="n">
+                So at $ \; k \,\gt\, n \; $:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k x^k \;=\; 0
+                $$
+              </wc-math>
+              <p>
+                Ok.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <h4>
+                Constant factor rule
+              </h4>
+              <p class="n">
+                (Assuming adequate requirements, see power rule.)
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k (\, a_n x^n \,)
+                  \;=\;
+                  a_n p^k x^n
+                  \;=\;
+                  a_n \frac{n!}{ (n-k)! } x^{n-k}
+                $$
+              </wc-math>
+              <p>
+                At $ \; k \,=\, n \; $:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  a_n \frac{n!}{ (n-n)! } x^{n-n} \;=\; a_n \!\cdot n!
+                $$
+              </wc-math>
+              <p>
+                is a constant.
+              </p>
+              <p class="n">
+                So at $ \; k \,\gt\, n \; $:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k (\, a_n x^n \,) \;=\; 0
+                $$
+              </wc-math>
+              <p>
+                Ok.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <h4>
+                Sum rule
+              </h4>
+              <p class="n">
+                (Assuming $ \, k \,\le\, N \; $.)
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k \sum_{n=0}^N a_n x^n \;=\; \sum_{n=0}^N a_n p^k x^n
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\; \sum_{n=0}^N a_n
+                  \frac{n!}{
+                    \Bigl(\,
+                      n \,-\, \min( k \,\mathrel{,}\, n )
+                    \,\Bigr)\Large{!}
+                  }
+                  x^{n-k} \!\cdot\!
+                  \max\!\Bigl(\,
+                    0 \,\mathrel{,}\, \sgn(n-k+1)
+                  \,\Bigr)
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\; \sum_{n=k}^N a_n \frac{n!}{ (n-k)! } x^{n-k}
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\; \sum_{n=0}^{N-k} a_{(n+k)} \frac{ (n+k)! }{n!} x^n
+                $$
+              </wc-math>
+              <p>
+                At $ \; k \,\gt\, N \; $,
+                empty sum returns zero — as it should.
+              </p>
+              <p class="n">
+                Ok.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Now let:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  P_N(x) \;=\; \sum_{n=0}^N a_n x^n
+                $$
+              </wc-math>
+              <p>
+                be a real polynomial of order $ N $.
+              </p>
+              <p class="n">
+                Its constant term is:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  P_N(0) \;=\; a_0
+                $$
+              </wc-math>
+              <p>
+                its first derivative:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  pP_N(x) \;=\; \sum_{n=0}^{N-1} a_{(n+1)}
+                  \frac{ (n+1)! }{n!} x^n
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \implies\quad
+                  \bigl(\,
+                    pP_N
+                  \,\bigr)(0)
+                  \;=\;
+                  a_1(1!/0!) \;=\; a_1
+                $$
+              </wc-math>
+              <p>
+                its second derivative:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^2 P_N(x) \;=\; \sum_{n=0}^{N-2} a_{(n+2)}
+                  \frac{ (n+2)! }{n!} x^n
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \implies\quad
+                  \bigl(\,
+                    p^2 P_N
+                  \,\bigr)(0)
+                  \;=\;
+                  a_2(2!/0!) \;=\; 2! \, a_2
+                $$
+              </wc-math>
+              <p>
+                its third derivative:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^3 P_N(x) \;=\; \sum_{n=0}^{N-3} a_{(n+3)}
+                  \frac{ (n+3)! }{n!} x^n
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \implies\quad
+                  \bigl(\,
+                    p^3 P_N
+                  \,\bigr)(0)
+                  \;=\;
+                  a_2(2!/0!) \;=\; 3! \, a_3
+                $$
+              </wc-math>
+              <p>
+                its $ k $<sup>th</sup> derivative:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k P_N(x) \;=\; \sum_{n=0}^{N-k} a_{(n+k)}
+                  \frac{ (n+k)! }{n!} x^n
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \implies\quad
+                  \bigl(\,
+                    p^k P_N
+                  \,\bigr)(0)
+                  \;=\;
+                  a_k(k!/0!) \;=\; k! \, a_k
+                $$
+              </wc-math>
+              <p>
+                its coefficients:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  a_k \;=\;
+                  \frac{
+                    \bigl(\, p^k P_N \,\bigr)(0)
+                  }{k!}
+                $$
+              </wc-math>
+              <p>
+                Ok, cool.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                So if we somehow know all of a polynomial's derivatives
+                (including the <wc-caps>0</wc-caps><sup>th</sup> one),
+                <br/>
+                and all their values at zero,
+                <br/>
+                we can retrieve any coefficient.
+              </p>
+              <p class="n">
+                Sounds like unlikely initial conditions. Right?
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Unless we pretend there's such a thing as a polynomial
+                of infinite degree:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  N \;=\; \infty
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  P_\infty(x) \;=\; \sum_{n=0}^\infty a_n x^n
+                $$
+              </wc-math>
+              <p>
+                <cite>Infinitic</cite>. Too late. Coined it.
+              </p>
+              <wc-comment class="N">
+                <p>
+                  Any geometric series, for instance,
+                  is such a thing that's not a thing.
+                </p>
+                <p class="zz">
+                  Where the variable corresponds to the common ratio;
+                  <br/>
+                  and the coefficients are all identical,
+                  and correspond to the initial term.
+                </p>
+                <p>
+                  So perhaps <mark>not a polynomial</mark>
+                  and <mark>not a thing</mark>
+                  are distinct concepts?
+                </p>
+                <wc-math class="Z s hybrid mono2">
+                  $$
+                    \text{everything is a polynomial}
+                    \;=\;
+                    \text{not a thing}
+                  $$
+                </wc-math>
+                <p>
+                  Yeah, that's definitively clearer. You're welcome.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Then if there's a function (or two, or three)
+                that's not normally a polynomial,
+                <br/>
+                but that's infinitely differentiable
+                and whose value at zero is known,
+                <br/>
+                for all infinite derivatives...
+                <br/>
+                ... and say we want to turn it into an infinite series...
+              </p>
+              <p class="zz">
+                We have all we need.
+              </p>
+              <p>
+                We just have to assume that its infinitic form exists.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Say:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  E(x) \;=\; \sum_{n=0}^\infty \alpha_n x^n \;=\; e^x
+                $$
+              </wc-math>
+              <p>
+                knowing that the exponential function is its own derivative,
+                <br/>
+                and that its value at zero is one,
+                <br/>
+                we automatically know:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \alpha_k
+                  \;=\;
+                  \frac{
+                    \bigl(\, p^k E \,\bigr)(0)
+                  }{k!}
+                  \;=\;
+                  \frac{1}{k!}
+                $$
+              </wc-math>
+              <p>
+                Then:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  E(x) \;=\; \sum_{n=0}^\infty x^n/n!
+                $$
+              </wc-math>
+              <p>
+                the exact series we (and Jakob Bernoulli, and Leonhard Euler) —
+                <br/>
+                — found using the binomial theorem
+                (Chapter <wc-caps>i</wc-caps>, parts <wc-caps>c & d</wc-caps>).
+              </p>
+              <p class="n">
+                So $ \; E(x) \,=\, e^x \; $ indeed.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <wc-comment>
+                <p>
+                  I remember having troubles proving the uniqueness of $ e^x $...
+                </p>
+                <p class="n">
+                  We've just shown:
+                </p>
+                <wc-pp class="y">
+                  <p>
+                    The function that's infinitely differentiable,
+                    <br/>
+                    and whose infinite derivatives all output one at zero,
+                    <br/>
+                    is unique.
+                  </p>
+                </wc-pp>
+                <p>
+                  That's barely a quarter of the definition of $ e^x $...
+                </p>
+                <p class="zz">
+                  So: barely a quarter of the definition of $ e^x $
+                  suffices to make it unique.
+                </p>
+                <p>
+                  (Sometimes closure wants less data — and 5 chapters...)
+                </p>
+                <p class="n">
+                  ((Advanced tip: the best way to find something
+                  is to seek something else.))
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>Ok.</p>
+              <p class="zz">
+                I won't pretend there's any suspense happening here.
+              </p>
+              <p>
+                Next:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  C(x) \;=\; \sum_{n=0}^\infty \beta_n x^n \;=\; \cos(x)
+                $$
+              </wc-math>
+              <p>
+                Derivatives:
+              </p>
+              <!-- p^1 -->
+              <wc-math class="Z s">
+                $$
+                  p\cos(x) \;=\; -\sin(x)
+                $$
+              </wc-math>
+              <!-- p^2 -->
+              <wc-math class="N x s">
+                $$
+                  p^2\cos(x)
+                  \;=\;
+                  p\bigl( -\sin(x) \bigr) \;=\; -p\sin(x)
+                $$
+              </wc-math>
+              <wc-math class="x s S">
+                $$
+                  \hphantom{ p^2\cos(x) }
+                  \;=\;
+                  -\cos(x)
+                $$
+              </wc-math>
+              <!-- p^3 -->
+              <wc-math class="N x s">
+                $$
+                  p^3\cos(x)
+                  \;=\;
+                  p\bigl( -\cos(x) \bigr) \;=\; -p\cos(x)
+                $$
+              </wc-math>
+              <wc-math class="x s S">
+                $$
+                  \hphantom{ p^3\cos(x) }
+                  \;=\;
+                  \sin(x)
+                $$
+              </wc-math>
+              <!-- p^4 -->
+              <wc-math class="N x s">
+                $$
+                  p^4\cos(x)
+                  \;=\;
+                  p\sin(x) \;=\; \cos(x)
+                $$
+              </wc-math>
+              <wc-math class="x s">
+                $$
+                  \hphantom{ p^4\cos(x) }
+                  \;=\;
+                  p^0\cos(x)
+                $$
+              </wc-math>
+              <p>
+                So:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k\cos(x) \;=\; p^{ (k \!\mod\! 4) }\!\cdot\cos(x)
+                $$
+              </wc-math>
+              <p>
+                Values at zero:
+              </p>
+              <dl class="Z no-fucking-x-pad">
+                <dt>
+                  $ +\cos(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ +1 $
+                </dd>
+                <dt>
+                  $ -\sin(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ -0 $
+                </dd>
+                <dt>
+                  $ -\cos(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ -1 $
+                </dd>
+                <dt>
+                  $ +\sin(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ +0 $
+                </dd>
+              </dl>
+              <p>
+                Ok so odd derivatives output zero,
+                even derivatives alternate between $ \, +1 \, $ and $ \, -1 \, $.
+              </p>
+              <p class="n">
+                So the series only features even powers of x,
+                <br/>
+                and goes:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \frac{+1}{0!} x^0 \,+\, \frac{-0}{1!} x^1 \,+\, \frac{-1}{2!} x^2
+                  \,+\, \frac{+0}{3!} x^3 \,+\, \frac{+1}{4!} x^4 \,+\, \text{\&c.}
+                $$
+              </wc-math>
+              <wc-math class="Z s hybrid">
+                $$
+                  =\;
+                  \frac{ (-1)^0 x^0 }{0!}
+                  \,+\, \frac{ (-1)^1 x^2 }{2!}
+                  \,+\, \frac{ (-1)^2 x^4 }{4!}
+                  \,+\, \frac{ (-1)^3 x^6 }{6!}
+                  \,+\, \frac{ (-1)^4 x^8 }{8!}
+                  \,+\, \text{\&c.}
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\; \sum_{n=0}^\infty \frac{ (-1)^n x^{2n} }{ (2n)! }
+                $$
+              </wc-math>
+              <p>
+                Ok... That would mean:
+              </p>
+              <wc-split class="grid-b">
+                <wc-math class="Z s">
+                  $$
+                    \sum_{n=0}^\infty \frac{ (-1)^n (\pi/4)^{2n} }{ (2n)! }
+                    \;=\; \sqrt{1/2}
+                  $$
+                </wc-math>
+                <p class="y">
+                  ?
+                </p>
+              </wc-split>
+              <p>
+                Paste these:
+              </p>
+              <wc-code class="y">
+<code>
+  \sum_{n=0}^{N}\frac{\left(-1\right)^{n}\left(\frac{\pi}{4}\right)^{2n}}{\left(2n\right)!}
+
+  \sqrt{\frac{1}{2}}
+
+</code>
+              </wc-code>
+              <p>
+                in
+                <a
+                  title="Desmos.com | Graphing Calculator"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://www.desmos.com/calculator"
+                >Desmos</a>,
+                <br/>
+                and set a slider:&nbsp;
+                1$ {}\,\le\, N \,\le\,{} $<wc-ascii class="Achtung2">{N_max}</wc-ascii>&nbsp;
+                |&nbsp; Step: 1&nbsp;.
+                <br/>
+                (I took
+                &nbsp;<wc-ascii>{N_max}</wc-ascii>$ {}\,=\,{} $100&nbsp;.)
+              </p>
+              <p class="n">
+                The error is already in the non-significant digits
+                after only 6 iterations.
+              </p>
+              <dl class="x no-fucking-x-pad">
+                <dt>
+                  $ \pi \quad\longrightarrow\quad $
+                </dt>
+                <dd class="zz">
+                  $ -1 $
+                  <br/>
+                  took me 12 terms ($ \; N = 11 \; $).
+                </dd>
+                <dt>
+                  $ 3\pi/4 \quad\longrightarrow\quad $
+                </dt>
+                <dd>
+                  $ \sqrt{1/2} $
+                  <br/>
+                  also 12 terms.
+                </dd>
+                <dt>
+                  $ 2\pi \quad\longrightarrow\quad $
+                </dt>
+                <dd class="zz">
+                  $ +1 $
+                  <br/>
+                  17 terms.
+                </dd>
+                <dt>
+                  $ \pi/2 \quad\longrightarrow\quad $
+                </dt>
+                <dd>
+                  $ 0 $
+                  <br/>
+                  got stuck at some machine epsilon even at $ \; N = 100 \; $.
+                </dd>
+                <dt>
+                  $ 3\pi/2 \quad\longrightarrow\quad $
+                </dt>
+                <dd class="zz">
+                  $ 0 $
+                  <br/>
+                  idem.
+                </dd>
+                <dt>
+                  $ \pm\pi/3 \quad\longrightarrow\quad $
+                </dt>
+                <dd>
+                  $ 1/2 $
+                  <br/>
+                  8 terms.
+                </dd>
+              </dl>
+              <p class="W">
+                $ \cdots $
+              </p>
+              <p class="N">
+                Reset slider $ N$  to 1, add this:
+              </p>
+              <wc-code class="y">
+<code>
+  \sum_{n=0}^{N}\frac{\left(-1\right)^{n}x^{2n}}{\left(2n\right)!}
+
+</code>
+              </wc-code>
+              <p>
+                to the expression list,
+                and enjoy the sinusoid expanding bilaterally as $ N $ grows.
+              </p>
+              <p class="zz">
+                (Even-powers-only makes the series an even function for all $ N $.)
+              </p>
+              <p>
+                The sum is always a polynomial of degree $ 2N $,
+                so it has $ 2N $ roots.
+              </p>
+              <p class="zz">
+                Curve-wise: $ 2N $ zero-crossings — on the complex plane.
+              </p>
+              <p>
+                I don't see this many of them;
+                we apparently have duplicates or/and imaginary parts.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Next:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  S(x) \;=\; \sum_{n=0}^\infty \gamma_n x^n \;=\; \sin(x)
+                $$
+              </wc-math>
+              <p>
+                Derivatives:
+              </p>
+              <!-- p^1 -->
+              <wc-math class="Z s">
+                $$
+                  p\sin(x) \;=\; \cos(x)
+                $$
+              </wc-math>
+              <!-- p^2 -->
+              <wc-math class="N x s">
+                $$
+                  p^2\sin(x)
+                  \;=\;
+                  p\bigl( \cos(x) \bigr)
+                $$
+              </wc-math>
+              <wc-math class="x s S">
+                $$
+                  \hphantom{ p^2\sin(x) }
+                  \;=\;
+                  -\sin(x)
+                $$
+              </wc-math>
+              <!-- p^3 -->
+              <wc-math class="N x s">
+                $$
+                  p^3\sin(x)
+                  \;=\;
+                  p\bigl( -\sin(x) \bigr) \;=\; -p\sin(x)
+                $$
+              </wc-math>
+              <wc-math class="x s S">
+                $$
+                  \hphantom{ p^3\sin(x) }
+                  \;=\;
+                  -\cos(x)
+                $$
+              </wc-math>
+              <!-- p^4 -->
+              <wc-math class="N x s">
+                $$
+                  p^4\sin(x)
+                  \;=\;
+                  p\bigl( -\cos(x) \bigr) \;=\; -p\cos(x)
+                $$
+              </wc-math>
+              <wc-math class="x s">
+                $$
+                  \hphantom{ p^4\sin(x) }
+                  \;=\;
+                  \sin(x)
+                $$
+              </wc-math>
+              <wc-math class="x s">
+                $$
+                  \hphantom{ p^4\sin(x) }
+                  \;=\;
+                  p^0\sin(x)
+                $$
+              </wc-math>
+              <p>
+                So:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  p^k\sin(x) \;=\; p^{ (k \!\mod\! 4) }\!\cdot\sin(x)
+                $$
+              </wc-math>
+              <p>
+                Values at zero:
+              </p>
+              <dl class="Z no-fucking-x-pad">
+                <dt>
+                  $ +\sin(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ +0 $
+                </dd>
+                <dt>
+                  $ +\cos(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ +1 $
+                </dd>
+                <dt>
+                  $ -\sin(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ -0 $
+                </dd>
+                <dt>
+                  $ -\cos(0) \;=\;{} $
+                </dt>
+                <dd>
+                  $ -1 $
+                </dd>
+              </dl>
+              <p>
+                Even derivatives output zero,
+                odd derivatives alternate between $ \, +1 \, $ and $ \, -1 \, $.
+              </p>
+              <p class="n">
+                So the series only features odd powers of x,
+                <br/>
+                and goes:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \frac{+0}{0!} x^0 \,+\, \frac{+1}{1!} x^1 \,+\, \frac{-0}{2!} x^2
+                  \,+\, \frac{-1}{3!} x^3 \,+\, \frac{+0}{4!} x^4 \,+\, \text{\&c.}
+                $$
+              </wc-math>
+              <wc-math class="Z s hybrid">
+                $$
+                  =\;   \frac{ (-1)^0 x^1 }{1!}
+                  \,+\, \frac{ (-1)^1 x^3 }{3!}
+                  \,+\, \frac{ (-1)^2 x^5 }{5!}
+                  \,+\, \frac{ (-1)^3 x^7 }{7!}
+                  \,+\, \frac{ (-1)^4 x^9 }{9!}
+                  \,+\, \text{\&c.}
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\; \sum_{n=0}^\infty \frac{ (-1)^n x^{2n+1} }{ (2n+1)! }
+                $$
+              </wc-math>
+              <p>
+                Test:
+              </p>
+              <wc-split class="grid-b">
+                <wc-math class="Z s">
+                  $$
+                    \sum_{n=0}^\infty \frac{ (-1)^n (\pi/4)^{2n+1} }{ (2n+1)! }
+                    \;=\; \sqrt{1/2}
+                  $$
+                </wc-math>
+                <p class="y">
+                  ?
+                </p>
+              </wc-split>
+              <p>
+                Desmos update:
+              </p>
+              <p class="Z">
+                Keep slider $ N $ (maybe reset it to 1).
+              </p>
+              <wc-code class="y">
+<code>
+  \sum_{n=0}^{N}\frac{\left(-1\right)^{n}\left(\frac{\pi}{4}\right)^{2n+1}}{\left(2n+1\right)!}
+
+</code>
+              </wc-code>
+              <p>
+                6 iterations here.
+              </p>
+              <p class="zz">
+                Only 5 for $ \; S(\pi/6) \,=\, 1/2 \; $.
+              </p>
+              <p>
+                Similar epsilon freeze when zero is expected.
+              </p>
+              <p class="zz">
+                &c.
+              </p>
+              <p>
+                Curve:
+              </p>
+              <wc-code class="y">
+<code>
+  \sum_{n=0}^{N}\frac{\left(-1\right)^{n}x^{2n+1}}{\left(2n+1\right)!}
+
+</code>
+              </wc-code>
+              <p>
+                (Odd-powers-only makes the series an odd function for all $ N $.)
+              </p>
+              <p class="n">
+                Same remark about zero-crossings.
+              </p>
+            </wc-ppp>
+
+            <style>
+              hr.histBr
+              {
+                min-height: unset;
+                background-color: unset;
+                height: 2px;
+                margin: var(--lineHeight) 0;
+                border-radius: 50%;
+                opacity: 61.80%;
+              }
+              hr#meetBrookT
+              {
+                background-image:
+                  linear-gradient(
+                    to left,
+                    transparent 2%,
+                    var(--sky) 15%,
+                    transparent 88%
+                  );
+              }
+              hr#meetTaylorB
+              {
+                background-image:
+                  linear-gradient(
+                    to right,
+                    transparent 2%,
+                    var(--ground) 15%,
+                    transparent 88%
+                  );
+              }
+            </style>
+
+            <hr class="histBr" id="meetBrookT" />
+
+            <wc-ppp>
+              <p>
+                What we've built here —
+                <br/>
+                — infinite series out of derivatives and known values —
+                <br/>
+                — are called Taylor series.
+              </p>
+              <p class="n">
+                The ones for cosine and sine we've just derived
+                <br/>
+                were known centuries before Brook Taylor was even born
+                (in India at least);
+                <br/>
+                but he's the one who published a general method
+                based on differential calculus, in 1715.
+              </p>
+            </wc-ppp>
+
+            <hr class="histBr" id="meetTaylorB" />
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+            <wc-ppp>
+              <wc-comment>
+                <wc-ppp class="no-x-pad">
+                  <p>
+                    I've checked the minimal value of $ N $, for the sine series,
+                    <br/>
+                    that outputs 1 at $ \pi/2 $.
+                  </p>
+                  <p class="zz">
+                    It seems to be 5.
+                  </p>
+                  <p>
+                    So up to $ \; 2n + 1 \,=\, 11 \; $.
+                  </p>
+                </wc-ppp>
+                <p>
+                  Here's a C++ sine clipper
+                  <br/>
+                  based on the Maclaurin series we've just built from scratch:
+                </p>
+                <wc-code class="y">
+<code>
+# include <cmath>
+
+constexpr double WC_PI_TWO  =  1.57079632679489661923 ;
+
+constexpr double INV_FACT_THREE   =  0.166666666666666666666        ;
+constexpr double INV_FACT_FIVE    =  0.00833333333333333333333      ;
+constexpr double INV_FACT_SEVEN   =  0.000198412698412698412698     ;
+constexpr double INV_FACT_NINE    =  0.00000275573192239858906525   ;
+constexpr double INV_FACT_ELEVEN  =  0.0000000250521083854417187750 ;
+
+double MaclauSoft(double in)
+{
+  double x  =  in * WC_PI_TWO ;
+
+  double x2   =   x * x  ;
+  double x3   =  x2 * x  ;
+  double x5   =  x3 * x2 ;
+  double x7   =  x5 * x2 ;
+  double x9   =  x7 * x2 ;
+  double x11  =  x9 * x2 ;
+
+  double out  =  x ;
+  double tmp  =  x3 * INV_FACT_THREE ;
+
+  out  -=  tmp ;
+
+  tmp  =  x5 * INV_FACT_FIVE ;
+
+  out  +=  tmp ;
+
+  tmp  =  x7 * INV_FACT_SEVEN ;
+
+  out  -=  tmp ;
+
+  tmp  =  x9 * INV_FACT_NINE ;
+
+  out  +=  tmp ;
+
+  tmp  =  x11 * INV_FACT_ELEVEN ;
+
+  out  -=  tmp ;
+
+  return  out ;
+}
+
+double MaclauClip(double in)
+{
+  if ( std::isnan(in) )
+  {
+    return in ;
+  }
+  if ( std::fabs(in) &lt; 1.0 )
+  {
+    return MaclauSoft(in) ;
+  }
+
+  return (in &gt; 0.0)  ?  1.0  :  -1.0 ;
+}
+
+</code>
+                </wc-code>
+                <wc-ppp class="no-x-pad">
+                  <p>
+                    (<wc-caps title="Do what the fuck you want to Public license">Wtfpl</wc-caps>
+                    as usual, enjoy.)
+                  </p>
+                </wc-ppp>
+                <p>
+                  Curve:
+                  &nbsp;<a
+                    title="Desmos.com | MaclauClip"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://www.desmos.com/calculator/j8waxj6hcf"
+                  >(<em>Desmos</em>)</a>
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end APPENDIX -->
+
+
+        </wc-chapter>
+
+
+        <footer>
+          &COPY; &nbsp; No, thanks.
+        </footer>
+
+
+      </main><!-- End Main -->
+
+
+    </wc-cosmic-wrap>
+
+
+  </body>
+
+
+</html>

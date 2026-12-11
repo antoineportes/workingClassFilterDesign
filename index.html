@@ -2,932 +2,2301 @@
 <html lang="en">
 
 
-    <head>
-        <title>Welcome anyway | Working-class filter design</title>
-        <meta charset="UTF-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1"/>
-        <meta name="author" content="Antoine Portes"/>
-        <meta
-          name="keywords"
-          content="filter design, DSP, signal processing, tuna sandwich"
-        />
-        <meta
-          name="description"
-          content="Experimental pedagogy: I don't teach, I learn and document along the way. HTML version."
-    />
-        <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
-        <!-- Style -->
-        <link
-          rel="preload"
-          href="assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        >
-        <link
-          rel="preload"
-          href="assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        >
-        <link
-          rel="preload"
-          href="assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        >
-        <link
-          rel="preload"
-          href="assets/fonts/Unifont/unifont-17.0.05.woff2"
-          as="font"
-          type="font/woff2"
-          crossorigin
-        >
-        <link
-          rel="preload"
-          href="assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
-          as="font"
-          type="font/ttf"
-          crossorigin
-        >
-        <link
-          rel="preload"
-          href="assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
-          as="font"
-          type="font/ttf"
-          crossorigin
-        >
-        <link rel="stylesheet" type="text/css" href="assets/css/index.css"/>
-        <!-- Manifest -->
-        <link rel="manifest" href="site.webmanifest">
-        <!-- Favicon -->
-        <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
-        <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
-        <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
-        <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
-        <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
-        <!-- ======== SCRIPTS ======== -->
-        <!-- #### Layout #### -->
-        <script
-          defer
-          src="assets/javascript/layout.js"
-        >
-        </script>
-        <!-- #### MathJax #### -->
-        <script
-          async
-          src="assets/javascript/mathjax/config.js"
-        >
-        </script>
-    </head>
+  <head>
+    <title>Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <meta
+      name="description"
+      content="Experimental pedagogy: I don't teach, I learn and document along the way. (HTML version)"
+    >
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- STYLE -->
+    <!-- Fonts -->
+    <!-- main -->
+    <link
+      rel="preload"
+      href="./assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="./assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="./assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <!-- monospace 1 (inline) -->
+    <link
+      rel="preload"
+      href="./assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <!-- monospace 2 (code blocks) -->
+    <link
+      rel="preload"
+      href="./assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <!-- ancient Greek -->
+    <link
+      rel="preload"
+      href="./assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="./assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="./assets/css/index.css"/>
+    <!-- ################################# -->
+    <!-- Manifest -->
+    <link rel="manifest" href="./site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico">
+    <link rel="icon" href="./assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="./assets/javascript/index.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      defer
+      src="./assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
 
 
 
-    <body>
+  <body id="INDEX">
 
 
-      <nav>
+    <nav>
 
-        <a
-          title="Home"
-          target="_self"
-          type="text/html"
-          charset="UTF-8"
-          rel="home"
-          href="https://www.antoineportes.com/workingClassFilterDesign/"
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="https://www.antoineportes.com/workingClassFilterDesign/"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
         >
-          <h1>
-            Working-class filter design
-          </h1>
-        </a>
-
-        <div class="dropdown">
-          <button
-            onclick="toggleDropdown(event)"
-            aria-haspopup="true"
-            aria-expanded="false"
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
           >
-            <svg
-              viewBox="0 0 120 120"
-              version="1.1"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <g>
-                <path
-                  style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
-                  d="m 20,20 h 80"
-                />
-                <path
-                  style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
-                  d="m 20,60 h 80"
-                />
-                <path
-                  style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
-                  d="m 20,100 h 80"
-                />
-              </g>
-            </svg>
-            chapters
-          </button>
-          <menu>
-            <!-- I. Analytic signals -->
-            <li>
-              <a
-                href="chapters/01-analytic-signals.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">i</span>: Analytic signals
-              </a>
-            </li>
-            <!-- II. RC -->
-            <li>
-              <a
-                href="chapters/02-rc.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">ii</span>: $ RC $
-              </a>
-            </li>
-            <!-- III. = I + II -->
-            <li>
-              <a
-                href="chapters/03-equals-one-plus-two.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">iii</span>:
-                $ \; = \; $ <span class="small-caps">i</span>
-                $ + $ <span class="small-caps">ii</span>
-              </a>
-            </li>
-            <!-- IV. Jargon -->
-            <li>
-              <a
-                href="chapters/04-jargon.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">iv</span>: Jargon
-              </a>
-            </li>
-            <!-- V. Poles and zeroes -->
-            <li>
-              <a
-                href="chapters/05-poles-and-zeroes.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">v</span>: Poles and zeroes
-              </a>
-            </li>
-            <!-- VI. More jargon -->
-            <li>
-              <a
-                href="chapters/06-more-jargon.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">vi</span>: More jargon
-              </a>
-            </li>
-            <!-- VII. Ones and zeroes -->
-            <li>
-              <a
-                href="chapters/07-ones-and-zeroes.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">vii</span>: Ones and zeroes
-              </a>
-            </li>
-            <!-- Stephen Butterworth -->
-            <li>
-              <a
-                href="chapters/08-stephen-butterworth.html"
-                rel="next"
-              >
-                Chapter <span class="small-caps">viii</span>: Stephen Butterworth
-              </a>
-            </li>
-          </menu>
-        </div>
-
-        <button class="gitHub">
-          <a
-            href="https://github.com/antoineportes/Working-class-filter-design"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="original (GitHub repository)"
-            title="original (GitHub repository)"
-          >
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 512 512"
-              version="1.1"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <g transform="scale(4)">
-                <path
-                  class="octoCat"
-                  d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
-                />
-                <path
-                  d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
-                />
-              </g>
-            </svg>
-          </a>
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
         </button>
+        <menu>
+          <!-- I. Analytic signals -->
+          <li>
+            <h3>
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/01/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#1</wc-caps></cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="./chapter/01/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Geburt der Tragödie</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="./chapter/01/C.html"
+            >
+              <em>part <wc-caps>c</wc-caps></em>:
+              <cite>Swiß Tome I</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="./chapter/01/D.html"
+            >
+              <em>part <wc-caps>d</wc-caps></em>:
+              <cite>Swiß Tome II</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="./chapter/01/E.html"
+            >
+              <em>part <wc-caps>e</wc-caps></em>:
+              <cite>Cardinal sin</cite>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/02/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#2</wc-caps></cite>
+            </a>
+          </li>
+          <!-- III.  =  I + II -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/03/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#3</wc-caps></cite>
+            </a>
+          </li>
+          <!-- IV. Bode plots -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/04/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Logarithms</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="./chapter/04/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Patent Applied For</cite>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/05/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Polynomials</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="./chapter/05/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Infinitic</cite>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/06/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Digital</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="./chapter/06/B.html"
+            >
+              <em>part<wc-caps>b</wc-caps></em>:
+              <cite>Signal</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="./chapter/06/C.html"
+            >
+              <em>part<wc-caps>c</wc-caps></em>:
+              <cite>Processing</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="./chapter/06/D.html"
+            >
+              <em>part<wc-caps>d</wc-caps></em>:
+              <cite>Happy together</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="./chapter/06/E.html"
+            >
+              <em>part<wc-caps>e</wc-caps></em>:
+              <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </h3>
+            <!-- part A -->
+            <a
+              href="./chapter/07/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Eponymous</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="./chapter/07/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Post-apocalupsis trigonometry</cite>
+            </a>
+          </li>
+        </menu>
+      </div>
 
-      </nav>
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
 
 
-
-      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
-      <wc-index-wrap>
-        <main>
+    <wc-cosmic-wrap>
 
 
-          <h2>ινδεξ.html <wc-ascii class="Achtung">[[IN_PROGRESS]]</wc-ascii></h2>
+      <main>
 
+        <h2>ινδεξ.html</h2>
 
-          <header>
-            <figure>
-              <h4 class="small-caps">Flowers on the dustbin</h4>
-              <p>
-                Guess I knew that I always would.
-                <br/>
-                Here we are now: entertainers.
-                <br/>
-                And as we wind on down the road,
-                <br/>
-                our shadows taller than our souls,
-                <br/>
-                there walks a lady we all know,
-                <br/>
-                who shines white light, who shines white heat.
-                <br/>
-                Shiny shiny boots of leather,
-                <br/>
-                she comes in colours in the air.
-                <br/>
-                I've got a new rose, I've got her good.
-                <br/>
-                She's sure fine lookin' man, she's somethin' else.
-              </p>
-            </figure>
-            <p>
-              You chose the
-              <i>[brown-]</i><b>sugar-</b><i>[skinned-puppy-]</i><b>coated</b>
-              version.
-            </p>
-            <p class="small-caps">
-              <mark>Panem & circenses</mark>
-            </p>
-            <p>Welcome anyway.</p>
-          </header>
-
-          <menu id="ToC">
-            <h3>Table of content</h3>
-            <ol>
-              <!-- Chapter I -->
+        <!-- ToC -->
+        <section id="ToC">
+          <h3>
+            Table of contents
+          </h3>
+          <!-- Chapter I -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>i</wc-caps>:
+              Analytic signals
+            </summary>
+            <menu>
+              <!-- part A -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter I: Analytic signals"
-                    href="chapters/01-analytic-signals.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    Analytic signals
-                  </a>
-                </h4>
-                <dl>
-                  <!-- #01 -->
-                  <dt>
+                <details class="partToC">
+                  <summary>
                     <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      01 — Complex numbers"
-                        href="chapters/01-analytic-signals.html#01"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">01</span>
+                      part <wc-caps>a</wc-caps>:
+                      <cite>Noobland <wc-caps>#1</wc-caps></cite>
+                    </h5>
+                    <p>
+                      Chapters <wc-caps>ii</wc-caps> and <wc-caps>ii</wc-caps>'s
+                      minimal prerequisites.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/01/A.html">
+                        <wc-caps>01</wc-caps>
                         — Complex numbers
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      The very basics:
-                      real & imaginary parts,
-                      Cartesian form, polar form,
-                      absolute value (magnitude), argument (phase),
-                      $\atanTwo$.
-                    </p>
-                  </dd>
-                  <!-- #02 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      02 — Euler's formula"
-                        href="chapters/01-analytic-signals.html#02"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">02</span>
+                      <p>
+                        Real & imaginary parts, complex plane, Cartesian form,
+                        polar form, absolute value, argument, $ \atanTwo $.
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/01/A.html#02">
+                        <wc-caps>02</wc-caps>
                         — Euler's formula
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      Leonhard Euler's identity,
-                      complex cosine & sine,
-                      complex conjugates, exponential form,
-                      complex sinusoids (phasors),
-                      analytic signal ($\approx$ definition).
-                    </p>
-                  </dd>
-                  <!-- #03 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      03 — Amplitude, frequency & phase"
-                        href="chapters/01-analytic-signals.html#03"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">03</span>
+                      <p>
+                        Leonhard Euler's identity, complex cosine & sine,
+                        complex conjugates, exponential form,
+                        analytic signal ($ \approx $ definition).
+                      </p>
+                    </li>
+                    <!-- @ #03 -->
+                    <li>
+                      <a href="./chapter/01/A.html#03">
+                        <wc-caps>03</wc-caps>
                         — Amplitude, frequency & phase
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      Real amplitude, phase,
-                      frequency, angular frequency,
-                      complex amplitude.
-                    </p>
-                  </dd>
-                  <!-- #04 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      04 — Fourier's integral"
-                        href="chapters/01-analytic-signals.html#04"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">04</span>
+                      <p>
+                        Real sinusoid, peak amplitude, frequency, angular frequency,
+                        phase, complex sinusoid, complex amplitude,
+                        magnitude, phasor, rotator, rotating phasor.
+                      </p>
+                    </li>
+                    <!-- @ #04 -->
+                    <li>
+                      <a href="./chapter/01/A.html#04">
+                        <wc-caps>04</wc-caps>
                         — Fourier's integral
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      Spectrum, partial,
-                      harmonics, fundamental, overtones,
-                      DC offset.
-                      <br/>
-                      <span class="small-caps">1</span><sup>st</sup>
-                      shot at Fourier:
-                      <br/>
-                      Fourier series (real)
-                      $\longrightarrow$
-                      inverse Fourier transform
-                      (real)
-                      $\longrightarrow$
-                      inverse Fourier transform
-                      (complex, bilateral).
-                    </p>
-                  </dd>
-                  <!-- #05 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      05 — Conclusion"
-                        href="chapters/01-analytic-signals.html#05"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">05</span>
+                      <p>
+                        <span class="smallCaps">1</span><sup>st</sup>
+                        (laborious) shot at (inverse) Fourier.
+                      </p>
+                    </li>
+                    <!-- @ #05 -->
+                    <li>
+                      <a href="./chapter/01/A.html#05">
+                        <wc-caps>05</wc-caps>
                         — Conclusion
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      Mid-chapter conclusion because why not.
-                    </p>
-                  </dd>
-                  <!-- #06 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      06 — Not so fast..."
-                        href="chapters/01-analytic-signals.html#06"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">06</span>
+                      <p>
+                        Not a conclusion.
+                        <br/>
+                        Time-line-wise:
+                        begin Chapter <wc-caps>ii</wc-caps>.
+                      </p>
+                    </li>
+                    <!-- @ #06 -->
+                    <li>
+                      <a href="./chapter/01/A.html#06">
+                        <wc-caps>06</wc-caps>
                         — Not so fast...
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      Inverse Fourier transform
-                      $\longrightarrow$
-                      inverse Laplace transform.
-                      <br/>
-                      σ (sigma)?
-                    </p>
-                  </dd>
-                  <!-- #07 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      07 — Ewige Wiederkunft"
-                        href="chapters/01-analytic-signals.html#07"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">07</span>
-                        — Ewige Wiederkunft
-                      </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      Integral vs. average: debugging concepts.
-                      <br/>
-                      ($\dots$proto-embryonic self-unbeknownst materialist Calculus$\dots$)
-                      <br/>
-                      Odd, even & periodic functions.
-                      <br/>
-                      Bilateral integration $+$ sinusoids (real and complex).
-                      <br/>
-                      Fourier (not inverse) transform from scratch, complex, but for real.
-                    </p>
-                  </dd>
-                  <!-- #08 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      08 — Ἀρχαί"
-                        href="chapters/01-analytic-signals.html#08"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">08</span>
-                        — <span class="oldSchool">Ἀρχαί</span>
-                      </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      First-principles Calculus.
-                    </p>
-                  </dd>
-                  <!-- #09 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      09 — Swiß connection"
-                        href="chapters/01-analytic-signals.html#09"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">09</span>
-                        — Swiß connection
-                      </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      <wc-ascii class="Achtung"><small>[[original_IN_PROGRESS]]</small></wc-ascii>
-                    </p>
-                    <p>
-                      Birth of $e^x$:
-                      <br/>
-                      Jakob Bernoulli & the Rheingold fever;
-                      <br/>
-                      Blaise Pascal* & the last temptation;
-                      <br/>
-                      Leonhard Euler & us mortals.
-                      <br/>
-                      <small>(* not Swiss, sue me.)</small>
-                    </p>
-                  </dd>
-                  <!-- #10 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      10 — Cardinal sine"
-                        href="chapters/01-analytic-signals.html#10"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">10</span>
-                        — Cardinal sine
-                      </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      <wc-ascii class="Achtung"><small>[[original_IN_PROGRESS]]</small></wc-ascii>
-                    </p>
-                    <p>
-                      Why Fourier & Laplace work $+$ grumpy complaints
-                      about limits, infinity & domain discontinuities.
-                    </p>
-                  </dd>
-                  <!-- #11 -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      11 — The ι manifesto"
-                        href="chapters/01-analytic-signals.html#11"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">11</span>
-                        — The <wc-big>$\iota$</wc-big> manifesto
-                      </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      <wc-ascii class="Achtung"><small>[[original_IN_PROGRESS]]</small></wc-ascii>
-                    </p>
-                    <p>
-                      This is my number.
-                      There are many like it, but this one is mine.
-                    </p>
-                  </dd>
-                  <!-- APPENDIX -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      APPENDIX: Complex arithmetic"
-                        href="chapters/01-analytic-signals.html#APPENDIX"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">Appendix</span>:
+                      <p>
+                        Inverse Fourier transform $ \;\longleftarrow\; $
+                        Inverse Laplace transform.
+                        <br/>
+                        Time-line-wise:
+                        begin Chapter <wc-caps>iii</wc-caps>.
+                      </p>
+                    </li>
+                    <!-- @ #BONUS -->
+                    <li>
+                      <a href="./chapter/01/A.html#BONUS">
+                        <wc-caps>Bonus</wc-caps>:
                         Complex arithmetic
                       </a>
-                    </h5>
-                  </dt>
-                  <dd>
-                    <p>
-                      More like algebra:
-                      sum, difference, product, division,
-                      exponentiation, logarithms.
-                      <br/>
-                      Conjugates, opposites, conjugates-opposites
-                      on the unit circle.
-                    </p>
-                  </dd>
-                  <!-- BONUS -->
-                  <dt>
-                    <h5>
-                      <a
-                        title="Working-class filter design
-      Chapter I: Analytic signals
-      BONUS: Complex arithmetic"
-                        href="chapters/01-analytic-signals.html#BONUS"
-                        target="_top"
-                        rel="next"
-                        hreflang="en-GB"
-                        type="text"
-                        charset="UTF-8"
-                      >
-                        <span class="small-caps">Bonus</span>:
+                      <p>
+                        (More like algebra.)
+                        <br/>
+                        Looks like a compendium, but really about:
+                        don't memorise what you can re-derive in three lines.
+                      </p>
+                    </li>
+                    <!-- @ #APPENDIX -->
+                    <li>
+                      <a href="./chapter/01/A.html#APPENDIX">
+                        <wc-caps>Appendix</wc-caps>:
                         Greek alphabet
                       </a>
+                      <p>
+                        The set of letters used
+                        when writing in the language
+                        spoken by people of a country
+                        in South-eastern Europe.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part B -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>b</wc-caps>:
+                      <cite>Geburt der Tragödie</cite>
                     </h5>
-                  </dt>
-                  <dd>
                     <p>
-                      The set of letters used when writing
-                      in the language spoken by people of a
-                      country in South-eastern Europe.
+                      Proto-materialist calculus.
                     </p>
-                  </dd>
-                  <dt>
-                    <h5 class="og">
-                      original (part <span class="small-caps">a</span>)
+                  </summary>
+                  <menu>
+                    <!-- @ #07 -->
+                    <li>
+                      <a href="./chapter/01/B.html">
+                        <wc-caps>07</wc-caps>
+                        — Ewige Wiederkunft
+                      </a>
+                      <p>
+                        Total Fourier transform,
+                        built upon geometric principles.
+                      </p>
+                    </li>
+                    <!-- @ #08 -->
+                    <li>
+                      <a href="./chapter/01/B.html#08">
+                        <wc-caps>08</wc-caps>
+                        — <wc-greek>Ἀρχαί</wc-greek>
+                      </a>
+                      <p>
+                        In retrospect: fundamental theorem of calculus
+                        (built upon geometric principles).
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part C -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>c</wc-caps>:
+                      <cite>Swiß Tome I</cite>
                     </h5>
-                  </dt>
-                  <dd class="og">
-                    <a
-                      title="GitHub | antoineportes / Working-class-filter-design / Chapter 01_ Analytic signals, part A"
-                      href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 01_ Analytic signals, part A"
-                      target="_blank"
-                      rel="external"
-                      hreflang="en-GB"
-                      type="text"
-                      charset="UTF-8"
-                    >view on GitHub</a>
-                    <a
-                      title="(new tab, just in case)"
-                      href="https://github.com/antoineportes/Working-class-filter-design/raw/main/Chapter 01_ Analytic signals, part A"
-                      target="_blank"
-                      rel="external"
-                      hreflang="en-GB"
-                      type="text"
-                      charset="UTF-8"
-                    >download raw text</a>
-                  </dd>
-                  <dt>
-                    <h5 class="og">
-                      original (part <span class="small-caps">b</span>)
+                    <p>
+                      Swiß connection.
+                      <wc-caps>7</wc-caps>-part tetralogy
+                      $ \,+\, $ interferences.
+                      Historiography of $ \; e^x $.
+                      <br/>
+                      <wc-caps>1</wc-caps><sup>st</sup> generation.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #09 -->
+                    <li>
+                      <a href="./chapter/01/C.html">
+                        <wc-caps>09</wc-caps>
+                        — Swiß connection <wc-caps>(1/4)</wc-caps>
+                        <br/>
+                        Παροδος:
+                        <cite>Jakob Bernoulli and the Rheingold fever</cite>
+                      </a>
+                      <p>
+                        First generation: prologue.
+                      </p>
+                    </li>
+                    <!-- @ #10 -->
+                    <li>
+                      <a href="./chapter/01/C.html#10">
+                        <wc-caps>10</wc-caps>
+                        — Swiß connection <wc-caps>(2/4)</wc-caps>
+                        <br/>
+                        Επεισοδια:
+                        <cite>Homo economicus and the convergent timelines</cite>
+                      </a>
+                      <p>
+                        Binomial theorem <wc-caps>(1/2)</wc-caps>
+                        &nbsp;&&nbsp; geometric series.
+                      </p>
+                    </li>
+                    <!-- @ #11 -->
+                    <li>
+                      <a href="./chapter/01/C.html#11">
+                        <wc-caps>11</wc-caps>
+                        — Swiß connection <wc-caps>(3/4)</wc-caps>
+                        <br/>
+                        Στασιμον:
+                        <cite>Blaise Pascal and the last temptation</cite>
+                      </a>
+                      <p>
+                        Not Swiss, sue me.
+                      </p>
+                    </li>
+                    <!-- @ #12 -->
+                    <li>
+                      <a href="./chapter/01/C.html#12">
+                        <wc-caps>12</wc-caps>
+                        — Swiß connection <wc-caps>(3.75/4)</wc-caps>
+                        <br/>
+                        Σχολιον Β:
+                        <cite>Evermore nearly there</cite>
+                      </a>
+                      <p>
+                        Binomial theorem <wc-caps>(2/2)</wc-caps>.
+                      </p>
+                    </li>
+                    <!-- @ #13 -->
+                    <li>
+                      <a href="./chapter/01/C.html#13">
+                        <wc-caps>13</wc-caps>
+                        — Swiß connection <wc-caps>(3.5/4)</wc-caps>
+                        <br/>
+                        Σχολιον Α:
+                        <cite>Where were we?</cite>
+                      </a>
+                      <p>
+                        First generation: epilogue.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part D -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>d</wc-caps>:
+                      <cite>Swiß Tome II</cite>
                     </h5>
-                  </dt>
-                  <dd class="og">
-                    <a
-                      title="GitHub | antoineportes / Working-class-filter-design / Chapter 01_ Analytic signals, part B"
-                      href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 01_ Analytic signals, part B"
-                      target="_blank"
-                      rel="external"
-                      hreflang="en-GB"
-                      type="text"
-                      charset="UTF-8"
-                    >view on GitHub</a>
-                    <a
-                      title="(new tab, just in case)"
-                      href="https://github.com/antoineportes/Working-class-filter-design/raw/main/Chapter 01_ Analytic signals, part B"
-                      target="_blank"
-                      rel="external"
-                      hreflang="en-GB"
-                      type="text"
-                      charset="UTF-8"
-                    >download raw text</a>
-                  </dd>
-                </dl>
+                    <p>
+                      Swiß connection.
+                      <wc-caps>7</wc-caps>-part tetralogy
+                      $ \,+\, $ interferences.
+                      Historiography of $ \; e^x $.
+                      <br/>
+                      <wc-caps>2</wc-caps><sup>nd</sup> generation.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #14 -->
+                    <li>
+                      <a href="./chapter/01/D.html#14">
+                        <wc-caps>14</wc-caps>
+                        — The $ \, \iota \, $ manifesto
+                      </a>
+                      <p>
+                        Commercial break.
+                      </p>
+                    </li>
+                    <!-- @ #15 -->
+                    <li>
+                      <a href="./chapter/01/D.html#15">
+                        <wc-caps>15</wc-caps>
+                        — Swiß connection <wc-caps>(4/4)</wc-caps>
+                        <br/>
+                        Εξοδος:
+                        <cite>Leonhard Euler and us mortals</cite>
+                      </a>
+                      <p>
+                        Second generation: Introductio in analysin infinitorum.
+                      </p>
+                    </li>
+                    <!-- @ #16 -->
+                    <li>
+                      <a href="./chapter/01/D.html#16">
+                        <wc-caps>16</wc-caps>
+                        — Swiß connection <wc-caps>(5/4)</wc-caps>
+                        <br/>
+                        Σω υατ?
+                      </a>
+                      <p>
+                        Gather all the pieces and make an island.
+                        Might even reckon a little sand.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
               </li>
-              <!-- Chapter II -->
+              <!-- part E -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter II: RC"
-                    href="chapters/02-RC.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    $RC$
-                  </a>
-                </h4>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>e</wc-caps>:
+                      <cite>Cardinal sin</cite>
+                    </h5>
+                    <p>
+                      Regular trilogy.
+                      Looping the loop.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #17 -->
+                    <li>
+                      <a href="./chapter/01/E.html">
+                        <wc-caps>17</wc-caps>
+                        — Cardinal sin <wc-caps>(1/3)</wc-caps>:
+                        &nbsp;<cite>meet the problem</cite>
+                      </a>
+                      <p>
+                        $ 0/0 \;\implies\; $ oops.
+                      </p>
+                    </li>
+                    <!-- @ #18 -->
+                    <li>
+                      <a href="./chapter/01/E.html#18">
+                        <wc-caps>18</wc-caps>
+                        — Cardinal sin <wc-caps>(2/3)</wc-caps>:
+                        &nbsp;<cite>workaround the problem</cite>
+                      </a>
+                      <p>
+                        Duck, duck...
+                      </p>
+                    </li>
+                    <!-- @ #19 -->
+                    <li>
+                      <a href="./chapter/01/E.html#19">
+                        <wc-caps>19</wc-caps>
+                        — Cardinal sin <wc-caps>(3/3)</wc-caps>:
+                        &nbsp;<cite>face the problem</cite>
+                      </a>
+                      <p>
+                        ... go: sine integral and fortuitous Laplace transform.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
               </li>
-              <!-- Chapter III -->
+            </menu>
+          </details>
+          <!-- Chapter II -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>ii</wc-caps>:
+              $ RC $
+            </summary>
+            <menu>
+              <!-- part A -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter III:  =  I + II"
-                    href="chapters/03-equals-one-plus-two.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    $ \; = \; $
-                    <span class="small-caps">i</span>
-                    $ + $
-                    <span class="small-caps">ii</span>
-                  </a>
-                </h4>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>a</wc-caps>:
+                      <cite>Noobland <wc-caps>#2</wc-caps></cite>
+                    </h5>
+                    <p>
+                     From Turkish coffee to differential equations,
+                     one atom at a time.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/02/A.html">
+                        <wc-caps>01</wc-caps>
+                        — Do I know what a filter is?
+                      </a>
+                      <p>
+                        Procrastintroduction.
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/02/A.html#02">
+                        <wc-caps>02</wc-caps>
+                        — Electricity
+                      </a>
+                      <p>
+                        Rock-bottom-up.
+                      </p>
+                    </li>
+                    <!-- @ #03 -->
+                    <li>
+                      <a href="./chapter/02/A.html#03">
+                        <wc-caps>03</wc-caps>
+                        — Ohm's law
+                      </a>
+                      <p>
+                        Spoiler: $ \; U = RI \; $.
+                      </p>
+                    </li>
+                    <!-- @ #04 -->
+                    <li>
+                      <a href="./chapter/02/A.html#04">
+                        <wc-caps>04</wc-caps>
+                        — Electrical breakdown
+                      </a>
+                      <p>
+                        Is this field mandatory?
+                      </p>
+                    </li>
+                    <!-- @ #05 -->
+                    <li>
+                      <a href="./chapter/02/A.html#05">
+                        <wc-caps>05</wc-caps>
+                        — $ DC/AC \; $ (not a typo.)
+                      </a>
+                      <p>
+                        I like Rock'n'Roll.
+                        I like stupid jokes.
+                        I regret nothing.
+                      </p>
+                    </li>
+                    <!-- @ #06 -->
+                    <li>
+                      <a href="./chapter/02/A.html#06">
+                        <wc-caps>06</wc-caps>
+                        — Differential equations
+                      </a>
+                      <p>
+                        The day I met calculus.
+                      </p>
+                    </li>
+                    <!-- @ #BONUS -->
+                    <li>
+                      <a href="./chapter/02/A.html#BONUS">
+                        <wc-caps>Bonus</wc-caps>:
+                        $ RC + DC $
+                      </a>
+                      <p>
+                        An act of candid curiosity turning out fundamental in
+                        Chapter <wc-caps>v</wc-caps>.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
               </li>
-              <!-- Chapter IV -->
+            </menu>
+          </details>
+          <!-- Chapter III -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>iii</wc-caps>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </summary>
+            <menu>
+              <!-- part A -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter IV: Mix with your eyes"
-                    href="chapters/04-mix-with-your-eyes.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    Jargon
-                  </a>
-                </h4>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>a</wc-caps>:
+                      <cite>Noobland <wc-caps>#3</wc-caps></cite>
+                    </h5>
+                    <p>
+                     Where pain starts ending and fun starts starting.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/03/A.html">
+                        <wc-caps>01</wc-caps>
+                        — More calculus (yay!)
+                      </a>
+                      <p>
+                        Calculus, day <wc-caps>2</wc-caps>...
+                        <br/>
+                        Me against my brain. Epic fight. Proper Batrachomyomachia.
+                        <br/>
+                        Only complete demonstration of the chain rule so far though.
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/03/A.html#02">
+                        <wc-caps>02</wc-caps>
+                        — What is sound?
+                      </a>
+                      <p>
+                        Procrastintroduction <wc-caps>#2</wc-caps>.
+                      </p>
+                    </li>
+                    <!-- @ #03 -->
+                    <li>
+                      <a href="./chapter/03/A.html#03">
+                        <wc-caps>03</wc-caps>
+                        — Where were we?
+                      </a>
+                      <p>
+                        Injecting Laplace in Chapter <span class="smallCaps">ii</span>'s
+                        half-solved differential equation.
+                      </p>
+                    </li>
+                    <!-- @ #04 -->
+                    <li>
+                      <a href="./chapter/03/A.html#04">
+                        <wc-caps>04</wc-caps>
+                        — ... what if not?
+                      </a>
+                      <p>
+                        Time invariance reductio ad absurdum.
+                      </p>
+                    </li>
+                    <!-- @ #05 -->
+                    <li>
+                      <a href="./chapter/03/A.html#05">
+                        <wc-caps>05</wc-caps>
+                        — Anti-genesis clear cache
+                      </a>
+                      <p>
+                        Let there be no beginning
+                        (total response, steady-state response).
+                      </p>
+                    </li>
+                    <!-- @ #06 -->
+                    <li>
+                      <a href="./chapter/03/A.html#06">
+                        <wc-caps>06</wc-caps>
+                        — Perpetuum mobile
+                      </a>
+                      <p>
+                        Operational calculus.
+                      </p>
+                    </li>
+                    <!-- @ #07 -->
+                    <li>
+                      <a href="./chapter/03/A.html#07">
+                        <wc-caps>07</wc-caps>
+                        — Across the resistor
+                      </a>
+                      <p>
+                        Second verse, same as the first.
+                      </p>
+                    </li>
+                    <!-- @ #08 -->
+                    <li>
+                      <a href="./chapter/03/A.html#08">
+                        <wc-caps>08</wc-caps>
+                        — Pasghetti
+                      </a>
+                      <p>
+                        Serious stuff. Like, you know, grown-up stuff.
+                      </p>
+                    </li>
+                    <!-- @ #09 -->
+                    <li>
+                      <a href="./chapter/03/A.html#09">
+                        <wc-caps>09</wc-caps>
+                        — $ H(s) $
+                      </a>
+                      <p>
+                        Transfer function, magnitude response, phase response.
+                      </p>
+                    </li>
+                    <!-- @ #10 -->
+                    <li>
+                      <a href="./chapter/03/A.html#10">
+                        <wc-caps>10</wc-caps>
+                        — Jargon
+                      </a>
+                      <p>
+                        LTI, IIR, FB, FF, ZDF, LP, HP, AP, BP, BR (No),
+                        unit-cutoff...
+                      </p>
+                    </li>
+                    <!-- @ #BONUS -->
+                    <li>
+                      <a href="./chapter/03/A.html#BONUS">
+                        <wc-caps>Bonus</wc-caps>:
+                        Rationis Sufficientis
+                      </a>
+                      <p>
+                        Differential equations, transfer functions, block diagrams
+                        and circular causality.
+                      </p>
+                    </li>
+                    <!-- @ #APPENDIX -->
+                    <li>
+                      <a href="./chapter/03/A.html#APPENDIX">
+                        <wc-caps>Appendix</wc-caps>:
+                        <wc-greek>Σύμμιξις ἁπάντων</wc-greek>
+                      </a>
+                      <p>
+                        Filter types...
+                        and circular causality.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
               </li>
-              <!-- Chapter V -->
+            </menu>
+          </details>
+          <!-- Chapter IV -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>iv</wc-caps>:
+              Bode plots
+            </summary>
+            <menu>
+              <!-- part A -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter V: Poles and zeroes"
-                    href="chapters/05-poles-and-zeroes.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    Poles and zeroes
-                  </a>
-                </h4>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>a</wc-caps>
+                      <cite>Logarithms</cite>
+                    </h5>
+                    <p>
+                      Everything you always wanted to know about logarithms,
+                      only not to the point of asking.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/04/A.html">
+                        <wc-caps>01</wc-caps>
+                        — The world as wheel and hallucination
+                      </a>
+                      <p>
+                        Procrastintroduction <wc-caps>#03</wc-caps>.
+                        <br/>
+                        (Laughing Sam's Dice edition)
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/04/A.html#02">
+                        <wc-caps>02</wc-caps>
+                        — Tell me who's that writin'
+                      </a>
+                      <p>
+                        John <mark>the Revelator</mark> Napier
+                        wrote the books of the $ 10^7 $ seals.
+                      </p>
+                    </li>
+                    <!-- @ #03 -->
+                    <li>
+                      <a href="./chapter/04/A.html#03">
+                        <wc-caps>03</wc-caps>
+                        — <wc-ascii>[&nbsp;place_holder&nbsp;]</wc-ascii>
+                      </a>
+                      <p>
+                        (Hyperbolic logarithm.)
+                      </p>
+                    </li>
+                    <!-- @ #04 -->
+                    <li>
+                      <a href="./chapter/04/A.html#04">
+                        <wc-caps>04</wc-caps>
+                        — Gradus ad Wohltemperierte Clavier
+                      </a>
+                      <p>
+                        Mundi Harmoniæ.
+                      </p>
+                    </li>
+                    <!-- @ #05 -->
+                    <li>
+                      <a href="./chapter/04/A.html#05">
+                        <wc-caps>05</wc-caps>
+                        — Big Brother & the holding company
+                      </a>
+                      <p>
+                        An enquiry concerning deciBels.
+                      </p>
+                    </li>
+                    <!-- @ #APPENDIX -->
+                    <li>
+                      <a href="./chapter/04/A.html#APPENDIX">
+                        <wc-caps>Appendix</wc-caps>:
+                        — Ludwig van's Requiem
+                      </a>
+                      <p>
+                        Psychoanalysis of an eschatology through musicology.
+                        <br/>
+                        Off-topic as fuck.
+                        <br/>
+                        Beethoven's pain is my pain.
+                        I had to drop this somewhere.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
               </li>
-              <!-- Chapter VI -->
+              <!-- part B -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter VI: Ones and zeroes"
-                    href="chapters/06-ones-and-zeroes.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    Ones and zeroes
-                  </a>
-                </h4>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <span class="smallCaps">b</span>
+                      <cite>Patent Applied For</cite>
+                    </h5>
+                    <p>
+                      Custom stuff.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #06 -->
+                    <li>
+                      <a href="./chapter/04/B.html">
+                        <wc-caps>06</wc-caps>
+                        — Working-class mirificum transform ®
+                      </a>
+                      <p>
+                        Cheat codes for when <mark>logarithmic axis</mark>
+                        is not a just a box to check.
+                        <br/>
+                        (E.g. GUI design.)
+                      </p>
+                    </li>
+                    <!-- @ #07 -->
+                    <li>
+                      <a href="./chapter/04/B.html#07">
+                        <wc-caps>07</wc-caps>
+                        — Working-class trigonometric deform ®
+                      </a>
+                      <p>
+                        Generalisation of the concepts of period, phase,
+                        peak amplitude and DC offset.
+                        <br/>
+                        (Affine double (in/out) substitution.)
+                        <br/>
+                        Mostly intended for parameters mapping / unit-normalising;
+                        but basically: deform any curve.
+                      </p>
+                    </li>
+                    <!-- @ #08 -->
+                    <li>
+                      <a href="./chapter/04/B.html#08">
+                        <wc-caps>08</wc-caps>
+                        — Working-class modulus fix ®
+                      </a>
+                      <p>
+                        Keep sums of angles inside $ \atanTwo $'s range.
+                        <br/>
+                        Useful for phase plots of high-order filters,
+                        but not only.
+                        <br/>
+                        Also: $ \min $, $ \max $, $ \sgn $,
+                        $ \round $, $ \trunc $, $ \ceil $ and $ \floor $.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
               </li>
-              <!-- Chapter VII -->
+              <!-- part C -->
               <li>
-                <h4>
-                  <a
-                    title="Working-class filter design
-  Chapter VII: Stephen Butterworth"
-                    href="chapters/07-stephen-butterworth.html"
-                    target="_top"
-                    rel="next"
-                    hreflang="en-GB"
-                    type="text"
-                    charset="UTF-8"
-                  >
-                    Stephen Butterworth
-                  </a>
-                </h4>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>c</wc-caps>
+                    </h5>
+                    <p>
+                      In progress.
+                      <br/>
+                      Hopefully some actual Bode plots at some point...
+                    </p>
+                  </summary>
+                </details>
               </li>
-            </ol>
-          </menu>
+            </menu>
+          </details>
+          <!-- Chapter V -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>v</wc-caps>:
+              Poles and zeroes
+            </summary>
+            <menu>
+              <!-- part A -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>a</wc-caps>:
+                      <cite>Polynomials</cite>
+                    </h5>
+                    <p>
+                      Everything you always wanted to know about polynomials,
+                      only not to the point of asking.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/05/A.html">
+                        <wc-caps>01</wc-caps>
+                        — Polynomials: game rules
+                      </a>
+                      <p>
+                        The section of legion words.
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/05/A.html#02">
+                        <wc-caps>02</wc-caps>
+                        — <wc-greek>καὶ βασίλευε</wc-greek> &nbsp;—&nbsp; divide & impera
+                      </a>
+                      <p>
+                        Remanences of occidental imperialism
+                        in elementary-school arithmetic.
+                        <br/>
+                        Labour of social division.
+                        <br/>
+                        Divided nations.
+                        <br/>
+                        The section of legion shitty puns.
+                      </p>
+                    </li>
+                    <!-- @ #03 -->
+                    <li>
+                      <a href="./chapter/05/A.html#03">
+                        <wc-caps>03</wc-caps>
+                        — Three theorems (but who's counting?)
+                      </a>
+                      <p>
+                        Spoiler:
+                        polynomial remainder theorem,
+                        factor theorem,
+                        complex conjugate root theorem.
+                      </p>
+                    </li>
+                    <!-- @ #04 -->
+                    <li>
+                      <a href="./chapter/05/A.html#04">
+                        <wc-caps>04</wc-caps>
+                        — Polypolynomials
+                      </a>
+                      <p>
+                        Not a word.
+                      </p>
+                    </li>
+                    <!-- @ #05 -->
+                    <li>
+                      <a href="./chapter/05/A.html#05">
+                        <wc-caps>05</wc-caps>
+                        — I thought this was gonna be a book about filters...
+                      </a>
+                      <p>
+                        ... yeah, so did I.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- APPENDIX -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      <wc-caps>Appendix</wc-caps>:
+                      <cite>Infinitic</cite>
+                    </h5>
+                    <p>
+                      Not a thing.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/05/appendix.html#alpha">
+                        α —
+                      </a>
+                      <p>
+                        (No name yet.)
+                        <br/>
+                        Infinite canonical form.
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/05/appendix.html#beta">
+                        β —
+                      </a>
+                      <p>
+                        (No name yet.)
+                        <br/>
+                        Infinite factored form.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part B -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>b</wc-caps>
+                    </h5>
+                    <p>
+                      In progress.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #06 -->
+                    <li>
+                      <a href="./chapter/05/B.html">
+                        <wc-caps>06</wc-caps>
+                        — LTI
+                      </a>
+                      <p>
+                        Eventually addressing <mark>linear</mark>
+                        in <mark>linear time-invariant</mark>.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part C -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>c</wc-caps>
+                    </h5>
+                    <p>
+                      Placeholder for fun stuff like
+                      Heaviside step, Dirac delta,
+                      transient/step/impulse response,
+                      convolution.
+                      <br/>
+                      Also eventually dotting the middle &nbsp;i&nbsp; in <mark>IIR</mark>.
+                      <br/>
+                      Even if part <wc-caps>b</wc-caps>
+                      doesn't end up incredibly long, this one still might.
+                      <br/>
+                      Bilateral editorial scheme, parallel-processing-optimised
+                      — the exact appropriate level of meta.
+                    </p>
+                  </summary>
+                </details>
+              </li>
+            </menu>
+          </details>
+          <!-- Chapter VI -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>vi</wc-caps>:
+              Ones and zeroes
+            </summary>
+            <menu>
+              <!-- part A -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>a</wc-caps>:
+                      <cite>Digital</cite>
+                    </h5>
+                    <p>
+                      Discretise intro.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/06/A.html">
+                        <wc-caps>01</wc-caps>
+                        — Machina ex deus (sive Natura)
+                      </a>
+                      <p>
+                        Introduction to sampling. Also basic Boolean algebra.
+                      </p>
+                    </li>
+                    <!-- @ #02 -->
+                    <li>
+                      <a href="./chapter/06/A.html#02">
+                        <wc-caps>02</wc-caps>
+                        —
+                        <wc-greek>Περιπλομένοιο χρόνοιο</wc-greek>
+                      </a>
+                      <p>
+                        Nyquist frequency, Nyquist rate, Nyquist criterion.
+                      </p>
+                    </li>
+                    <!-- @ #BONUS -->
+                    <li>
+                      <a href="./chapter/06/A.html#BONUS">
+                        <wc-caps>Bonus</wc-caps>:
+                        $ \; 1 + 1 \:=\: 1 $
+                      </a>
+                      <p>
+                        Binary algebra, mostly for fun.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part B -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>b</wc-caps>:
+                      <cite>Signal</cite>
+                    </h5>
+                    <p>
+                      Discretise signals.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #03 -->
+                    <li>
+                      <a href="./chapter/06/B.html">
+                        <wc-caps>03</wc-caps>
+                        — Vaticinium ex eventu <wc-caps>(1/2)</wc-caps>
+                      </a>
+                      <p>
+                        Sampling the signal.
+                      </p>
+                    </li>
+                    <!-- @ #04 -->
+                    <li>
+                      <a href="./chapter/06/B.html#04">
+                        <wc-caps>04</wc-caps>
+                        — Commercial break
+                      </a>
+                      <p>
+                        The $ \, \iota \, $ manifesto.
+                      </p>
+                    </li>
+                    <!-- @ #05 -->
+                    <li>
+                      <a href="./chapter/06/B.html#05">
+                        <wc-caps>05</wc-caps>
+                        — Vaticinium ex eventu <wc-caps>(2/2)</wc-caps>
+                      </a>
+                      <p>
+                        Reconstructing the signal.
+                      </p>
+                    </li>
+                    <!-- @ #06 -->
+                    <li>
+                      <a href="./chapter/06/B.html#06">
+                        <wc-caps>06</wc-caps>
+                        — Vaticinium ex eventu <wc-caps>(3/2)</wc-caps>
+                      </a>
+                      <p>
+                        S&H sive ZOH.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part C -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>c</wc-caps>:
+                      <cite>Processing</cite>
+                    </h5>
+                    <p>
+                      Discretise filters (in theory).
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #07 -->
+                    <li>
+                      <a href="./chapter/06/C.html">
+                        <wc-caps>07</wc-caps>
+                        — Yet another integral transform
+                      </a>
+                      <p>
+                        Starts with a Z.
+                      </p>
+                    </li>
+                    <!-- @ #08 -->
+                    <li>
+                      <a href="./chapter/06/C#08.html">
+                        <wc-caps>08</wc-caps>
+                        — One pill makes you larger
+                      </a>
+                      <p>
+                        Bilinear transform.
+                      </p>
+                    </li>
+                    <!-- @ #09 -->
+                    <li>
+                      <a href="./chapter/06/C.html#09">
+                        <wc-caps>09</wc-caps>
+                        — But wait! That's a problem...
+                      </a>
+                      <p>
+                        Frequency <em>response</em> warping.
+                      </p>
+                    </li>
+                    <!-- @ #APPENDIX -->
+                    <li>
+                      <a href="./chapter/06/C.html#APPENDIX">
+                        <wc-caps>Appendix</wc-caps>:
+                        Linear interpolation
+                      </a>
+                      <p>
+                        <wc-greek>Εὐκλείδης</wc-greek>,
+                        postulate <wc-caps>1</wc-caps>.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part D -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>d</wc-caps>:
+                      <cite>Happy together</cite>
+                    </h5>
+                    <p>
+                      Discretise filters (in practice).
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #10 -->
+                    <li>
+                      <a href="./chapter/06/D.html">
+                        <wc-caps>10</wc-caps>
+                        — Muß es seyn?
+                      </a>
+                      <p>
+                        <wc-caps>1</wc-caps>-pole
+                        HP, trapezoidal differentiation.
+                      </p>
+                    </li>
+                    <!-- @ #11 -->
+                    <li>
+                      <a href="./chapter/06/D.html#11">
+                        <wc-caps>11</wc-caps>
+                        — Es muß seyn!
+                      </a>
+                      <p>
+                        <wc-caps>1</wc-caps>-pole
+                        LP, trapezoidal integration.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- part E -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>e</wc-caps>:
+                      <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+                    </h5>
+                    <p>
+                      Nerds only.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #ZWISCHENSPIEL -->
+                    <li>
+                      <a href="./chapter/06/E.html">
+                        [<wc-caps>Zwischenspiel</wc-caps>]
+                      </a>
+                      <p>
+                        Logarithmic middle of the chapter.
+                      </p>
+                    </li>
+                    <!-- @ #12 -->
+                    <li>
+                      <a href="./chapter/06/E.html#12">
+                        <wc-caps>12</wc-caps>
+                        — Is the bilinear transform stable?
+                      </a>
+                      <p>
+                        Spoiler: yes, no, maybe.
+                      </p>
+                    </li>
+                    <!-- @ #13 -->
+                    <li>
+                      <a href="./chapter/06/E.html#13">
+                        <wc-caps>13</wc-caps>
+                        — Transposed Direct Form <wc-caps>ii (tdf2)</wc-caps>
+                      </a>
+                      <p>
+                        First will be last.
+                      </p>
+                    </li>
+                    <!-- @ #14 -->
+                    <li>
+                      <a href="./chapter/06/E.html#14">
+                        <wc-caps>14</wc-caps>
+                        — Yet another working-class hero
+                      </a>
+                      <p>
+                        His name is not Robert Paulson.
+                      </p>
+                    </li>
+                    <!-- @ #15 -->
+                    <li>
+                      <a href="./chapter/06/E.html#15">
+                        <wc-caps>15</wc-caps>
+                        —  <wc-caps>df2, df1 & tdf1</wc-caps>
+                      </a>
+                      <p>
+                        George, Paul & Ringo.
+                      </p>
+                    </li>
+                    <!-- @ #16 -->
+                    <li>
+                      <a href="./chapter/06/E.html#16">
+                        <wc-caps>16</wc-caps>
+                        — All shall pass
+                      </a>
+                      <p>
+                        <wc-caps>Mofo</wc-caps>-filter.
+                      </p>
+                    </li>
+                    <!-- @ #17 -->
+                    <li>
+                      <a href="./chapter/06/E.html#17">
+                        <wc-caps>17</wc-caps>
+                        — <wc-caps>1</wc-caps>-pole RBJ
+                      </a>
+                      <p>
+                        Is this field mandatory?
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+            </menu>
+          </details>
+          <!-- Chapter VII -->
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>vii</wc-caps>:
+              Stephen Butterworth
+            </summary>
+            <menu>
+              <!-- part A -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      part <wc-caps>a</wc-caps>:
+                      <cite>Eponymous</cite>
+                    </h5>
+                    <p>
+                      His name is not Leon Trotsky.
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ #01 -->
+                    <li>
+                      <a href="./chapter/07/A.html">
+                        <wc-caps>01</wc-caps>
+                        — Meet Stephen
+                      </a>
+                      <p>
+                        Deciphering the primary source.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+              <!-- APPENDIX
+                ######  Note for later  ######
+                Apparently there's such a thing as:
 
-          <article>
-            <h4>Why <mark>Working-class</mark>?</h4>
+                  counter(section, lower-greek)
+
+                in CSS...
+                in-DOM style
+                (ideally based on ID for priority automation through selectivity)
+                no?
+                Your zip is down.
+              -->
+              <li>
+                <details class="partToC">
+                  <summary>
+                    <h5>
+                      <wc-caps>Appendix</wc-caps>:
+                      <cite>Post-apocalupsis trigonometry</cite>
+                    </h5>
+                    <p>
+                      A survivalist's guide to triangles and circles.
+                      <br/>
+                      (In progress)
+                    </p>
+                  </summary>
+                  <menu>
+                    <!-- @ ??? -->
+                    <li>
+                      <a href="./chapter/07/appendix.html#alpha">
+                        α —
+                      </a>
+                      <p>
+                        (No title yet.)
+                        <br/>
+                        Probably Pythagoras + Euclid.
+                      </p>
+                    </li>
+                    <!-- @ ??? -->
+                    <li>
+                      <a href="./chapter/07/appendix.html#beta">
+                        β —
+                      </a>
+                      <p>
+                        (No title yet.)
+                        <br/>
+                        Probably Archimedes' $ \pi $-algorithm optimised.
+                      </p>
+                    </li>
+                    <!-- @ ??? -->
+                    <li>
+                      <a href="./chapter/07/appendix.html#beta">
+                        γ —
+                      </a>
+                      <p>
+                        (No title yet.)
+                        <br/>
+                        Probably Angle sum identity.
+                      </p>
+                    </li>
+                    <!-- @ ??? -->
+                    <li>
+                      <a href="./chapter/07/appendix.html#beta">
+                        δ —
+                      </a>
+                      <p>
+                        (No title yet.)
+                        <br/>
+                        Probably trigonometric calculus.
+                      </p>
+                    </li>
+                    <!-- @ ??? -->
+                    <li>
+                      <a href="./chapter/07/appendix.html#beta">
+                        ε —
+                      </a>
+                      <p>
+                        (No title yet.)
+                        <br/>
+                        Probably Euler's identity.
+                      </p>
+                    </li>
+                  </menu>
+                </details>
+              </li>
+            </menu>
+          </details>
+          <!-- Chapter VIII --><!--
+          <details class="chapToC">
+            <summary>
+              Chapter <wc-caps>viii</wc-caps>:
+              $ Q $
+            </summary>
+            <div class="onePart">
+              <p>
+                In progress.
+                <br/>
+                Resonance under control.
+                <br/>
+                An unstable placeholder about stable filters.
+              </p>
+              <menu>-->
+                <!-- @ #01 --><!--
+                <li>
+                  <a href="./chapter/08-Q.html">
+                    <wc-caps>01</wc-caps>
+                    — <wc-greek>Ἐπίκουρος</wc-greek> meets Stephen
+                  </a>
+                  <p>
+                    Butterworth++.
+                  </p>
+                </li>
+              </menu>
+            </div>
+          </details>-->
+        </section>
+
+        <!-- User manual -->
+        <section>
+          <h3>
+            User manual
+          </h3>
+          <wc-ppp>
             <p>
-              Class struggle is hard to deny
-              when it's literally threatening your life.
-              <br/>
-              The word <b class="small-caps Achtung">Anarchy</b>
-              used to haunt the rich in the form of night terrors.
-              <br/>
-              Now they print it on T-shirts
-              and make profit out of it.
+              First of all: if you're reading this on a phone... well — don't?
             </p>
+            <p class="zz">
+              Seriously though:
+              <br/>
+              I don't like phones. I barely have one.
+            </p>
+            <p>
+              Phone-friendly version is somewhere around the end of my infinite todo list.
+              <br/>
+              (Anyone interested in helping:&nbsp;
+              <a
+                title="(new tab just in case)"
+                target="_blank"
+                rel="noopener"
+                href="mailto:antoineportes@duck.com"
+              >antoineportes@duck.com</a>&nbsp;)
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              All external links <b>not in the top bar</b> go to new tabs by default.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              <wc-popup>
+                <span>Brown text</span>
+                <q class="actual-popup">
+                  Yep: even this one.
+                </q>
+              </wc-popup>
+              usually means
+              <mark
+                title="There might be some very stupid Easter eggs here and there."
+              >pop-up on hover</mark>.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Original design, original code.
+            </p>
+            <p class="zz">
+              No WordPress, no Bootstrap, no library &c.
+            </p>
+            <p>
+              All scripts, styles, fonts, images, &c. self-hosted
+              (<a
+                title="GitHub.com | antoineportes/workingClassFilterDesign: HTML version"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/workingClassFilterDesign"
+              >GitHub pages</a>).
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p class="s">
+              I've included the licenses for
+              <a
+                title="MathJax.org | [Home]"
+                target="_blank"
+                rel="noopener"
+                href="https://www.mathjax.org/"
+              >MathJax</a>
+              and the
+              <wc-popup>
+                <span>fonts</span>
+                <q class="actual-popup">
+                  Ysabeau Infant (main)
+                  <br/>
+                  YsabeauSC (small caps)
+                  <br/>
+                  Unifont (inline monospace)
+                  <br/>
+                  IosevkaFixed (code blocks)
+                  <br/>
+                  EBGaramond (Ancient Greek)
+                  <br/>
+                  Mathjax-Modern (maths)
+                </q>
+              </wc-popup>
+              in the root directory.
+            </p>
+            <p>
+              Everything else is
+              <a
+                title="WTFPL.net | Home"
+                target="_blank"
+                rel="noopener"
+                href="https://www.wtfpl.net/"
+              ><cite>Do What the Fuck You Want to Public License</cite></a>.
+              <br/>
+              (In case you don't know it: I believe it's self-explanatory.)
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              About MathJax (anything maths),
+              <br/>
+              I'm using the CHTML script and loading it asynchronously.
+            </p>
+            <p class="zz">
+              What that means: layout loads first, then maths.
+            </p>
+            <p>
+              So if you see ugly stuff like:
+            </p>
+            <p class="Z">
+              <wc-no-math>$$ e^{\pi\sqrt{-1}} + 1 \:=\: 0 $$</wc-no-math>
+            </p>
+            <p>
+              or:
+            </p>
+            <p class="Z">
+              <wc-no-math>$$ \int\limits_a^b
+              f(x)dx \;=\; \lim_{\iota\to\infty} \sum_{n=1}^\iota
+              f\!\left(
+              a \,+\, n\frac{b-a}{\iota}
+              \right) \frac{b-a}{\iota} $$</wc-no-math>
+            </p>
+            <p>
+              or even far worse —
+              <br/>
+              — just give it a sec (two tops here).
+            </p>
+            <p class="zz">
+              If it takes long,
+              then there's a shit-ton of maths on the page. Cool, right?
+              <br/>
+              (Or your network is overloaded.
+              Or Bill Gates didn't pay the bills.)
+            </p>
+            <p>
+              Using SVG would have loaded faster,
+              but this way you can select math-text and copy/paste it as you like.
+            </p>
+            <p class="zz">
+              Also: if you read my HTML files on GitHub pages,
+              you get to copy/paste the LaTeX code.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Once in a while,
+              you may stumble upon words written in
+              German, Ancient Greek, French, Latin, Italian...
+            </p>
+            <p class="n">
+              Don't worry:
+              anything actually required to understand what's happening
+              will be using English.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Finally: I publish
+              <wc-ascii class="Achtung">[in_progress]</wc-ascii>
+              pages.
+            </p>
+            <p class="n">
+              If you're interested in a specific chapter, part or section,
+              <br/>
+              you can watch the (<wc-caps>html</wc-caps>)
+              <a
+                title="GitHub.com | antoineportes/workingClassFilterDesign: HTML version"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/workingClassFilterDesign"
+              >repository</a>
+              on GitHub to get notified,
+              <br/>
+              or let me know via
+              <a
+                title="(new tab just in case)"
+                target="_blank"
+                rel="noopener"
+                href="mailto:antoineportes@duck.com"
+              >email</a>
+              or
+              <a
+                title="GitHub.com | WCFD (original) | Discussions"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/discussions/"
+              >here</a>.
+            </p>
+          </wc-ppp>
+        </section>
+
+        <section>
+          <header>
+            <blockquote>
+              <q>Ma vie elle-même est un fragment.</q>
+              <footer>
+                — Михаил Бакунин
+              </footer>
+            </blockquote>
+          </header>
+          <h3>
+            What's all this?
+          </h3>
+          <figure class="selfQuote">
+            <figcaption>
+              <cite>from
+              <a
+                title="GitHub.com | antoineportes/Working-class-filter-design"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design"
+              >GitHub</a></cite>:
+            </figcaption>
+            <blockquote>
+              <q>Experimental pedagogy:
+              I don't teach, I learn and document along the way.
+              <br/>
+              Anyone can join.</q>
+            </blockquote>
+          </figure>
+          <figure class="selfQuote">
+            <figcaption>
+              <cite>from
+              <a
+                title="KVRaudio.com | Airwindows Dattorro"
+                target="_blank"
+                rel="noopener"
+                href="https://www.kvraudio.com/forum/viewtopic.php?t=628977"
+              >KVR</a></cite>:
+            </figcaption>
+            <blockquote>
+              <q>The book is [...] about self-teaching
+              from someone who went homeless after high-school [...]
+              <br/>
+              while others went to engineering schools.
+              <br/>
+              (I say &lsquo;book&rsquo;
+              because it's shorter than
+              &lsquo;anarcho-nihilistic polymath pedagogy
+              in an experimental open format&rsquo; [...].
+              <br/>
+              The global education system is made by and for top-down thinkers:
+              I'm trying to provide an alternative.)</q>
+            </blockquote>
+          </figure>
+          <figure class="selfQuote">
+            <figcaption>
+              <cite>from
+              <a
+                title="YouTube.com | Airwindows Suzan"
+                target="_blank"
+                rel="noopener"
+                href="https://www.youtube.com/watch?v=ZwUuQKpP8s8"
+              >YouTube</a></cite>:
+            </figcaption>
+            <blockquote>
+              <q>A self-taught philosopher's attempt at science.
+              <br/>
+              Empirical epistemology:
+              &lsquo;A practical essay on the process of learning&rsquo;.</q>
+            </blockquote>
+          </figure>
+          <wc-ppp>
+            <p class="s">
+              These quotes are from the project's early days.
+            </p>
+            <p>
+              I mostly still stand by them.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Now, why <mark>filter design</mark>?
+            </p>
+            <p class="zz">
+              It's growing more and more about maths in general,
+              and less and less about DSP in particular.
+            </p>
+            <p>
+              But the initial impulse happened somewhen during my third attempt
+              at Vadim Zavalishin's <cite>The Art of V.A. Filter Design</cite>.
+              <br/>
+              (Vadim's paying his respect to Donald Knuth,
+              I'm paying mine to Vadim.)
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              I used to regard maths as an out-of-reach discipline
+              and work my way around it.
+            </p>
+            <p class="zz">
+              Some lazy Mephistopheles in my brain
+              had me stop trying whenever facing an integral
+              or a complex sinusoid.
+            </p>
+            <p>
+              When Euler's identity and Vadim's block diagrams finally clicked,
+              <br/>
+              I finally stopped stopping trying.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p class="s">
+              I realised that feeling little makes you little —
+              <br/>
+              — that hard and impossible are distinct concepts.
+            </p>
+            <p>
+              I kicked my own arse and decided to make my perseverance contagious.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Here we are.
+            </p>
+          </wc-ppp>
+        </section>
+
+        <section>
+          <h3>
+            Why Working-class?
+          </h3>
+          <wc-ppp>
+            <p>
+              Class struggle is hard to deny when it's literally threatening your life.
+            </p>
+            <p class="zz">
+              The word
+              <b class="Achtung small-caps">Anarchy</b>
+              used to haunt the rich in the form of night terrors.
+            </p>
+            <p>
+              Now they print it on T-shirts and make profit out of it.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
             <p>
               Check mate in one move.
+            </p>
+            <p class="zz">
+              Discredit the cause, erase the record of deaths by Bourgeoisie,
               <br/>
-              Discredit the cause,
-              erase the record of deaths by Bourgeoisie,
-              <br/>
-              hijack the dream,
-              trademark the fight,
-              feed sheep to the sheep.
-              <br/>
-              That's what the system does.
-              <br/>
-              It has no self-respect.
-              <br/>
-              It makes movies about Mandela
-              filmed with cameras
-              built by slave-children in China.
-              <br/>
-              It swallows everything
-              and shits it out as commodities.
-              <br/>
-              Even its enemies.
-              Especially its enemies.
-              <br/>
-              <cite><b>Ungeheure Waarensammlung</b></cite>.
-              <br/>
-              You think brain rot is fun?
-              <br/>
-              Good.
-              <br/>
-              Produce, consume, repeat.
+              hijack the dream, trademark the fight, feed sheep to the sheep.
             </p>
             <p>
-              Meanwhile your leaders
-              are focused on transhumanism
-              and eternal life...
-              <br/>
+              That's what the system does.
+            </p>
+            <p class="zz">
+              It has no self-respect.
+            </p>
+            <p>
+              It makes movies about Nelson Mandela
+              filmed with cameras built by slave-children in China.
+            </p>
+            <p class="zz">
+              It swallows everything and shits it out as commodities.
+            </p>
+            <p>
+              Even its enemies. Especially its enemies.
+            </p>
+            <p class="y">
+              <cite>Ungeheure Waarensammlung</cite>.
+            </p>
+            <p>
+              You think brain rot is fun?
+            </p>
+            <p>
+              Good.
+            </p>
+            <p class="n">
+              Produce, consume, repeat.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Meanwhile your leaders are focused on transhumanism and eternal life...
+            </p>
+            <p class="zz">
               Still taking <cite>Übermensch</cite> literally.
-              <br/>
-              Still profaning <span class="small-caps">Zarathustra</span>
+            </p>
+            <p>
+              Still profaning <cite><b>Zarathustra</b></cite>
               while making sure you never read it.
             </p>
+          </wc-ppp>
+          <wc-ppp>
             <p>
               If the system wants to eat us so bad —
               <br/>
               — let us become poison.
             </p>
+          </wc-ppp>
+          <wc-ppp>
             <p>
               Billionaires kill?
               <br/>
               Kill billionaires.
             </p>
-            <p>
+          </wc-ppp>
+          <wc-ppp>
+            <p class="S">
               My race is human.
               <br/>
               My gender is irrelevant.
             </p>
             <p>
               My flag is black.
-              <br/>
+            </p>
+            <p class="zz">
               My frontiers are not.
-              <br/>
+            </p>
+            <p>
               My nation is Working-class.
             </p>
-          </article>
+          </wc-ppp>
+        </section>
+
+        <section>
+          <h3>
+            Ok... and how's that not off-topic?
+          </h3>
+          <wc-ppp>
+            <p>
+              Quit social performance.
+            </p>
+            <p class="zz">
+              Live outside of the dominant-dominee toxic dichotomy.
+            </p>
+            <p>
+              Fuck domination, fuck hierarchy.
+            </p>
+            <p class="zz">
+              Don't be polite.
+            </p>
+            <p>
+              Respect the respectable.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Hate the useless and build the rest.
+            </p>
+            <p class="zz">
+              Craft your own tools.
+            </p>
+            <p>
+              Learn by yourself.
+            </p>
+            <p class="zz">
+              Think for yourself.
+            </p>
+            <p>
+              Live without debt.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Freedom starts in your brain.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              Embrace error, learn by fixing, teach by learning.
+            </p>
+            <p class="zz">
+              Fail in public, laugh at yourself.
+            </p>
+            <p>
+              Kill your ego.
+            </p>
+            <p class="zz">
+              Own your true self in front of the performers.
+            </p>
+            <p>
+              Be the ruthless voice of the truth — a breathing refutation.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+             Question the dogma.
+            </p>
+            <p class="zz">
+              Reject the shortcut.
+            </p>
+            <p>
+             Love the struggle.
+            </p>
+            <p class="zz">
+              Harden your skin.
+            </p>
+            <p>
+             Depend on no thing.
+            </p>
+            <p class="zz">
+              Depend on no one.
+            </p>
+            <p>
+             Autonomy, autonomy at last.
+            </p>
+            <p class="zz">
+              Be free.
+            </p>
+            <p>
+             Be free.
+            </p>
+            <p class="n">
+              Be fucking free.
+            </p>
+          </wc-ppp>
+          <wc-ppp>
+            <p>
+              (Don't forget to have fun once in a while.)
+            </p>
+          </wc-ppp>
+        </section>
+
+        <footer id="back2ToC">
+          <p>
+            &#x2191;&#x00A0;&#x00A0;<a
+              href="#ToC"
+            >(back to Table of contents)</a>&#x00A0;&#x00A0;&#x2191;
+          </p>
+        </footer>
+
+      </main>
 
 
-          <footer>
-            &COPY; &nbsp; No, thanks.
-          </footer>
+      <footer>
+        &COPY; &nbsp; No, thanks.
+      </footer>
 
 
-        </main><!-- End Main -->
-      </wc-index-wrap>
+    </wc-cosmic-wrap>
 
 
-
-    </body>
+  </body>
 
 
 </html>

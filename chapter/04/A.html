@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <head>
+    <title>IV: Bode plots (part A) | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- Style -->
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="../../assets/css/main.css"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="../../assets/javascript/layout.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      defer
+      src="../../assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
+
+
+
+  <body>
+
+
+    <nav>
+
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="../../"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
+        </button>
+        <menu>
+          <!-- I. Analytic signals -->
+          <li>
+            <h3>
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals
+            </h3>
+            <!-- part A -->
+            <a
+              href="../01/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#1</wc-caps></cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../01/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Geburt der Tragödie</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../01/C.html"
+            >
+              <em>part <wc-caps>c</wc-caps></em>:
+              <cite>Swiß Tome I</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../01/D.html"
+            >
+              <em>part <wc-caps>d</wc-caps></em>:
+              <cite>Swiß Tome II</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../01/E.html"
+            >
+              <em>part <wc-caps>e</wc-caps></em>:
+              <cite>Cardinal sin</cite>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </h3>
+            <!-- part A -->
+            <a
+              href="../02/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#2</wc-caps></cite>
+            </a>
+          </li>
+          <!-- III.  =  I + II -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </h3>
+            <!-- part A -->
+            <a
+              href="../03/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#3</wc-caps></cite>
+            </a>
+          </li>
+          <!-- IV. Bode plots -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots
+            </h3>
+            <!-- part A -->
+            <a
+              href="../04/A.html"
+              class="current"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Logarithms</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../04/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Patent Applied For</cite>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../05/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Polynomials</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../05/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Infinitic</cite>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../06/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Digital</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../06/B.html"
+            >
+              <em>part<wc-caps>b</wc-caps></em>:
+              <cite>Signal</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../06/C.html"
+            >
+              <em>part<wc-caps>c</wc-caps></em>:
+              <cite>Processing</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../06/D.html"
+            >
+              <em>part<wc-caps>d</wc-caps></em>:
+              <cite>Happy together</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../06/E.html"
+            >
+              <em>part<wc-caps>e</wc-caps></em>:
+              <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </h3>
+            <!-- part A -->
+            <a
+              href="../07/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Eponymous</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../07/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Post-apocalupsis trigonometry</cite>
+            </a>
+          </li>
+        </menu>
+      </div>
+
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
+
+
+
+    <!--  ======  ..C..O..S..M..I..C.. ..W..R..A..P..  ======  -->
+    <wc-cosmic-wrap style="--sectionOffset: 0">
+
+
+      <!-- ==== .L.E.F.T. .P.A.N.E.L. ==== -->
+      <aside>
+        <!-- Side-bar header -->
+        <header>
+          <!-- chapter title -->
+          <h2>
+            <em>Chapter IV</em>
+            <br/>
+            Bode plots
+            <br/>
+            <small>part <wc-caps>a</wc-caps></small>
+          </h2>
+          <!-- arrow -->
+          <button onclick="toggleSidebar()" title="(collapse side bar)">
+            <span>&xlarr;</span>
+          </button>
+        </header>
+        <details id="OG">
+          <summary>ASCII version</summary>
+          <menu>
+            <li>
+              <a
+                title="GitHub | antoineportes / Working-class-filter-design / Chapter 04: Bode plots, part A"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 04_ Bode plots, part A"
+              >view on GitHub</a>
+            </li>
+            <li>
+              <a
+                title="(new tab, just in case)
+(( right click, save as... for direct download ))"
+                target="_blank"
+                rel="noopener"
+                href="https://raw.githubusercontent.com/antoineportes/Working-class-filter-design/refs/heads/main/Chapter 04_ Bode plots, part A"
+              >download raw text</a>
+            </li>
+          </menu>
+        </details>
+        <!-- Sections list -->
+        <nav>
+          <ul>
+            <!-- top -->
+            <li>
+              <a href="#top">
+                &uparrow; (Top)
+              </a>
+            </li>
+            <!-- #01  The world as wheel and hallucination -->
+            <li>
+              <a
+                href="#01"
+                data-target="01"
+                title="The world as wheel and hallucination"
+              >
+                The world as wheel and hallucination
+              </a>
+            </li>
+            <!-- #02  Tell me who's that writin' -->
+            <li>
+              <a
+                href="#02"
+                data-target="02"
+                title="Tell me who's that writin'"
+              >
+                Tell me who's that writin'
+              </a>
+            </li>
+            <!-- #03  [ place_holder ] -->
+            <li>
+              <a
+                href="#03"
+                data-target="03"
+                title="[ place_holder ]"
+              >
+                <wc-ascii>[&nbsp;place_holder&nbsp;]</wc-ascii>
+              </a>
+            </li>
+            <!-- #04  Gradus ad Wohltemperierte Clavier -->
+            <li>
+              <a
+                href="#04"
+                data-target="04"
+                title="Gradus ad Wohltemperierte Clavier"
+              >
+                Gradus ad Wohltemperierte Clavier
+              </a>
+            </li>
+            <!-- #05  Big Brother & the holding company -->
+            <li>
+              <a
+                href="#05"
+                data-target="05"
+                title="Big Brother & the holding company"
+              >
+                Big Brother & the holding company
+              </a>
+            </li>
+            <!-- APPENDIX:  Beethoven's Requiem -->
+            <li>
+              <a
+                href="#APPENDIX"
+                data-target="APPENDIX"
+                title="Beethoven's Requiem"
+              >
+                Ludwig van's Requiem
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="handle"></div>
+      </aside>
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <main>
+
+
+        <!-- == CHAPTER == -->
+        <wc-chapter id="top">
+          <!-- = Chapter title = -->
+          <h2>
+            <em>Chapter IV</em>:
+            Bode plots
+            <br/>
+            <small>part <wc-caps>a</wc-caps></small>
+          </h2>
+
+
+          <!-- section #01 -->
+          <section id="01">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>You've gotta redefine yourself if you wish to find
+                <br/>
+                The crystal visions of an open mind.</q>
+                <footer>
+                  — George Kinney (<cite>Starvation</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              The world as wheel and hallucination
+            </h3>
+
+            <wc-ppp>
+              <p>
+                In a universe governed by ubiquitous and permanent causality,
+                <br/>
+                everything relies on everything
+                across the whole infinity of the space-time continuum.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Does <mark>proportional to its own rate of change</mark>
+                relate to anything known?
+              </p>
+              <p class="n">
+                Is <mark>whole infinity</mark>
+                more paradoxical than $ \; e^x \,=\, 0 \; $?
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Real life equations are differential by essence.
+              </p>
+              <p class="n S">
+                Arithmetic will tell you how many fingers are raised —
+                <br/>
+                — never how much energy raises a finger.
+              </p>
+              <p>
+                Hence so many phenomena evolving across space-time
+                with an exponential curve.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Yet we tend to perceive them as linear.
+              </p>
+              <p class="zz">
+                Which means that our brain
+                constantly performs a mathematical transform:
+                <br/>
+                the reciprocal to exponentiation — logarithms.
+              </p>
+              <p>
+                Extracting actual constants out of constant proportionality.
+              </p>
+              <p class="n S">
+                Bending curves to make them perfectly straight.
+              </p>
+              <wc-comment>
+                <p>
+                  People with zero mathematical education count
+                  <a
+                    title="Wikipedia.org | Logarithm — Psychology"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://en.wikipedia.org/wiki/Logarithm#Psychology"
+                  >as such</a>:
+                </p>
+                <p class="small-caps Z">
+                  1 &nbsp; 2 &nbsp; 3 &nbsp; 4 &nbsp; 5 &nbsp;
+                  6 &nbsp; 7 &nbsp; 8 &nbsp; 9
+                  <br/>
+                  10 &nbsp; 20 &nbsp; 30 &nbsp; 40 &nbsp; 50 &nbsp;
+                  60 &nbsp; 70 &nbsp; 80 &nbsp; 90
+                  <br/>
+                  100 &nbsp; 200 &nbsp; 300 &nbsp; 400 &nbsp;
+                  500 &nbsp; 600 &nbsp; 700 &nbsp; 800 &nbsp; 900
+                  <br/>
+                  1000 &nbsp; 2000 &nbsp; 3000 ...
+                </p>
+                <p>
+                  Rebuilding this primary instinct
+                  took erudite mathematicians many centuries.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Of course all this, to some extent, relies on convention.
+              </p>
+              <p class="zz">
+                Everything is exponential because we assume space-time is linear.
+              </p>
+              <p>
+                Maybe space-time is logarithmic and everything is linear...
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Maybe $ \; E \,=\, m + 2c \; $?
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p class="s">
+                Maybe the Big Bang is not a moment?
+              </p>
+              <p>
+                Maybe it's an asymptote?
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                But...
+              </p>
+              <p class="zz">
+                If space-time is logarithmic,
+                <br/>
+                then it's something's logarithm...
+              </p>
+              <p>
+                $ t \,=\, \ln\bigl( $&nbsp;what exactly?&nbsp;$ \bigr) \; $
+                ... $ \; e^t \; $?
+              </p>
+              <p class="zz">
+                Anything less tautological?
+              </p>
+              <p>
+                $ e^{j\omega t} \; $?
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                The only way permanent exponential growth ab æterno
+                hasn't blown out to überall entropy yet,
+                <br/>
+                is if Κόσμος is a Riemann hypersphere.
+              </p>
+              <p class="N">
+                (Assuming there's such a thing as
+                unbounded permanent exponential growth...)
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Speaking the universe in real algebra,
+                <br/>
+                real trigonometry,
+                <br/>
+                real calculus...
+                <br/>
+                feels like translating Kant into Mandarin Chinese.
+              </p>
+              <p class="n">
+                Forcing a language's logic
+                to map itself onto a distinct language's logic.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Perhaps the illusion of time passing
+                <br/>&nbsp;&nbsp;
+                is what has us mistake circles for waves...
+              </p>
+              <p class="zz">
+                Perhaps waves and particles
+                would be an undeniably united whole,
+                <br/>&nbsp;&nbsp;
+                were we somehow able
+                to incorporate imaginary space-time in our observations.
+              </p>
+              <p>
+                Perhaps we exist in 8 dimensions and our senses are half-blind.
+              </p>
+              <p class="zz">
+                Perhaps reality is nothing but circles
+                inside circles inside circles...
+              </p>
+              <p>
+                Perhaps we're stuck on a circumference
+                and hallucinate a straight line.
+              </p>
+              <p class="zz">
+                Perhaps time is a looped palindrome,
+                <br/>&nbsp;&nbsp;
+                and the concepts of ending and beginning are nonsensical.
+              </p>
+              <p>
+                Perhaps <wc-geek>Ἐμπεδοκλῆς</wc-geek>
+                has been singing the Ewige Wiederkunft all along.
+              </p>
+              <p class="zz">
+                Perhaps matter is not inside time.
+              </p>
+              <p>
+                Perhaps time is inside matter.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Immanuel called space-time:
+                <br/>
+                the a priori intuition, the conditions for experience —
+                <br/>
+                — the pre-empirical shape of our understanding...
+              </p>
+              <p class="zz">
+                What if subjects are also objects?
+              </p>
+              <p>
+                If space-time is the form of my perception
+                — what if you perceive me?
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Dead is god and we landscape the map,
+                <br/>
+                blah blah blah nothing is real...
+              </p>
+              <p class="zz">
+                Negative dialectics and lysergic metaphysics.
+                <br/>
+                You're goldbluming, Jeff.
+              </p>
+              <p>
+                ... Spiraling about spirals...
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Now that I've lost your attention:
+                <br/>
+                that's why you never implement positive feedback
+                without a ceiling.
+              </p>
+            </wc-ppp>
+
+          </section><!-- end #01 -->
+
+
+          <!-- section #02 -->
+          <section id="02">
+            <!-- section title -->
+            <h3>Tell me who's that writin'</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #02 -->
+
+
+          <!-- section #03 -->
+          <section id="03">
+            <!-- section title -->
+            <h3>
+              <wc-ascii>[&nbsp;place_holder&nbsp;]</wc-ascii>
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #03 -->
+
+
+          <!-- section #04 -->
+          <section id="04">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>It's my wife and it's my life, haha</q>
+                <footer>
+                  — Lou Reed (<cite>Heroin</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Gradus ad Wohltemperierte Clavier
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #04 -->
+
+
+          <!-- section #05 -->
+          <section id="05">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Every person who shall monopolize, or attempt to monopolize,
+                <br/>
+                or combine or conspire with any other person or persons,
+                <br/>
+                to monopolize any part of the trade or commerce among the several States,
+                <br/>
+                or with foreign nations,
+                <br/>
+                shall be deemed guilty of a misdemeanor [...]</q>
+                <footer>
+                  — <cite>Sherman Act, section <wc-caps>2</wc-caps></cite>
+                  (<wc-caps>1890</wc-caps>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Big Brother & the holding company
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #05 -->
+
+
+            <!-- = APPENDIX = -->
+            <section id="APPENDIX">
+              <!-- top quote -->
+              <header>
+                <blockquote>
+                  <q>c'est reposant, la tragédie,
+                  <br/>
+                  parce qu'on sait qu'il n'y a plus d'espoir,
+                  <br/>
+                  le sale espoir&nbsp;;&nbsp;</q>
+                  <footer>
+                    — Jean Anouilh
+                    (<cite>Antigone</cite>)
+                  </footer>
+                </blockquote>
+                <blockquote>
+                  <q>Why do the birds go on singing?</q>
+                  <footer>
+                    — Skeeter Davis
+                    (<cite>The end of the world</cite>)
+                  </footer>
+                </blockquote>
+              </header>
+              <!-- section title -->
+              <h3>Ludwig van's Requiem</h3>
+
+              <wc-ppp>
+                <wc-comment>
+                  <p>
+                    Why such an off-topic appendix?
+                  </p>
+                  <p class="zz">
+                    Beauty feeds on pain.
+                    <br/>
+                    (Aristotle famously called this <wc-greek>κάθαρσις</wc-greek>.)
+                  </p>
+                  <p>
+                    This piece of music is too much beauty for my stomach.
+                  </p>
+                  <p class="zz">
+                    I had to spit out somewhere.
+                  </p>
+                  <p>
+                    And I'm not writing anywhere else.
+                  </p>
+                </wc-comment>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Robert Schumann has argued that the <cite>Allegretto</cite>
+                  from Beethoven's <wc-caps>7</wc-caps><sup>th</sup>
+                  symphony,
+                  <br/>
+                  is not an actual Allegretto,
+                  <br/>
+                  but rather a funeral march.
+                </p>
+                <p class="N">
+                  Hollywood has since made habit of using it
+                  as the soundtrack to the end of the world.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Listen to the first violins.
+                </p>
+                <p class="zz">
+                  Especially bars <wc-caps>76</wc-caps> to <wc-caps>87</wc-caps>
+                  of the <cite>Allegretto</cite>.
+                </p>
+                <p>
+                  Especially bar <wc-caps>84</wc-caps>.
+                  <br/>
+                  (pp. <wc-caps>79-80</wc-caps>, <cite>Steiner & Co.</cite>,
+                  <wc-caps>1816</wc-caps>)
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p class="s">
+                  This is not a melody.
+                </p>
+                <p>
+                  This is a crying outburst.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p class="s">
+                  Leopold Stokowski knew it.
+                </p>
+                <p>
+                  He's always emphasised the portamento and exaggerated the crescendo.
+                  <br/>
+                  <small>($ \approx{} $03:16$ {}\to{}\approx{} $03:28)</small>
+                </p>
+              </wc-ppp>
+
+              <iframe
+                class="player"
+                id="beethoven-7-2-stokowski-1927"
+                src="../../audio/player.html?src=beethoven-7-2-stokowski-1927"
+              ></iframe>
+
+              <wc-ppp>
+                <p>
+                  Now listen to the harmony.
+                </p>
+                <p class="zz">
+                  Nothing but pedal notes and asynchronous downward chromaticism.
+                </p>
+                <p>
+                  Like an edifice falling apart.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Something is trying to hold up during an endless free fall.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  What I personally hear:
+                  <br/>
+                  Ludwig sitting in front of his keyboard,
+                  <br/>
+                  hitting the same A over and over,
+                  <br/>
+                  hearing it less and less;
+                  <br/>
+                  trying C, trying all octaves...
+                </p>
+                <p class="zz">
+                  Exploding in tears because his hearing is leaving.
+                </p>
+                <p>
+                  The end of the world at least.
+                </p>
+                <p class="zz">
+                  Destroying beauty by diminishing all major thirds without embellishments —
+                  <br/>
+                  — because: why bother? Music is dead. Joy is dead. Everything is dead.
+                </p>
+                <p>
+                  Only to be caught back by his unescapable, unbearable genius:
+                  <br/>
+                  even <b class="small-caps">that</b> is fucking beautiful.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Robert is almost right.
+                </p>
+                <p class="zz">
+                  But a march implies walking on some ground.
+                </p>
+                <p>
+                  What if these are the very ground's funerals?
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  After the first climax,
+                  <br/>
+                  the woodwinds paint a pastoral landscape
+                  over pseudo-waltz triplet-arpeggi.
+                </p>
+                <p class="n">
+                  The first violins eventually join the choir.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Then you realise: the timpani have kept marching all along.
+                </p>
+                <p class="zz">
+                  A stubborn clockwork tragedy.
+                </p>
+                <p>
+                  The brain wanders but the heart remembers its pain.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Something was dreaming during an endless free fall.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  All forces converge and join in unison,
+                  <br/>
+                  trying to break the pattern.
+                </p>
+                <p class="zz">
+                  It fails.
+                </p>
+                <p>
+                  First violins shut up.
+                </p>
+                <p class="n">
+                  The march goes on marching.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Second escape tentative: a literal fugue.
+                </p>
+                <p class="zz">
+                  The chain reaction builds up.
+                </p>
+                <p>
+                  First violins get fatally sucked in.
+                </p>
+                <p class="zz">
+                  The very subject was always marching.
+                </p>
+                <p>
+                  The march never stopped.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Forces join again against the pattern.
+                </p>
+                <p class="zz">
+                  Only for it to explode.
+                </p>
+                <p>
+                  The march is yelling.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  A second oneiric pastorale.
+                </p>
+                <p class="n">
+                  This time precipitated, unprepared, soon fading down.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  The dream knows it's dreaming.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Desperate attempt. Last resort.
+                </p>
+                <p class="n S">
+                  A sudden C major cadence.
+                </p>
+                <p>
+                  It echoes in A minor.
+                </p>
+                <p class="n">
+                  The march slaps back.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Again. Idem.
+                </p>
+                <p class="n">
+                  The march won't stop.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Something is shutting down, losing its voice.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Something — everything — surrenders.
+                </p>
+                <p class="N">
+                  Silence wins.
+                </p>
+              </wc-ppp>
+
+            </section><!-- end APPENDIX -->
+
+
+        </wc-chapter>
+
+
+        <footer>
+          &COPY; &nbsp; No, thanks.
+        </footer>
+
+
+      </main><!-- End Main -->
+
+
+    </wc-cosmic-wrap>
+
+
+  </body>
+
+
+</html>

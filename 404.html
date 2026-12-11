@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>404 | Working-class filter design</title>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="author" content="0im"/>
+  <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+  <script>
+    const isLocal =
+      location.hostname === "localhost" ||
+      location.hostname === "127.0.0.1";
+    const base = document.createElement("base");
+    base.href = isLocal ? "/" : "/workingClassFilterDesign/";
+    document.head.prepend(base);
+  </script>
+  <link
+    rel="preload"
+    href="./assets/fonts/dos437/perfectDosVga437Win.ttf"
+    as="font"
+    type="font/ttf"
+    crossorigin
+  >
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="icon" type="image/x-icon" href="./assets/favicon/favicon.ico">
+  <link rel="icon" href="./assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon.png">
+  <style>
+    @font-face
+    {
+      font-family: 'Perfect DOS VGA 437';
+      font-style: normal;
+      font-display: fallback;
+      src:
+        url('./assets/fonts/dos437/perfectDosVga437Win.ttf')
+        format('truetype');
+    }
+    :root
+    {
+      --BSOD: #0000aa;
+      --foo: #aaaaaa;
+      --bar: 'Perfect DOS VGA 437';
+      --white: #ffffff;
+    }
+    html
+    {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      & body
+      {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background-color: var(--BSOD);
+        font-family: var(--bar);
+        & main
+        {
+          display: block;
+          width: 800px;
+          max-width: 100%;
+          height: fit-content;
+          margin: 128px auto 0;
+          padding: 0;
+          background: none;
+          font-family: var(--bar);
+          font-size: 16px;
+          font-weight: normal;
+          & *
+          {
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: inherit;
+            line-height: 100%;
+          }
+          h1
+          {
+            width: fit-content;
+            max-width: 100%;
+            margin: auto;
+            padding: 0 10px;
+            background-color: var(--foo);
+            color: var(--BSOD);
+          }
+          p
+          {
+            display: block;
+            margin: 16px 32px;
+            background: none;
+            color: var(--white);
+            & a
+            {
+              display: inline-block;
+              margin: 0;
+              padding: 0 10px;
+              text-decoration: none;
+              &:link, &:visited
+              {
+                background-color: transparent;
+                color: var(--foo);
+              }
+              &:active, &:hover
+              {
+                background-color: var(--foo);
+                color: var(--BSOD);
+              }
+            }
+          }
+          footer
+          {
+            display: block;
+            width: fit-content;
+            margin: 16px auto;
+            background: none;
+            color: var(--white);
+            & #_
+            {
+              display: inline-block;
+              border: none;
+              border-bottom: 2px solid var(--foo);
+              box-sizing: border-box;
+              height: 16px;
+              animation: blink 2.5s infinite;
+            }
+          }
+        }
+      }
+    }
+    @keyframes blink
+    {
+      0% {opacity: 1;}
+      49% {opacity: 1;}
+      50% {opacity: 0;}
+      100% {opacity: 0;}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>
+      Working-class filter design
+    </h1>
+    <p>
+      An error has occurred. To continue:
+    </p>
+    <p>
+      LINK:
+      <a
+        title=""
+        target="_self"
+        rel="noopener"
+        href="https://www.antoineportes.com/workingClassFilterDesign/"
+      >Working-class filter design (HTML)</a>
+    </p>
+    <p>
+      LINK:
+      <a
+        title=""
+        target="_self"
+        rel="noopener"
+        href="https://github.com/antoineportes/Working-class-filter-design"
+      >Working-class filter design (GitHub)</a>
+    </p>
+    <p>
+      LINK:
+      <a
+        title=""
+        target="_blank"
+        rel="noopener"
+        href="https://archive.org/details/anarchist-cookbook-william-powell_202510"
+      >The Anarchist Cookbook (archive.org)</a>
+    </p>
+    <p>
+      Press WIN+R, ALT+F4, ENTER to shut down your computer.
+      <br/>
+      If you do this, you will hate me forever.
+    </p>
+    <p>
+      Error: 404
+    </p>
+    <footer>
+      Click any link to continue
+      <span id="_">&nbsp;</span>
+    </footer>
+  </main>
+</body>
+</html>

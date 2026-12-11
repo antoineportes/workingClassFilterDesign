@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <head>
+    <title>I: Analytic signals (part A) | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- Style -->
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="../../assets/css/main.css"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="../../assets/javascript/layout.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      refer
+      src="../../assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
+
+
+
+  <body>
+
+
+    <nav>
+
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="../../"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
+        </button>
+        <menu>
+          <!-- I. Analytic signals -->
+          <li>
+            <h3>
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals
+            </h3>
+            <!-- part A -->
+            <a
+              href="../01/A.html"
+              class="current"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#1</wc-caps></cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../01/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Geburt der Tragödie</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../01/C.html"
+            >
+              <em>part <wc-caps>c</wc-caps></em>:
+              <cite>Swiß Tome I</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../01/D.html"
+            >
+              <em>part <wc-caps>d</wc-caps></em>:
+              <cite>Swiß Tome II</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../01/E.html"
+            >
+              <em>part <wc-caps>e</wc-caps></em>:
+              <cite>Cardinal sin</cite>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </h3>
+            <!-- part A -->
+            <a
+              href="../02/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#2</wc-caps></cite>
+            </a>
+          </li>
+          <!-- III.  =  I + II -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </h3>
+            <!-- part A -->
+            <a
+              href="../03/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#3</wc-caps></cite>
+            </a>
+          </li>
+          <!-- IV. Bode plots -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots
+            </h3>
+            <!-- part A -->
+            <a
+              href="../04/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Logarithms</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../04/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Patent Applied For</cite>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../05/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Polynomials</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../05/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Infinitic</cite>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../06/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Digital</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../06/B.html"
+            >
+              <em>part<wc-caps>b</wc-caps></em>:
+              <cite>Signal</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../06/C.html"
+            >
+              <em>part<wc-caps>c</wc-caps></em>:
+              <cite>Processing</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../06/D.html"
+            >
+              <em>part<wc-caps>d</wc-caps></em>:
+              <cite>Happy together</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../06/E.html"
+            >
+              <em>part<wc-caps>e</wc-caps></em>:
+              <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </h3>
+            <!-- part A -->
+            <a
+              href="../07/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Eponymous</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../07/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Post-apocalupsis trigonometry</cite>
+            </a>
+          </li>
+        </menu>
+      </div>
+
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
+
+
+
+    <!--  ======  ..C..O..S..M..I..C.. ..W..R..A..P..  ======  -->
+    <wc-cosmic-wrap style="--sectionOffset: 0">
+
+
+      <!-- ==== .L.E.F.T. .P.A.N.E.L. ==== -->
+      <aside>
+        <!-- Side-bar header -->
+        <header>
+          <!-- chapter title -->
+          <h2>
+            <em>Chapter I</em>
+            <br/>
+            Analytic signals
+            <br/>
+            <small>part <wc-caps>a</wc-caps></small>
+          </h2>
+          <!-- arrow -->
+          <button onclick="toggleSidebar()" title="(collapse side bar)">
+            <span>&xlarr;</span>
+          </button>
+        </header>
+        <details id="OG">
+          <summary>ASCII version</summary>
+          <menu>
+            <li>
+              <a
+                title="GitHub | antoineportes / Working-class-filter-design / Chapter 01: Analytic signals, part A"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 01_ Analytic signals/"
+              >view on GitHub</a>
+            </li>
+            <li>
+              <a
+                title="(new tab, just in case)
+(( right click, save as... for direct download ))"
+                target="_blank"
+                rel="noopener"
+                href="https://raw.githubusercontent.com/antoineportes/Working-class-filter-design/refs/heads/main/Chapter 01_ Analytic signals/"
+              >download raw text</a>
+            </li>
+          </menu>
+        </details>
+        <!-- Sections list -->
+        <nav>
+          <ul>
+            <!-- top -->
+            <li>
+              <a href="#top">
+                &uparrow; (Top)
+              </a>
+            </li>
+            <!-- #01  Complex numbers -->
+            <li>
+              <a
+                href="#01"
+                data-target="01"
+                title="Complex numbers"
+              >
+                Complex numbers
+              </a>
+            </li>
+            <!-- #02  Euler's formula -->
+            <li>
+              <a
+                href="#02"
+                data-target="02"
+                title="Euler's formula"
+              >
+                Euler's formula
+              </a>
+            </li>
+            <!-- #03  Amplitude, frequency & phase -->
+            <li>
+              <a
+                href="#03"
+                data-target="03"
+                title="Amplitude, frequency & phase"
+              >
+                Amplitude, frequency & phase
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="handle"></div>
+      </aside>
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <main>
+
+
+        <!-- == CHAPTER == -->
+        <wc-chapter id="top">
+          <!-- = Chapter title = -->
+          <h2>
+            <em>Chapter I</em>:
+            Analytic signals
+            <br/>
+            <small>part <wc-caps>a</wc-caps></small>
+          </h2>
+
+
+          <!-- section #01 -->
+          <section id="01">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Feed your head.</q>
+                <footer>
+                  — Grace Slick
+                  (<cite>White Rabbit</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>Complex numbers</h3>
+
+            <wc-ppp>
+              <wc-comment>
+                <wc-ppp class="no-x-pad">
+                  <h4>
+                    Pre-scriptum <wc-caps>1</wc-caps>:
+                  </h4>
+                  <wc-pp>
+                    <p class="zz">
+                      I use Greek letters.
+                    </p>
+                    <p>
+                      When I'm not familiar with a symbol,
+                      <br/>
+                      I can't pronounce the sentence using it
+                      and tend not to understand what I read.
+                    </p>
+                    <p class="zz">
+                      If you're not familiar with Greek letters,
+                      <br/>
+                      report to this chapter's appendix
+                      and come back when you're ready.
+                    </p>
+                    <p>
+                      Just an advice. You'll do what you will of course.
+                    </p>
+                  </wc-pp>
+                </wc-ppp>
+                <h4>
+                  Pre-scriptum <wc-caps>2</wc-caps>:
+                </h4>
+                <wc-pp>
+                  <p class="n">
+                    Some
+                    <a
+                      title="Wikipedia.org | Trigonometry"
+                      target="_blank"
+                      rel="noopener"
+                      href="https://en.wikipedia.org/wiki/Trigonometry"
+                    >trigonometry</a>
+                    happens in this chapter.
+                  </p>
+                  <p class="zz">
+                    Prior knowledge in fact required...
+                  </p>
+                  <p>
+                    You'll find all the pre-requirements
+                    at the end of Chapter <wc-caps>vii</wc-caps>
+                    <cite>Stephen Butterworth</cite>
+                    <br/>
+                    (<a
+                      title="(new tab by default)"
+                      target="_blank"
+                      rel="help"
+                      href="../07/appendix"
+                    ><wc-caps>Appendix</wc-caps>
+                    <cite>Post-apocalupsis trigonometry</cite></a>).
+                  </p>
+                </wc-pp>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                <cite>«&nbsp;Ça a commencé comme ça.&nbsp;»</cite>
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                A
+                <a
+                  title="Wikipedia.org | Complex number"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Complex_number"
+                >complex number</a>
+                is the sum of a real number and an imaginary number.
+              </p>
+              <p class="n">
+                It takes the form:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  z \;=\; x \,+\, \sqrt{-1}\cdot y
+                $$
+              </wc-math>
+              <p>
+                where $ x $ is the real part of $ z $, notated:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \Re(z) \;=\; x
+                $$
+              </wc-math>
+              <p>
+                and $ y $ is the imaginary part of $ z $, notated:
+              </p>
+              <wc-math class="N x s">
+                $$
+                  \Im(z) \;=\; y
+                $$
+              </wc-math>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Let's imagine a
+                <a
+                  title="Wikipedia.org | Cartesian coordinate system"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Cartesian_coordinate_system"
+                >Cartesian plane</a>
+                whose horizontal axis (abscissa) is the set of real numbers,
+                <br/>
+                and whose vertical axis (ordinate) is the set pure imaginary numbers.
+              </p>
+              <p class="zz">
+                This plane is called the
+                <a
+                  title="Wikipedia.org | Complex plane"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Complex_plane"
+                >complex plane</a>.
+              </p>
+              <p>
+                Now imagine we plot $ z $ on this plane.
+              </p>
+              <p class="n">
+                It shows how any complex number can be regarded as a
+                <a
+                  title="Wikipedia.org | Vector (mathematics and physics)"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Vector_(mathematics_and_physics)"
+                >vector</a>,
+                <br/>
+                joining the origin of both axis
+                and the point with coordinates:
+                $ \; \bigl(\, x = \Re(z) \,\mathrel{,}\, y = \Im(z) \,\bigr) \; $.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                This vector traces the diagonal of a rectangle
+                with two sides$ {}= \Re(z) $,
+                and two sides$ {}= \Im(z) $.
+              </p>
+              <p class="zz">
+                The vector $ z $ splits this rectangle
+                in two identical right triangles,
+                <br/>
+                whose common hypotenuse is the length (magnitude) of the vector.
+              </p>
+              <p>
+                This hypotenuse is called the <b>absolute value</b>
+                (or <strong>magnitude</strong>) of the complex number $ z $,
+                <br/>
+                and is notated $ \; \left| z \right| \; $
+                — sometimes $ \; \abs(z) \; $.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                The
+                <a
+                  title="Wikipedia.org | Pythagorean theorem"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Pythagorean_theorem"
+                >theorem</a>
+                of
+                <a
+                  title="Wikipedia.org | Pythagoras"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Pythagoras"
+                >Pythagoras</a>
+                gives:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \left| z \right|
+                  \;=\;
+                  \sqrt{
+                    \Re(z)^2 \,+\, \Im(z)^2
+                  }
+                $$
+              </wc-math>
+              <wc-comment>
+                <p>
+                  Notice that if
+                  $ \;  \Im(z) \,=\, 0 \; $,
+                  then $ \; \left| z \right| \,=\, \sqrt{\Re(z)^2} \; $,
+                  <br/>
+                  which results in ignoring $ z $'s sign.
+                </p>
+                <p class="zz">
+                  Which is often mistaken for the actual definition
+                  of a number's absolute value.
+                </p>
+                <p>
+                  It stops being valid once said number has an imaginary part,
+                  <br/>
+                  while the definition given by complex analysis
+                  applies to purely real numbers.
+                </p>
+                <p class="n">
+                  This coincides with the fact
+                  that real numbers are a subset of complex numbers.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p class="s">
+                Let's call $ \theta $ —
+                <br/>
+                — (<mark>theta</mark>, not <mark>zero</mark>...) —
+                <br/>
+                — the angle formed by the vector $ z $
+                and the real (horizontal) axis.
+              </p>
+              <p>
+                $ \theta $ is called the
+                <a
+                  title="Wikipedia.org | Argument (complex analysis)"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Argument_(complex_analysis)"
+                ><strong>argument</strong></a>
+                of the complex number $ z $,
+                <br/>
+                and is notated $ \; \arg(z) \; $.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Since $ \; \Re(z) \; $ is its adjacent side,
+                <br/>
+                and since $ \; \Im(z) \; $ is its opposite side:
+              </p>
+              <wc-math class="Z s fake">
+                <a
+                  title="Wikipedia.org | Trigonometric functions"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Trigonometric_functions"
+                >$$ \tan $$</a>$$
+                  (\theta) \;=\; \Im(z)/\Re(z)
+                $$
+              </wc-math>
+              <p>
+                And thus:
+              </p>
+              <wc-math class="Z s fake">
+                $$
+                  \arg(z) \;=\;
+                $$<a
+                  title="Wikipedia.org | Inverse trigonometric functions"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Inverse_trigonometric_functions"
+                >$$ \arctan $$</a>$$
+                  \bigl( \Im(z)/\Re(z) \bigr)
+                $$
+              </wc-math>
+              <p>
+                or rather:
+              </p>
+              <wc-math class="Z s fake">
+                <a
+                  title="Wikipedia.org | Atan2"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Atan2"
+                >$$ \atanTwo $$</a>$$
+                  \bigl( \Im(z) \,\mathrel{,}\, \Re(z) \bigr)
+                $$
+              </wc-math>
+              <wc-comment>
+                <p>
+                  $ \atanTwo $:
+                </p>
+                <wc-ppp>
+                  <p class="zz">
+                    The regular arctangent function —
+                    <br/>
+                    — $ \; \arctan(x) \; $, $ \; \atan(x) \; $,
+                    $ \; \tan^{-1}(x) \; $ —
+                    <br/>
+                    — tends to $ \, -\pi/2 \, $ when $ x $ tends to $ \, -\infty \, $;
+                    <br/>
+                    it tends to $ \, +\pi/2 \, $ when $ x $ tends to $ \, +\infty \, $.
+                  </p>
+                  <p>
+                    It only outputs angles
+                    in the North-East and South-East quadrants.
+                  </p>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    The argument of a complex number is in the range
+                    $ \left] -\pi \mathrel{,} +\pi \right] $.
+                  </p>
+                  <p>
+                    It spans a full turn (4 quadrants):
+                  </p>
+                  <ul>
+                    <li>
+                      South-West, $ \left] -\pi \mathrel{,} -\pi/2 \right] $:
+                      <br/>
+                      $ \Re(z) \; $ and $ \; \Im(z) \; $ are both negative.
+                      <br/>
+                      $ \Re(z) \; $ crosses zero at $ \, -\pi/2 \, $.
+                    </li>
+                    <li>
+                      South-East, $ \left] -\pi/2 \mathrel{,} 0 \right] $:
+                      <br/>
+                      $ \Re(z) \; $ is positive,
+                      $ \; \Im(z) \; $ is negative.
+                      <br/>
+                      $ \Im(z) \; $ crosses zero at zero.
+                    </li>
+                    <li>
+                      North-East, $ \left] 0 \mathrel{,} +\pi/2 \right] $:
+                      <br/>
+                      $ \Re(z) \; $ and $ \; \Im(z) \; $ are both positive.
+                      <br/>
+                      $ \Re(z) \; $ crosses zero at $ \, +\pi/2 \, $.
+                    </li>
+                    <li>
+                      North-West, $ \left] +\pi/2 \mathrel{,} +\pi \right] $:
+                      <br/>
+                      $ \Re(z) \; $ is negative,
+                      $ \; \Im(z) \; $ is positive.
+                      <br/>
+                      $ \Im(z) \; $ crosses zero at $ \, +\pi \, $.
+                    </li>
+                    <li>
+                      Repeat.
+                    </li>
+                  </ul>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    If you feed the ratio directly to (regular) arctangent,
+                    <br/>
+                    you've lost track of which term is responsible for the sign.
+                  </p>
+                  <p class="zz">
+                    All (regular) arctangent can possibly know
+                    <br/>
+                    is whether the denominator and the numerator have the same sign.
+                  </p>
+                  <p>
+                    By having two separate variables,
+                    <br/>
+                    $ \atanTwo(y \mathrel{,} x) \; $ fixes that.
+                  </p>
+                  <p class="n">
+                    E.g.:
+                  </p>
+                  <wc-pp>
+                    <p class="zz">
+                      You feed your ratio to (regular) arctangent
+                      and get $ \, \pi/3 \, $.
+                      <br/>
+                      (So North-East quadrant.)
+                    </p>
+                    <p>
+                      But you know that both terms were negative.
+                    </p>
+                    <p class="zz">
+                      So you know that you should be in the South-West quadrant.
+                    </p>
+                    <p>
+                      That's a 2-quadrant jump.
+                      So half a circle.
+                      So $ \,\pm\pi\, $.
+                    </p>
+                    <p class="n">
+                      $ +\pi\, $ would outreach the boundaries
+                      $ \,\left] -\pi \,\mathrel{,}\, +\pi \right]\, $:
+                    </p>
+                    <wc-math class="Z s">
+                      $$
+                        \frac{\pi}{3} \,+\, \pi
+                        \;=\; \frac{\pi + 3\pi}{3}
+                        \;=\; \frac{4}{3}\pi
+                      $$
+                    </wc-math>
+                    <p>
+                      so you know the argument is:
+                      $ \; \pi/3 \,-\, \pi \;=\; -2\pi/3 \; $.
+                    </p>
+                  </wc-pp>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    Also: if $ \; x \,=\, 0 \; $,
+                    <br/>
+                    $ \arctan(y/x) \; $ is fed an exploding division by zero...
+                  </p>
+                  <p class="n">
+                    $ \atanTwo(y \mathrel{,} x) \; $ fixes that too.
+                  </p>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    Don't worry too much about actual computation.
+                  </p>
+                  <p class="zz">
+                    This is Chapter <wc-caps>i</wc-caps>.
+                  </p>
+                  <p>
+                    We'll have plenty of opportunities
+                    to dig a lot deeper around the unit-circle.
+                    <br/>
+                    (Notably in chapters <wc-caps>vi</wc-caps>
+                    and <wc-caps>vii</wc-caps>.)
+                  </p>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    For now:
+                    <br/>
+                    square root of a negative number&nbsp;?
+                    $ \;\implies\; $ imaginary $ \;\implies\; $ vertical.
+                  </p>
+                  <p class="zz">
+                    If not&nbsp;? $ \;\implies\; $ real $ \;\implies\; $ horizontal.
+                  </p>
+                  <p>
+                    Two sets, two signs, ergo: four quadrants.
+                  </p>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    Cardinal points:
+                  </p>
+                  <ul>
+                    <li>
+                      South ($ \, -\pi/2 \, $):
+                      <br/>
+                      purely imaginary, negative;
+                    </li>
+                    <li>
+                      East ($ \, 0 \, $):
+                      <br/>
+                      purely real, positive;
+                    </li>
+                    <li>
+                      North ($ \, +\pi/2 \, $):
+                      <br/>
+                      purely imaginary, positive;
+                    </li>
+                    <li>
+                      West ($ \, \pi \, $):
+                      <br/>
+                      purely real, negative.
+                    </li>
+                  </ul>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    Then there's the case:
+                    $ \; \Re(z) \,=\, \Im(z) \,=\, 0 \; $.
+                  </p>
+                  <p class="zz">
+                    Theoretically the argument is undefined.
+                    <br/>
+                    (The magnitude has no length,
+                    the angle could be anything).
+                  </p>
+                  <p>
+                    But for the sake of continuity, usually:
+                  </p>
+                  <wc-math class="N x s">
+                    $$
+                      \arg(0) \;=\; \atanTwo(0 \mathrel{,} 0) \;=\; 0
+                    $$
+                  </wc-math>
+                </wc-ppp>
+                <wc-ppp class="no-x-pad">
+                  <p>
+                    I don't know exactly how
+                    $ \, \atanTwo \, $ is implemented in
+                    <wc-mono>cmath</wc-mono> and such,
+                    <br/>
+                    but, after tweaking Desmos a bit,
+                    <br/>
+                    I came up with this formula,
+                    <br/>
+                    which works for all quadrants and critical values:
+                  </p>
+                  <wc-code class="y">
+<code>
+  double wc.atan2 (double a, double b)
+  {
+    return
+      std::fmod(
+        std::atan(b / a)  +  M_PI * std::max( 0.0 , boost::math::sign(-a) )
+        ,
+        -M_PI
+      )
+      +  M_PI * std::max( 0.0 , boost::math::sign(b) );
+  }
+
+</code>
+                  </wc-code>
+                  <p>
+                    This outputs
+                    &nbsp;<wc-mono class="Achtung">NaN</wc-mono>&nbsp;
+                    when
+                    &nbsp;<wc-mono class="Achtung2">a</wc-mono>&nbsp;
+                    and
+                    &nbsp;<wc-mono class="Achtung2">b</wc-mono>&nbsp;
+                    are both zero.
+                    Which it should...
+                  </p>
+                  <wc-comment class="y">
+                    <p>
+                      <mark>Theoretically the argument is undefined.
+                      <br/>
+                      (The magnitude has no length,
+                      the angle could be anything).</mark>
+                      <br/>
+                      (Remember?)
+                    </p>
+                  </wc-comment>
+                  <p>
+                    ... alright:
+                  </p>
+                  <wc-code class="y">
+<code>
+  double wc.atan2 (double a, double b)
+  {
+    return
+      (a == 0.0  &&  b == 0.0)  ?
+        0.0
+      :
+        std::fmod(
+          std::atan(b / a)  +  M_PI * std::max( 0.0 , boost::math::sign(-a) )
+          ,
+          -M_PI
+        )
+        +  M_PI * std::max( 0.0 , boost::math::sign(b) );
+  }
+
+</code>
+                  </wc-code>
+                  <p>
+                    Still: don't implement that —
+                    <br/>
+                    — it puts far too much confidence in
+                    <span class="smallCaps">ieee&nbsp;754</span>
+                    floating-point division by zero.
+                  </p>
+                  <p class="zz">
+                    Don't go pushing fragile code out there in the wasteland
+                    <br/>
+                    just because some guy with OCDs
+                    doesn't like conditional branching.
+                  </p>
+                  <p>
+                    But at least now you get to see $ \,\atanTwo\, $,
+                    <br/>
+                    as neither a 6-line shopping-list,
+                    <br/>
+                    nor a black-box incantation.
+                  </p>
+                </wc-ppp>
+                <wc-ppp class="no-x-pad">
+                  <h4 class="smallCaps">
+                    Edit:
+                  </h4>
+                  <wc-ppp>
+                    <p class="n">
+                      Really really
+                      <em class="Achtung">don't implement that</em>:
+                      <br/>
+                      it also puts confidence in
+                      &nbsp;<wc-mono>std::fmod</wc-mono>&nbsp;'s
+                      implementation...
+                      <br/>
+                      which no one should!
+                    </p>
+                    <p>
+                      The formula is valid in Desmos and on paper —
+                      <br/>
+                      — it's broken in C++.
+                    </p>
+                  </wc-ppp>
+                  <wc-pp>
+                    More details: my beloved
+                    <cite>Working-class modulus fix</cite>,
+                    <br/>
+                    sporadically summoned across chapters
+                    (including the present one (including right now)),
+                    <br/>
+                    and formally introduced in
+                    <a
+                      title="(new tab by default)"
+                      target="_blank"
+                      rel="help"
+                      href="../04/B.html#08"
+                    >Chapter <wc-caps>vi</wc-caps>
+                    (part <wc-caps>b</wc-caps>),
+                    section <wc-caps>08</wc-caps></a>.
+                  </wc-pp>
+                </wc-ppp>
+              </wc-comment><!-- end atan2 comment -->
+            </wc-ppp>
+
+            <!-- Complex unit-circle -->
+            <iframe
+              class="desmos"
+              id="Complex_unit-circle"
+              src="https://www.desmos.com/calculator/rreurv7xca?embed"
+            ></iframe>
+
+            <wc-ppp>
+              <p>
+                We also know
+                <wc-popup>
+                  <span>(do we?)</span>
+                  <q class="actual-popup">
+                    [&nbsp;<b>S</b>ome${}={}$<b>O</b>ld${}/{}$<b>H</b>ippie&nbsp;]
+                    <br/>
+                    [&nbsp;<b>C</b>aught${}={}$<b>A</b>nother${}/{}$<b>H</b>ippie&nbsp;]
+                    <br/>
+                    [&nbsp;<b>T</b>rippin'${}={}$<b>O</b>n${}/{}$<b>A</b>cid&nbsp;]
+                  </q>
+                </wc-popup>
+                that:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \cos(\theta) \;=\; \text{adjacent} \,/\, \text{hypotenuse}
+                $$
+              </wc-math>
+              <p>
+                and:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \sin(\theta) \;=\; \text{opposite} \,/\, \text{hypotenuse}
+                $$
+              </wc-math>
+              <p>
+                which means:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \text{adjacent} \;=\; \text{hypotenuse}\cdot\cos(\theta)
+                $$
+              </wc-math>
+              <p>
+                and:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \text{opposite} \;=\; \text{hypotenuse}\cdot\sin(\theta)
+                $$
+              </wc-math>
+              <p>
+                Remember that:
+              </p>
+              <ul class="S">
+                <li>
+                  adjacent is $ \; \Re(z) \; $;
+                </li>
+                <li>
+                  opposite is $ \; \Im(z) \; $;
+                </li>
+                <li>
+                  hypotenuse is $ \; \left| z \right| \; $;
+                </li>
+                <li>
+                  $ \theta $ is $ \; \arg(z) \; $.
+                </li>
+              </ul>
+              <p>
+                Also that:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  z \;=\; \Re(z) \,+\, \sqrt{-1}\cdot\Im(z)
+                $$
+              </wc-math>
+              <p>
+                Then:
+              </p>
+              <wc-math class="N x s">
+                $$
+                  \Re(z) \;=\; \left| z \right|\cdot\cos\bigl( \arg(z) \bigr)
+                $$
+              </wc-math>
+              <wc-math class="x S s">
+                $$
+                  \Im(z) \;=\; \left| z \right|\cdot\sin\bigl( \arg(z) \bigr)
+                $$
+              </wc-math>
+              <p>
+                Then:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  z \;=\;
+                  \left| z \right|\!\cdot\!
+                  \Bigl(\,
+                    \cos\bigl( \arg(z) \bigr)
+                    \,+\,
+                    \sqrt{-1}\cdot\sin\bigl( \arg(z) \bigr)
+                  \,\Bigr)
+                $$
+              </wc-math>
+              <p>
+                This expression is called the
+                <cite><b>polar form</b></cite> of the complex number $ z $.
+              </p>
+              <wc-comment class="N">
+                <p>
+                  The other form:
+                </p>
+                <wc-math class="Z s">
+                  $$
+                    z \;=\; \Re(z) \,+\, \sqrt{-1}\cdot\Im(z)
+                  $$
+                </wc-math>
+                <p>
+                  is called its <cite><b>Cartesian form</b></cite>.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <wc-comment>
+                <p>
+                  Complex numbers can be regarded as vectors.
+                </p>
+                <p class="zz">
+                  Vectors also have a polar form.
+                </p>
+                <p>
+                  The notation:
+                  $ \; \mathbf{v} \:=\: \left(\, r \,\mathrel{,}\, \angle\theta \,\right) $
+                  <br/>
+                  means:&nbsp;
+                  <mark>$ \,\mathbf{v}\, $ is a vector of magnitude $ \, r \, $
+                  and angle $ \,\theta\, $</mark>.
+                </p>
+                <p class="n">
+                  If $ \,\mathbf{v}\, $
+                  is represented with the complex number $ z $,
+                  <br/>
+                  then:
+                  $ \; \left| z \right| \,=\, r \; $
+                  and $ \; \arg(z) \,=\, \theta \; $.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                The absolute value $ \; \left| z \right| \; $
+                of $ z $ is sometimes also called <cite>modulus</cite>
+                or <cite title="(pop-pop)">magnitude</cite>.
+              </p>
+              <p class="n">
+                The argument $ \; \arg(z) \; $ of $ z $
+                is sometimes also called <cite><b>phase</b></cite>.
+              </p>
+            </wc-ppp>
+
+          </section><!-- end #01 -->
+
+
+          <!-- section #02 -->
+          <section id="02">
+            <!-- section title -->
+            <h3>Euler's formula</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #02 -->
+
+
+        </wc-chapter>
+
+
+        <footer>
+          &COPY; &nbsp; No, thanks.
+        </footer>
+
+
+      </main><!-- End Main -->
+
+
+    </wc-cosmic-wrap>
+
+
+  </body>
+
+
+</html>

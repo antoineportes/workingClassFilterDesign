@@ -1,0 +1,7 @@
+Ludwig van Beethoven,
+<b>Symphony no.&nbsp;<span class="smallCaps">7</span></b>
+(Op.&nbsp;<span class="smallCaps">92</span>, <span class="smallCaps">1812</span>),
+<br/>
+<cite>II.&nbsp;Allegretto</cite>
+<br/>
+<small>Leopold Stokowski & Philadelphia Orchestra (<span class="smallCaps">1927</span>)</small>

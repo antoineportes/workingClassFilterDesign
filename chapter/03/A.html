@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <head>
+    <title>III:  =  I + II | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- Style -->
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="../../assets/css/main.css"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="../../assets/javascript/layout.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      defer
+      src="../../assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
+
+
+
+  <body>
+
+
+    <nav>
+
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="../../"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
+        </button>
+        <menu>
+          <!-- I. Analytic signals -->
+          <li>
+            <h3>
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals
+            </h3>
+            <!-- part A -->
+            <a
+              href="../01/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#1</wc-caps></cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../01/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Geburt der Tragödie</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../01/C.html"
+            >
+              <em>part <wc-caps>c</wc-caps></em>:
+              <cite>Swiß Tome I</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../01/D.html"
+            >
+              <em>part <wc-caps>d</wc-caps></em>:
+              <cite>Swiß Tome II</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../01/E.html"
+            >
+              <em>part <wc-caps>e</wc-caps></em>:
+              <cite>Cardinal sin</cite>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </h3>
+            <!-- part A -->
+            <a
+              href="../02/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#2</wc-caps></cite>
+            </a>
+          </li>
+          <!-- III.  =  I + II -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </h3>
+            <!-- part A -->
+            <a
+              href="../03/A.html"
+              class="current"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#3</wc-caps></cite>
+            </a>
+          </li>
+          <!-- IV. Bode plots -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots
+            </h3>
+            <!-- part A -->
+            <a
+              href="../04/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Logarithms</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../04/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Patent Applied For</cite>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../05/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Polynomials</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../05/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Infinitic</cite>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../06/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Digital</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../06/B.html"
+            >
+              <em>part<wc-caps>b</wc-caps></em>:
+              <cite>Signal</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../06/C.html"
+            >
+              <em>part<wc-caps>c</wc-caps></em>:
+              <cite>Processing</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../06/D.html"
+            >
+              <em>part<wc-caps>d</wc-caps></em>:
+              <cite>Happy together</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../06/E.html"
+            >
+              <em>part<wc-caps>e</wc-caps></em>:
+              <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </h3>
+            <!-- part A -->
+            <a
+              href="../07/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Eponymous</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../07/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Post-apocalupsis trigonometry</cite>
+            </a>
+          </li>
+        </menu>
+      </div>
+
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
+
+
+
+    <!--  ======  ..C..O..S..M..I..C.. ..W..R..A..P..  ======  -->
+    <wc-cosmic-wrap style="--sectionOffset: 0">
+
+
+      <!-- ==== .L.E.F.T. .P.A.N.E.L. ==== -->
+      <aside>
+        <!-- Side-bar header -->
+        <header>
+          <!-- chapter title -->
+          <h2>
+            <em>Chapter III</em>
+            <br/>
+            $ =\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+          </h2>
+          <!-- arrow -->
+          <button onclick="toggleSidebar()" title="(collapse side bar)">
+            <span>&xlarr;</span>
+          </button>
+        </header>
+        <details id="OG">
+          <summary>ASCII version</summary>
+          <menu>
+            <li>
+              <a
+                title="GitHub | antoineportes / Working-class-filter-design / Chapter 03:  =  I + II"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 03_  =  1 + 2/"
+              >view on GitHub</a>
+            </li>
+            <li>
+              <a
+                title="(new tab, just in case)
+(( right click, save as... for direct download ))"
+                target="_blank"
+                rel="noopener"
+                href="https://raw.githubusercontent.com/antoineportes/Working-class-filter-design/refs/heads/main/Chapter 03_  =  1 + 2/"
+              >download raw text</a>
+            </li>
+          </menu>
+        </details>
+        <!-- Sections list -->
+        <nav>
+          <ul>
+            <!-- top -->
+            <li>
+              <a href="#top">
+                &uparrow; (Top)
+              </a>
+            </li>
+            <!-- #01  More calculus (yay!) -->
+            <li>
+              <a
+                href="#01"
+                data-target="01"
+                title="More calculus (yay!)"
+              >
+                More calculus (yay!)
+              </a>
+            </li>
+            <!-- #02  What is sound? -->
+            <li>
+              <a
+                href="#02"
+                data-target="02"
+                title="What is sound?"
+              >
+                What is sound?
+              </a>
+            </li>
+            <!-- #03  Where were we? -->
+            <li>
+              <a
+                href="#03"
+                data-target="03"
+                title="Where were we?"
+              >
+                Where were we?
+              </a>
+            </li>
+            <!-- #04  ... what if not? -->
+            <li>
+              <a
+                href="#04"
+                data-target="04"
+                title="... what if not?"
+              >
+                ... what if not?
+              </a>
+            </li>
+            <!-- #05  Anti-genesis clear cache -->
+            <li>
+              <a
+                href="#05"
+                data-target="05"
+                title="Anti-genesis clear cache"
+              >
+                Anti-genesis clear cache
+              </a>
+            </li>
+            <!-- #06  Perpetuum mobile -->
+            <li>
+              <a
+                href="#06"
+                data-target="06"
+                title="Perpetuum mobile"
+              >
+                Perpetuum mobile
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="handle"></div>
+      </aside>
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <main>
+
+
+        <!-- == CHAPTER == -->
+        <wc-chapter id="top">
+          <!-- = Chapter title = -->
+          <h2>
+            <em>Chapter III</em>:
+            $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+          </h2>
+
+
+          <!-- section #01 -->
+          <section id="01">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>So schreitet in dem engen Breterhaus
+                <br/>
+                Den ganzen Kreis der Schöpfung aus
+                <br/>
+                Und wandelt, mit bedächtger Schnelle,
+                <br/>
+                Vom Himmel, durch die Welt, zur Hölle.</q>
+                <footer>
+                  — Goethe (<cite>Faust <span class="small-caps">I</span></cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              More calculus (yay!)
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #01 -->
+
+
+          <!-- section #02 -->
+          <section id="02">
+            <!-- section title -->
+            <h3>What is sound?</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #02 -->
+
+
+          <!-- section #03 -->
+          <section id="03">
+            <!-- section title -->
+            <h3>
+              Where were we?
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #03 -->
+
+
+          <!-- section #04 -->
+          <section id="04">
+            <!-- section title -->
+            <h3>
+              ... what if not?
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #04 -->
+
+
+          <!-- section #05 -->
+          <section id="05">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Don't know where you're going
+                <br/>
+                Only know just where you've been</q>
+                <footer>
+                  — Robert Plant (<cite>Dazed an confused</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Anti-genesis clear cache
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #05 -->
+
+
+          <!-- section #06 -->
+          <section id="06">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>I don't predict the future, I don't care about the past</q>
+                <footer>
+                  — Dropkick Murphys
+                  (<cite>The State of Massachusetts</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Perpetuum mobile
+            </h3>
+
+            <wc-ppp>
+              <p>
+                Logic's principles:
+              </p>
+              <h5 class="fakeUL zz">law of identity</h5>
+              <wc-code>
+<code>
+  true  =  true
+
+</code>
+              </wc-code>
+              <h5 class="fakeUL zz">law of non-contradiction</h5>
+              <wc-code>
+<code>
+  true  ≠  false
+
+</code>
+              </wc-code>
+              <h5 class="fakeUL zz">law of excluded middle</h5>
+              <wc-code>
+<code>
+  true + false  =  κόσμος  (i.e. everything)
+
+</code>
+              </wc-code>
+              <p class="zz">
+                perfectly fit definitive truths, fossilised states,
+                <br/>
+                (Aristotle, somewhere in the Organon,
+                calls definitions <mark>eternal</mark>),
+                <br/>
+                and algebra's semiotics is inherited from them.
+              </p>
+              <p>
+                Hence the problem I call
+                <cite>equal sign's inertia</cite>.
+              </p>
+              <p class="zz">
+                There's no
+                <wc-mono class="Achtung2"> *= </wc-mono>
+                or
+                <wc-mono class="Achtung2"> i++ </wc-mono>
+                in white-paper algebra.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Here, we're studying an electronic circuit, a system in motion.
+              </p>
+              <p class="zz">
+                We're concerned with what it does (continuously)
+                more than with what it is (instantaneously).
+              </p>
+              <p>
+                We want to describe a mechanism, not a frozen state.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                We can use algebraic and/or analytic symbols, but not as is;
+                <br/>
+                or at least, not without adjusting their meaning:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  y(t) \;=\; \omega_c \int
+                  \Bigl(
+                    x(\tau) \,-\, y(\tau)
+                  \Bigr) d\tau
+                $$
+              </wc-math>
+              <p>
+                looks like an integral.
+              </p>
+              <p class="zz">
+                But it's an <b>integrator</b>.
+              </p>
+              <p>
+                An integral is a sum.
+                It has a numerical value — it's basically a number.
+              </p>
+              <p class="zz">
+                An integrator is an <em><b>operator</b></em>,
+                an accumulator, a memory buffer.
+              </p>
+              <p>
+                It stacks whatever enters it atop whatever already entered it.
+              </p>
+              <p class="zz">
+                By doing so, it stores all previous states.
+              </p>
+              <p>
+                It's using the integral symbol
+                because this is also what an integral does:
+                <br/>
+                it stacks all the possible variations of its inner expression,
+                <br/>
+                one differential apart from each other,
+                <br/>
+                from lower bound to upper bound.
+              </p>
+              <p class="zz">
+                From start to finish.
+              </p>
+              <p>
+                The integrator doesn't care about start or finish.
+                <br/>
+                It represents the act of stacking.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                The initial conditions in an integrator-based system
+                are the counterpart to the antiderivative's constant term in calculus.
+              </p>
+              <p class="n">
+                Any constant term in a function doesn't affect its rate of change
+                (first derivative);
+                <br/>
+                so differentiating differential equations
+                until there are no integrals left
+                automatically suppresses any term related to the initial conditions,
+                <br/>
+                and therefore natively outputs the steady-state response.
+              </p>
+              <wc-comment class="N">
+                <h4>
+                  Important restriction:
+                </h4>
+                <p>
+                  assuming input and output are
+                  <b>complex sinusoids</b> in <b>Laplace representation</b>.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Let's consider a standalone integrator:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  y_{\INT}(t) \;=\; \int x(\tau)d\tau
+                $$
+              </wc-math>
+              <p>
+                Using a regular integral and the Laplace transform:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  Y_{\INT}(s)\exp(st)
+                  \;=\;
+                  \int\limits_{t_0}^{t} X(s)\exp(s\tau)d\tau
+                $$
+              </wc-math>
+              <p>
+                Differentiating both sides (with respect to time):
+              </p>
+              <wc-math class="Z s">
+                $$
+                  Y_{\INT}(s)\frac{d\exp(st)}{dt}
+                  \;=\;
+                  X(s)\exp(st)
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \iff\quad
+                  Y_{\INT}(s)\,s\,\exp(st)
+                  \;=\;
+                  X(s)\exp(st)
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \iff\quad
+                  Y_{\INT}(s)
+                  \;=\;
+                  \frac{X(s)}{s}
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \iff\quad
+                  \frac{Y_{\INT}(s)}{X(s)}
+                  \;=\;
+                  1/s
+                  \;\coloneq\;
+                  H_{\INT}(s)
+                $$
+              </wc-math>
+              <p>
+                Two things happened here:
+              </p>
+              <ul>
+                <li>
+                  line<wc-caps>2</wc-caps>,
+                  differentiation was a trivial multiplication by $ s $;
+                </li>
+                <li>
+                  line<wc-caps>4</wc-caps>,
+                  integration was a trivial division by $ s $.
+                </li>
+              </ul>
+              <p class="n">
+                So, in the Laplace domain,
+                <br/>
+                calculus is reduced to a factorisation
+                of powers of Laplace's calculus operator ($ s $).
+              </p>
+              <p class="zz">
+                The $ n $<sup>th</sup> derivative
+                is reduced to a multiplication by $ s^n $;
+                <br/>
+                $ n $ integrators in a row
+                are reduced to a multiplication by $ s^{-n} $.
+              </p>
+              <p>
+                The operator itself is therefore a differentiator.
+              </p>
+            </wc-ppp>
+
+            <div id="Oliver">
+
+              <figure class="portrait">
+                <img
+                  src="../../assets/png/Oliver_Heaviside.png"
+                  alt="Photograph of Oliver Heaviside"
+                  loading="lazy"
+                >
+                <figcaption>
+                  Oliver Heaviside
+                </figcaption>
+              </figure>
+
+              <wc-ppp>
+                <p>
+                  This manner of turning calculus into basic arithmetic is called
+                  <a
+                    title="Wikipedia.org | Operational calculus"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://en.wikipedia.org/wiki/Operational_calculus"
+                  >operational calculus</a>,
+                  <br/>
+                  and was invented by the prophet of Working-class reverse-engineers,
+                  <br/>
+                  real-life steampunk,
+                  <a
+                    title="Wikipedia.org | Oliver_Heaviside"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://en.wikipedia.org/wiki/Oliver_Heaviside"
+                  >Oliver Heaviside</a>.
+                </p>
+                <p class="zz">
+                  He used $ \; p \,=\, d/dt \; $ where we use $ s $,
+                  <br/>
+                  and denoted differentiation with positive powers of $ p $,
+                  <br/>
+                  and integration with negative powers of $ p $;
+                  <br/>
+                  $ p^0 \,=\, 1 \; $ corresponding to the reference-signal.
+                </p>
+                <p>
+                  In practice,
+                  this is equivalent to how $ s $ operates in the Laplace domain.
+                </p>
+                <p class="zz">
+                  Oliver was using his system on real-life circuits and seeing it working.
+                </p>
+                <p>
+                  He was too busy to ever feel the urge to provide a mathematical proof
+                  of <cite>why it works</cite> —
+                  <br/>
+                  — knowing (empirically) <cite><b>that it works</b></cite> —
+                  <br/>
+                  and could sometimes explain this in a quite middle-fingery language.
+                </p>
+                <p class="zz">
+                  Probably the main reason why the Laplace transform
+                  is not called Heaviside transform...
+                </p>
+                <p>
+                  That's ok:
+                  one of the most fundamental functions in signal processing bears his name,
+                  <br/>
+                  and you're acknowledging his legacy each time you plug a shielded cable.
+                </p>
+                <p class="zz">
+                  Plus:
+                  considering how he welcomed anything honorific throughout his life,
+                  <br/>
+                  he probably wouldn't have things any other way.
+                </p>
+                <p>
+                  Happy No-future, comrade.
+                </p>
+              </wc-ppp>
+
+            </div>
+
+            <wc-ppp style="clear: both;">
+              <p>
+                Back on track:
+                <br/>
+                $ s $ is a differentiator;
+                <br/>
+                $ 1/s \, $ (or $ s^{-1} $) is an integrator.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                This is the true power of the Laplace transform.
+              </p>
+              <p>
+                But, as Uncle Ben once cleverly said to Peter Parker:
+                <cite>I like noodles</cite>.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #05 -->
+
+
+        </wc-chapter>
+
+
+        <footer>
+          &COPY; &nbsp; No, thanks.
+        </footer>
+
+
+      </main><!-- End Main -->
+
+
+    </wc-cosmic-wrap>
+
+
+  </body>
+
+
+</html>

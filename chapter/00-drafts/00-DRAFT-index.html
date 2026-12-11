@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+    <head>
+        <title>Welcome anyway | Working-class filter design</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="author" content="Antoine Portes"/>
+        <meta
+          name="keywords"
+          content="filter design, DSP, signal processing, tuna sandwich"
+        />
+        <meta
+          name="description"
+          content="Experimental pedagogy: I don't teach, I learn and document along the way. HTML version."
+    />
+        <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+        <!-- Style -->
+        <link
+          rel="preload"
+          href="assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          href="assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          href="assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          href="assets/fonts/Unifont/unifont-17.0.05.woff2"
+          as="font"
+          type="font/woff2"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          href="assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+          as="font"
+          type="font/ttf"
+          crossorigin
+        >
+        <link
+          rel="preload"
+          href="assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+          as="font"
+          type="font/ttf"
+          crossorigin
+        >
+        <link rel="stylesheet" type="text/css" href="assets/css/index.css"/>
+        <!-- Manifest -->
+        <link rel="manifest" href="site.webmanifest">
+        <!-- Favicon -->
+        <link rel="icon" type="image/x-icon" href="assets/favicon/favicon.ico">
+        <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+        <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+        <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+        <!-- ======== SCRIPTS ======== -->
+        <!-- #### Layout #### -->
+        <script
+          defer
+          src="assets/javascript/layout.js"
+        >
+        </script>
+        <!-- #### MathJax #### -->
+        <script
+          async
+          src="assets/javascript/mathjax/config.js"
+        >
+        </script>
+    </head>
+
+
+
+    <body>
+
+
+      <nav>
+
+        <a
+          title="Home"
+          target="_self"
+          type="text/html"
+          charset="UTF-8"
+          rel="home"
+          href="https://www.antoineportes.com/workingClassFilterDesign/"
+        >
+          <h1>
+            Working-class filter design
+          </h1>
+        </a>
+
+        <div class="dropdown">
+          <button
+            onclick="toggleDropdown(event)"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <svg
+              viewBox="0 0 120 120"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g>
+                <path
+                  style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                  d="m 20,20 h 80"
+                />
+                <path
+                  style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                  d="m 20,60 h 80"
+                />
+                <path
+                  style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                  d="m 20,100 h 80"
+                />
+              </g>
+            </svg>
+            chapters
+          </button>
+          <menu>
+            <!-- I. Analytic signals -->
+            <li>
+              <a
+                href="chapters/01-analytic-signals.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">i</span>: Analytic signals
+              </a>
+            </li>
+            <!-- II. RC -->
+            <li>
+              <a
+                href="chapters/02-rc.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">ii</span>: $ RC $
+              </a>
+            </li>
+            <!-- III. = I + II -->
+            <li>
+              <a
+                href="chapters/03-equals-one-plus-two.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">iii</span>:
+                $ \; = \; $ <span class="small-caps">i</span>
+                $ + $ <span class="small-caps">ii</span>
+              </a>
+            </li>
+            <!-- IV. Jargon -->
+            <li>
+              <a
+                href="chapters/04-jargon.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">iv</span>: Jargon
+              </a>
+            </li>
+            <!-- V. Poles and zeroes -->
+            <li>
+              <a
+                href="chapters/05-poles-and-zeroes.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">v</span>: Poles and zeroes
+              </a>
+            </li>
+            <!-- VI. More jargon -->
+            <li>
+              <a
+                href="chapters/06-more-jargon.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">vi</span>: More jargon
+              </a>
+            </li>
+            <!-- VII. Ones and zeroes -->
+            <li>
+              <a
+                href="chapters/07-ones-and-zeroes.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">vii</span>: Ones and zeroes
+              </a>
+            </li>
+            <!-- Stephen Butterworth -->
+            <li>
+              <a
+                href="chapters/08-stephen-butterworth.html"
+                rel="next"
+              >
+                Chapter <span class="small-caps">viii</span>: Stephen Butterworth
+              </a>
+            </li>
+          </menu>
+        </div>
+
+        <button class="gitHub">
+          <a
+            href="https://github.com/antoineportes/Working-class-filter-design"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="original (GitHub repository)"
+            title="original (GitHub repository)"
+          >
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 512 512"
+              version="1.1"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g transform="scale(4)">
+                <path
+                  class="octoCat"
+                  d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+                />
+                <path
+                  d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+                />
+              </g>
+            </svg>
+          </a>
+        </button>
+
+      </nav>
+
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <wc-index-wrap>
+        <main>
+
+
+          <h2>ινδεξ.html <wc-ascii class="Achtung">[[IN_PROGRESS]]</wc-ascii></h2>
+
+
+          <header>
+            <figure>
+              <h4 class="small-caps">Flowers on the dustbin</h4>
+              <p>
+                Guess I knew that I always would.
+                <br/>
+                Here we are now: entertainers.
+                <br/>
+                And as we wind on down the road,
+                <br/>
+                our shadows taller than our souls,
+                <br/>
+                there walks a lady we all know,
+                <br/>
+                who shines white light, who shines white heat.
+                <br/>
+                Shiny shiny boots of leather,
+                <br/>
+                she comes in colours in the air.
+                <br/>
+                I've got a new rose, I've got her good.
+                <br/>
+                She's sure fine lookin' man, she's somethin' else.
+              </p>
+            </figure>
+            <p>
+              You chose the
+              <i>[brown-]</i><b>sugar-</b><i>[skinned-puppy-]</i><b>coated</b>
+              version.
+            </p>
+            <p class="small-caps">
+              <mark>Panem & circenses</mark>
+            </p>
+            <p>Welcome anyway.</p>
+          </header>
+
+          <menu id="ToC">
+            <h3>Table of content</h3>
+            <ol>
+              <!-- Chapter I -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter I: Analytic signals"
+                    href="chapters/01-analytic-signals.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    Analytic signals
+                  </a>
+                </h4>
+                <dl>
+                  <!-- #01 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      01 — Complex numbers"
+                        href="chapters/01-analytic-signals.html#01"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">01</span>
+                        — Complex numbers
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      The very basics:
+                      real & imaginary parts,
+                      Cartesian form, polar form,
+                      absolute value (magnitude), argument (phase),
+                      $\atanTwo$.
+                    </p>
+                  </dd>
+                  <!-- #02 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      02 — Euler's formula"
+                        href="chapters/01-analytic-signals.html#02"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">02</span>
+                        — Euler's formula
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      Leonhard Euler's identity,
+                      complex cosine & sine,
+                      complex conjugates, exponential form,
+                      complex sinusoids (phasors),
+                      analytic signal ($\approx$ definition).
+                    </p>
+                  </dd>
+                  <!-- #03 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      03 — Amplitude, frequency & phase"
+                        href="chapters/01-analytic-signals.html#03"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">03</span>
+                        — Amplitude, frequency & phase
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      Real amplitude, phase,
+                      frequency, angular frequency,
+                      complex amplitude.
+                    </p>
+                  </dd>
+                  <!-- #04 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      04 — Fourier's integral"
+                        href="chapters/01-analytic-signals.html#04"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">04</span>
+                        — Fourier's integral
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      Spectrum, partial,
+                      harmonics, fundamental, overtones,
+                      DC offset.
+                      <br/>
+                      <span class="small-caps">1</span><sup>st</sup>
+                      shot at Fourier:
+                      <br/>
+                      Fourier series (real)
+                      $\longrightarrow$
+                      inverse Fourier transform
+                      (real)
+                      $\longrightarrow$
+                      inverse Fourier transform
+                      (complex, bilateral).
+                    </p>
+                  </dd>
+                  <!-- #05 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      05 — Conclusion"
+                        href="chapters/01-analytic-signals.html#05"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">05</span>
+                        — Conclusion
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      Mid-chapter conclusion because why not.
+                    </p>
+                  </dd>
+                  <!-- #06 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      06 — Not so fast..."
+                        href="chapters/01-analytic-signals.html#06"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">06</span>
+                        — Not so fast...
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      Inverse Fourier transform
+                      $\longrightarrow$
+                      inverse Laplace transform.
+                      <br/>
+                      σ (sigma)?
+                    </p>
+                  </dd>
+                  <!-- #07 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      07 — Ewige Wiederkunft"
+                        href="chapters/01-analytic-signals.html#07"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">07</span>
+                        — Ewige Wiederkunft
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      Integral vs. average: debugging concepts.
+                      <br/>
+                      ($\dots$proto-embryonic self-unbeknownst materialist Calculus$\dots$)
+                      <br/>
+                      Odd, even & periodic functions.
+                      <br/>
+                      Bilateral integration $+$ sinusoids (real and complex).
+                      <br/>
+                      Fourier (not inverse) transform from scratch, complex, but for real.
+                    </p>
+                  </dd>
+                  <!-- #08 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      08 — Ἀρχαί"
+                        href="chapters/01-analytic-signals.html#08"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">08</span>
+                        — <span class="oldSchool">Ἀρχαί</span>
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      First-principles Calculus.
+                    </p>
+                  </dd>
+                  <!-- #09 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      09 — Swiß connection"
+                        href="chapters/01-analytic-signals.html#09"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">09</span>
+                        — Swiß connection
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      <wc-ascii class="Achtung"><small>[[original_IN_PROGRESS]]</small></wc-ascii>
+                    </p>
+                    <p>
+                      Birth of $e^x$:
+                      <br/>
+                      Jakob Bernoulli & the Rheingold fever;
+                      <br/>
+                      Blaise Pascal* & the last temptation;
+                      <br/>
+                      Leonhard Euler & us mortals.
+                      <br/>
+                      <small>(* not Swiss, sue me.)</small>
+                    </p>
+                  </dd>
+                  <!-- #10 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      10 — Cardinal sine"
+                        href="chapters/01-analytic-signals.html#10"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">10</span>
+                        — Cardinal sine
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      <wc-ascii class="Achtung"><small>[[original_IN_PROGRESS]]</small></wc-ascii>
+                    </p>
+                    <p>
+                      Why Fourier & Laplace work $+$ grumpy complaints
+                      about limits, infinity & domain discontinuities.
+                    </p>
+                  </dd>
+                  <!-- #11 -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      11 — The ι manifesto"
+                        href="chapters/01-analytic-signals.html#11"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">11</span>
+                        — The <wc-big>$\iota$</wc-big> manifesto
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      <wc-ascii class="Achtung"><small>[[original_IN_PROGRESS]]</small></wc-ascii>
+                    </p>
+                    <p>
+                      This is my number.
+                      There are many like it, but this one is mine.
+                    </p>
+                  </dd>
+                  <!-- APPENDIX -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      APPENDIX: Complex arithmetic"
+                        href="chapters/01-analytic-signals.html#APPENDIX"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">Appendix</span>:
+                        Complex arithmetic
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      More like algebra:
+                      sum, difference, product, division,
+                      exponentiation, logarithms.
+                      <br/>
+                      Conjugates, opposites, conjugates-opposites
+                      on the unit circle.
+                    </p>
+                  </dd>
+                  <!-- BONUS -->
+                  <dt>
+                    <h5>
+                      <a
+                        title="Working-class filter design
+      Chapter I: Analytic signals
+      BONUS: Complex arithmetic"
+                        href="chapters/01-analytic-signals.html#BONUS"
+                        target="_top"
+                        rel="next"
+                        hreflang="en-GB"
+                        type="text"
+                        charset="UTF-8"
+                      >
+                        <span class="small-caps">Bonus</span>:
+                        Greek alphabet
+                      </a>
+                    </h5>
+                  </dt>
+                  <dd>
+                    <p>
+                      The set of letters used when writing
+                      in the language spoken by people of a
+                      country in South-eastern Europe.
+                    </p>
+                  </dd>
+                  <dt>
+                    <h5 class="og">
+                      original (part <span class="small-caps">a</span>)
+                    </h5>
+                  </dt>
+                  <dd class="og">
+                    <a
+                      title="GitHub | antoineportes / Working-class-filter-design / Chapter 01_ Analytic signals, part A"
+                      href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 01_ Analytic signals, part A"
+                      target="_blank"
+                      rel="external"
+                      hreflang="en-GB"
+                      type="text"
+                      charset="UTF-8"
+                    >view on GitHub</a>
+                    <a
+                      title="(new tab, just in case)"
+                      href="https://github.com/antoineportes/Working-class-filter-design/raw/main/Chapter 01_ Analytic signals, part A"
+                      target="_blank"
+                      rel="external"
+                      hreflang="en-GB"
+                      type="text"
+                      charset="UTF-8"
+                    >download raw text</a>
+                  </dd>
+                  <dt>
+                    <h5 class="og">
+                      original (part <span class="small-caps">b</span>)
+                    </h5>
+                  </dt>
+                  <dd class="og">
+                    <a
+                      title="GitHub | antoineportes / Working-class-filter-design / Chapter 01_ Analytic signals, part B"
+                      href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 01_ Analytic signals, part B"
+                      target="_blank"
+                      rel="external"
+                      hreflang="en-GB"
+                      type="text"
+                      charset="UTF-8"
+                    >view on GitHub</a>
+                    <a
+                      title="(new tab, just in case)"
+                      href="https://github.com/antoineportes/Working-class-filter-design/raw/main/Chapter 01_ Analytic signals, part B"
+                      target="_blank"
+                      rel="external"
+                      hreflang="en-GB"
+                      type="text"
+                      charset="UTF-8"
+                    >download raw text</a>
+                  </dd>
+                </dl>
+              </li>
+              <!-- Chapter II -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter II: RC"
+                    href="chapters/02-RC.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    $RC$
+                  </a>
+                </h4>
+              </li>
+              <!-- Chapter III -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter III:  =  I + II"
+                    href="chapters/03-equals-one-plus-two.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    $ \; = \; $
+                    <span class="small-caps">i</span>
+                    $ + $
+                    <span class="small-caps">ii</span>
+                  </a>
+                </h4>
+              </li>
+              <!-- Chapter IV -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter IV: Mix with your eyes"
+                    href="chapters/04-mix-with-your-eyes.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    Jargon
+                  </a>
+                </h4>
+              </li>
+              <!-- Chapter V -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter V: Poles and zeroes"
+                    href="chapters/05-poles-and-zeroes.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    Poles and zeroes
+                  </a>
+                </h4>
+              </li>
+              <!-- Chapter VI -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter VI: Ones and zeroes"
+                    href="chapters/06-ones-and-zeroes.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    Ones and zeroes
+                  </a>
+                </h4>
+              </li>
+              <!-- Chapter VII -->
+              <li>
+                <h4>
+                  <a
+                    title="Working-class filter design
+  Chapter VII: Stephen Butterworth"
+                    href="chapters/07-stephen-butterworth.html"
+                    target="_top"
+                    rel="next"
+                    hreflang="en-GB"
+                    type="text"
+                    charset="UTF-8"
+                  >
+                    Stephen Butterworth
+                  </a>
+                </h4>
+              </li>
+            </ol>
+          </menu>
+
+          <article>
+            <h4>Why <mark>Working-class</mark>?</h4>
+            <p>
+              Class struggle is hard to deny
+              when it's literally threatening your life.
+              <br/>
+              The word <b class="small-caps Achtung">Anarchy</b>
+              used to haunt the rich in the form of night terrors.
+              <br/>
+              Now they print it on T-shirts
+              and make profit out of it.
+            </p>
+            <p>
+              Check mate in one move.
+              <br/>
+              Discredit the cause,
+              erase the record of deaths by Bourgeoisie,
+              <br/>
+              hijack the dream,
+              trademark the fight,
+              feed sheep to the sheep.
+              <br/>
+              That's what the system does.
+              <br/>
+              It has no self-respect.
+              <br/>
+              It makes movies about Mandela
+              filmed with cameras
+              built by slave-children in China.
+              <br/>
+              It swallows everything
+              and shits it out as commodities.
+              <br/>
+              Even its enemies.
+              Especially its enemies.
+              <br/>
+              <cite><b>Ungeheure Waarensammlung</b></cite>.
+              <br/>
+              You think brain rot is fun?
+              <br/>
+              Good.
+              <br/>
+              Produce, consume, repeat.
+            </p>
+            <p>
+              Meanwhile your leaders
+              are focused on transhumanism
+              and eternal life...
+              <br/>
+              Still taking <cite>Übermensch</cite> literally.
+              <br/>
+              Still profaning <span class="small-caps">Zarathustra</span>
+              while making sure you never read it.
+            </p>
+            <p>
+              If the system wants to eat us so bad —
+              <br/>
+              — let us become poison.
+            </p>
+            <p>
+              Billionaires kill?
+              <br/>
+              Kill billionaires.
+            </p>
+            <p>
+              My race is human.
+              <br/>
+              My gender is irrelevant.
+            </p>
+            <p>
+              My flag is black.
+              <br/>
+              My frontiers are not.
+              <br/>
+              My nation is Working-class.
+            </p>
+          </article>
+
+
+          <footer>
+            &COPY; &nbsp; No, thanks.
+          </footer>
+
+
+        </main><!-- End Main -->
+      </wc-index-wrap>
+
+
+
+    </body>
+
+
+</html>

@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <head>
+    <title>VI: Ones and zeroes (part B) | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- Style -->
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="../../assets/css/main.css"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="../../assets/javascript/layout.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      defer
+      src="../../assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
+
+
+
+  <body>
+
+
+    <nav>
+
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="../../"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
+        </button>
+        <menu>
+          <!-- I. Analytic signals -->
+          <li>
+            <h3>
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals
+            </h3>
+            <!-- part A -->
+            <a
+              href="../01/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#1</wc-caps></cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../01/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Geburt der Tragödie</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../01/C.html"
+            >
+              <em>part <wc-caps>c</wc-caps></em>:
+              <cite>Swiß Tome I</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../01/D.html"
+            >
+              <em>part <wc-caps>d</wc-caps></em>:
+              <cite>Swiß Tome II</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../01/E.html"
+            >
+              <em>part <wc-caps>e</wc-caps></em>:
+              <cite>Cardinal sin</cite>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </h3>
+            <!-- part A -->
+            <a
+              href="../02/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#2</wc-caps></cite>
+            </a>
+          </li>
+          <!-- III.  =  I + II -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </h3>
+            <!-- part A -->
+            <a
+              href="../03/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#3</wc-caps></cite>
+            </a>
+          </li>
+          <!-- IV. Bode plots -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots
+            </h3>
+            <!-- part A -->
+            <a
+              href="../04/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Logarithms</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../04/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Patent Applied For</cite>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../05/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Polynomials</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../05/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Infinitic</cite>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../06/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Digital</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../06/B.html"
+              class="current"
+            >
+              <em>part<wc-caps>b</wc-caps></em>:
+              <cite>Signal</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../06/C.html"
+            >
+              <em>part<wc-caps>c</wc-caps></em>:
+              <cite>Processing</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../06/D.html"
+            >
+              <em>part<wc-caps>d</wc-caps></em>:
+              <cite>Happy together</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../06/E.html"
+            >
+              <em>part<wc-caps>e</wc-caps></em>:
+              <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </h3>
+            <!-- part A -->
+            <a
+              href="../07/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Eponymous</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../07/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Post-apocalupsis trigonometry</cite>
+            </a>
+          </li>
+        </menu>
+      </div>
+
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
+
+
+
+    <!--  ======  ..C..O..S..M..I..C.. ..W..R..A..P..  ======  -->
+    <wc-cosmic-wrap style="--sectionOffset: 2">
+
+
+      <!-- ==== .L.E.F.T. .P.A.N.E.L. ==== -->
+      <aside>
+        <!-- Side-bar header -->
+        <header>
+          <!-- chapter title -->
+          <h2>
+            <em>Chapter VI</em>
+            <br/>
+            Ones and zeroes
+            <br/>
+            <small>part <span class="smallCaps">b</span></small>
+          </h2>
+          <!-- arrow -->
+          <button onclick="toggleSidebar()" title="(collapse side bar)">
+            <span>&xlarr;</span>
+          </button>
+        </header>
+        <details id="OG">
+          <summary>ASCII version</summary>
+          <menu>
+            <li>
+              <a
+                title="GitHub | antoineportes / Working-class-filter-design / Chapter 06: Ones and zeroes, part B"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 06_ Ones and zeroes, part B"
+              >view on GitHub</a>
+            </li>
+            <li>
+              <a
+                title="(new tab, just in case)
+(( right click, save as... for direct download ))"
+                target="_blank"
+                rel="noopener"
+                href="https://raw.githubusercontent.com/antoineportes/Working-class-filter-design/refs/heads/main/Chapter 06_ Ones and zeroes, part B"
+              >download raw text</a>
+            </li>
+          </menu>
+        </details>
+        <!-- Sections list -->
+        <nav>
+          <ul>
+            <!-- top -->
+            <li>
+              <a href="#top">
+                &uparrow; (Top)
+              </a>
+            </li>
+            <!-- #03  Vaticinium ex eventu (1/2) -->
+            <li>
+              <a
+                href="#03"
+                data-target="03"
+                title="Vaticinium ex eventu (1/2)"
+              >
+                Vaticinium ex eventu
+                <span class="smallCaps">(1/2)</span>
+              </a>
+            </li>
+            <!-- #04  Commercial break -->
+            <li>
+              <a
+                href="#04"
+                data-target="04"
+                title="Commercial break"
+              >
+                Commercial break
+              </a>
+            </li>
+            <!-- #05  Vaticinium ex eventu (2/2) -->
+            <li>
+              <a
+                href="#05"
+                data-target="05"
+                title="Vaticinium ex eventu (2/2)"
+              >
+                Vaticinium ex eventu
+                <span class="smallCaps">(2/2)</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="handle"></div>
+      </aside>
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <main>
+
+
+        <!-- == CHAPTER == -->
+        <wc-chapter id="top">
+          <!-- = Chapter title = -->
+          <h2>
+            <em>Chapter VI</em>:
+            Ones and zeroes
+            <br/>
+            <small>part <span class="smallCaps">b</span></small>
+          </h2>
+
+
+          <!-- section #03 -->
+          <section id="03">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Streaming through the starlit sky
+                <br/>
+                Travelling by telephone
+                <br/>
+                Hey ho, here we go
+                <br/>
+                Ever so high.</q>
+                <footer>
+                  — Syd Barrett (<cite>Flaming</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Vaticinium ex eventu
+              <span class="smallCaps">(1/2)</span>
+            </h3>
+
+            <wc-ppp>
+              <p class="s">
+                Let's express the process of sampling using grown-up maths.
+              </p>
+              <p>
+                <wc-popup>
+                  <span>Paul Dirac's delta function</span>
+                  <q class="actual-popup">
+                    Chapter
+                    <span class="small-caps">v</span>,
+                    part
+                    <span class="small-caps">b</span>,
+                    or <span class="small-caps">c</span>...
+                    <br/>
+                    Coming soon &nbsp;-ish.
+                  </q>
+                </wc-popup>
+                has the ability to collapse all terms in an integral,
+                <br/>
+                and only keep a unit-square at the origin.
+              </p>
+              <p class="zz">
+                Well not exactly a square,
+                a rectangle of horizontal side $dt$ (or $dx$ or whatever),
+                <br/>
+                and vertical side $ \; 1/dt \; $.
+              </p>
+              <p>
+                The area is $ \; dt(1/dt) \,=\, dt/dt \,=\, 1 \; $,
+                which indeed reduces to a unit-square.
+              </p>
+              <p class="n">
+                There are several ways of conceiving and defining it;
+                <br/>
+                so let's recall our definition:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \delta(t \le -dt) \;=\; 0
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \delta(0) \;=\; 1/dt
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \delta(t \gt 0) \;=\; 0
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \implies\;
+                  \left\{\;
+                    \begin{alignedat}{1}
+                      & \int\limits_{-dt}^0 \delta(t)dt
+                      \;=\; \delta(0)dt \;=\; dt/dt \;=\; 1
+                      \\[0.5em]
+                      & \int\limits_{-\infty}^{+\infty} \delta(t)dt
+                      \;=\;
+                      \int\limits_{-dt}^0 \delta(t)dt \;=\; 1
+                    \end{alignedat}
+                  \right.
+                $$
+              </wc-math>
+              <p>
+                Looks like the perfect sampler.
+              </p>
+              <p class="zz">
+                Thanks to our re-parametrised zero (Chapter <wc-caps>v</wc-caps>),
+                <br/>
+                we get the ready impulse at zero.
+              </p>
+              <p>
+                (Meaning: we can use this left Riemann sum,
+                <br/>
+                while keeping pretending to only ever use right Riemann sums.)
+              </p>
+              <p class="n">
+                ((Call it latency compensation.))
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Now if $ \, T \, $ is our sampling period,
+                <br/>
+                then we get samples at integer multiples of $ \, T \, $:
+                $ \; t \,=\, nT \; $.
+                <br/>
+                Not just zero.
+              </p>
+              <p class="n">
+                Since:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  t \;=\; nT
+                  \quad\iff\quad
+                  t \,-\, nT \;=\; 0
+                $$
+              </wc-math>
+              <p>
+                using $ \; t - nT \; $ instead of $ t $ in our Dirac sampler
+                will produce an impulse at $ \; t \,=\, nT \; $.
+              </p>
+              <p class="zz">
+                Now we need to define $ n $.
+              </p>
+              <p>
+                Well it's just any integer.
+                Or rather all integers.
+              </p>
+              <p class="zz">
+                Let's go brute-force:
+                <br/>
+                how do we know that $ t $ is an integer multiple of $ \, T \, $?
+              </p>
+              <p>
+                We test all of them:
+              </p>
+              <wc-math class="Z s hybrid">
+                $$
+                  \sum_{n=-\infty}^{+\infty} \delta(t-nT)
+                  \;=\;
+                  \left\{\;
+                    \begin{alignedat}{2}
+                      1/dt & \quad\text{if}\quad t \;=\; t \!\!\mod T
+                      \\[0.25em]
+                      0 & \quad\text{otherwise}
+                    \end{alignedat}
+                  \right.
+                $$
+              </wc-math>
+              <p>
+                This function is called a
+                <a
+                  title="Wikipedia.org | Dirac comb"
+                  target="_blank"
+                  rel="noopener"
+                  href="https://en.wikipedia.org/wiki/Dirac_comb"
+                >Dirac comb</a>,
+                <br/>
+                and notated:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \Sha_T(t) \;=\;
+                  \sum_{n=-\infty}^{+\infty} \delta(t-nT)
+                $$
+              </wc-math>
+              <p>
+                It has other names, amongst which: <cite>Sha function</cite>,
+                <br/>
+                after the cyrillic letter serving as its symbol,
+                <br/>
+                chosen for its visual resemblance with a comb.
+                <br/>
+                (Sometimes $ \text{III} $ is used instead of Ш.)
+                <br/>
+                ((Comb because in the time domain,
+                the impulse train looks like a comb.))
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <wc-comment>
+                <p>
+                  Since:
+                </p>
+                <wc-math class="Z s">
+                  $$
+                    t \;=\; nT
+                    \quad\iff\quad
+                    t/T \;=\; n
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \iff\quad
+                    t/T \,-\, n \;=\; 0
+                  $$
+                </wc-math>
+                <p>
+                  we could use the basic version:
+                  $ \; \Sha(t/T) \; $.
+                </p>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Now if $ \; x(t) \; $ is our analogue (pre-sampling) signal,
+                <br/>
+                and we multiply it with our Dirac comb,
+                <br/>
+                we get:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  x(t)\Sha(t/T)
+                  \;=\;
+                  x(t) \sum_{n=-\infty}^{+\infty} \delta(t/T-n)
+                $$
+              </wc-math>
+              <wc-math class="Z s hybrid">
+                $$
+                  \hphantom{ x(t)\Sha(t/T) }
+                  \;=\;
+                  \left\{\;
+                    \begin{alignedat}{2}
+                      x(t)/dt &
+                      \quad\text{if}\quad
+                      t/T \,\in\, \pm\mathbb{N}
+                      \\[0.25em]
+                      0 &
+                      \quad\text{if not}
+                    \end{alignedat}
+                  \right.
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \hphantom{ x(t)\Sha(t/T) }
+                  \;=\;
+                  \sum_{n=-\infty}^{+\infty} x(nT) \delta(t/T-n)
+                $$
+              </wc-math>
+              Since $ t $ is constant inside the infinite sum,
+              <br/>
+              Paul Dirac's delta function guarantees
+              that the output is always $ \; x(nT)/dt \; $ (if not zero),
+              <br/>
+              with $ \; nT \,=\, T\cdot\floor(t/T) \; $.
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #03 -->
+
+
+          <!-- section #04 -->
+          <section id="04">
+            <!-- section title -->
+            <h3>Commercial break</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+            <wc-ppp>
+              <wc-math class="Z s">
+                $$
+                  \begin{alignedat}{1}
+                    n \,\ge\, 1 \;\rightarrow\; &
+                    \\
+                    \vphantom{+} &
+                    \\
+                    n \,\le\, 0 \;\rightarrow\; &
+                  \end{alignedat}
+                  \left(
+                    \begin{gathered}
+                      e^{+j\pi\gamma/2A}
+                      \\ + \\
+                      e^{-j\pi\gamma/2A}
+                    \end{gathered}
+                  \right)
+                  \,+\,
+                  \left(
+                    \begin{gathered}
+                      e^{+3j\pi\gamma/2A}
+                      \\ + \\
+                      e^{-3j\pi\gamma/2A}
+                    \end{gathered}
+                  \right)
+                  \,+\,
+                  \left(
+                    \begin{gathered}
+                      e^{+5j\pi\gamma/2A}
+                      \\ + \\
+                      e^{-5j\pi\gamma/2A}
+                    \end{gathered}
+                  \right)
+                  \,+\,\cdots
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  \cdots\,+\,
+                  \left(
+                    \begin{gathered}
+                      e^{+j\pi\gamma(2A-3)/2A}
+                      \\ + \\
+                      e^{-j\pi\gamma(2A-3)/2A}
+                    \end{gathered}
+                  \right)
+                  \,+\,
+                  \left(
+                    \begin{gathered}
+                      e^{+j\pi\gamma(2A-1)/2A}
+                      \\ + \\
+                      e^{-j\pi\gamma(2A-1)/2A}
+                    \end{gathered}
+                  \right)
+                  \begin{alignedat}{1}
+                    & \;\leftarrow\; n \,\le\, A
+                    \\
+                    & \vphantom{+}
+                    \\
+                    & \;\leftarrow\; n \,\ge\, 1-A
+                  \end{alignedat}
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\;
+                  2\cos(\pi\gamma/2A) \,+\, 2\cos(3\pi\gamma/2A)
+                  \,+\, 2\cos(5\pi\gamma/2A) \,+\, \dots
+                $$
+              </wc-math>
+              <wc-math class="Z s">
+                $$
+                  =\;
+                  2\cos\!\left(
+                    \frac{\pi\gamma}{2A} (2-1)
+                  \right)
+                  \,+\,
+                  2\cos\!\left(
+                    \frac{\pi\gamma}{2A} (4-1)
+                  \right)
+                  \,+\,
+                  2\cos\!\left(
+                    \frac{\pi\gamma}{2A} (6-1)
+                  \right)
+                  \,+\, \dots
+                $$
+              </wc-math>
+              <p>
+                The sum initially had $ 2A $ terms.
+              </p>
+              <p class="zz">
+                We've grouped them by pairs, so now that's just $ A $ terms.
+              </p>
+              <p>
+                So:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  S(\gamma) \;=\;
+                  \exp\!\left( j\frac{\pi\gamma}{2A} \right)
+                  \sum_{k=1}^{A}
+                  2\cos\!\left( \frac{\pi\gamma}{2A} (2k-1) \right)
+                $$
+              </wc-math>
+              <p>
+                Let's define:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \theta \;=\; \pi\gamma/2A
+                $$
+              </wc-math>
+              <p>
+                Then:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  S(\gamma) \;=\;
+                  e^{j\theta}
+                  \sum_{k=1}^{A}
+                  2\cos\bigl(\, \theta(2k-1) \,\bigr)
+                $$
+              </wc-math>
+              <wc-comment class="y">
+                <h5>A few trigonometric identities</h5>
+                <p class="zz">
+                  Let's admit the angle sum identity.
+                  <br/>
+                  (We'll demonstrate it geometrically in the appendix to the next chapter.)
+                </p>
+                <p>
+                  It goes:
+                </p>
+                <wc-math class="Z s">
+                  $$
+                    \cos(a+b) \;=\;
+                    \cos(a)\cos(b) \,-\, \sin(a)\sin(b)
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \sin(a+b) \;=\;
+                    \cos(a)\sin(b) \,+\, \sin(a)\cos(b)
+                  $$
+                </wc-math>
+                <p>
+                  from which:
+                </p>
+                <wc-math class="N x s">
+                  $$
+                    \cos(a-b) \;=\;
+                    \cos(a)\cos(-b) \,-\, \sin(a)\sin(-b)
+                  $$
+                </wc-math>
+                <wc-math class="x s S">
+                  $$
+                    \hphantom{ \cos(a-b) } \;=\;
+                    \cos(a)\cos(b) \,+\, \sin(a)\sin(b)
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \implies\;
+                    \left\{\;
+                      \begin{alignedat}{1}
+                        & \cos(a)\cos(b) \;=\;
+                        \cos(a+b) \,+\, \sin(a)\sin(b)
+                        \\[0.25em]
+                        & \cos(a)\cos(b) \;=\;
+                        \cos(a-b) \,-\, \sin(a)\sin(b)
+                      \end{alignedat}
+                    \right.
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \implies\quad
+                    \cos(a+b) \,+\, \sin(a)\sin(b)
+                    \;=\;
+                    \cos(a-b) \,-\, \sin(a)\sin(b)
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \iff\quad
+                    2\sin(a)\sin(b) \;=\;
+                    \cos(a-b) \,-\, \cos(a+b)
+                  $$
+                </wc-math>
+                <p>
+                  and:
+                </p>
+                <wc-math class="N x s">
+                  $$
+                    \sin(a-b) \;=\;
+                    \cos(a)\sin(-b) \,+\, \sin(a)\cos(-b)
+                  $$
+                </wc-math>
+                <wc-math class="x s S">
+                  $$
+                    \hphantom{ \sin(a-b) } \;=\;
+                    \sin(a)\cos(b) \,-\, \cos(a)\sin(b)
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \implies\;
+                    \left\{\,
+                      \begin{alignedat}{1}
+
+                        &\left\{\;
+                          \begin{alignedat}{1}
+                          & \sin(a)\cos(b) \;=\; \sin(a+b) \,-\, \cos(a)\sin(b)
+                          \\[0.25em]
+                          & \sin(a)\cos(b) \;=\; \sin(a-b) \,+\, \cos(a)\sin(b)
+                          \end{alignedat}
+                        \right.
+
+                        \\[0.5em]
+
+                        &\left\{\;
+                          \begin{alignedat}{1}
+                          & \cos(a)\sin(b) \;=\; \sin(a+b) \,-\, \sin(a)\cos(b)
+                          \\[0.25em]
+                          & \cos(a)\sin(b) \;=\; \sin(a)\cos(b) \,-\, \sin(a-b)
+                          \end{alignedat}
+                        \right.
+
+                      \end{alignedat}
+                    \right.
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \implies\;
+                    \left\{\;
+                      \begin{alignedat}{1}
+                        & \sin(a+b) \,-\, \cos(a)\sin(b)
+                        \;=\;
+                        \sin(a-b) \,+\, \cos(a)\sin(b)
+                        \\[0.25em]
+                        & \sin(a+b) \,-\, \sin(a)\cos(b)
+                        \;=\;
+                        \sin(a)\cos(b) \,-\, \sin(a-b)
+                      \end{alignedat}
+                    \right.
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \iff\;
+                    \left\{\;
+                      \begin{alignedat}{1}
+                        & 2\cos(a)\sin(b) \;=\; \sin(a+b) \,-\, \sin(a-b)
+                        \\[0.25em]
+                        & 2\sin(a)\cos(b) \;=\; \sin(a+b) \,+\, \sin(a-b)
+                      \end{alignedat}
+                    \right.
+                  $$
+                </wc-math>
+                <wc-math class="Z s">
+                  $$
+                    \iff\quad
+                    \frac{
+                      \sin(a+b) \,-\, \sin(a-b)
+                    }{ \sin(b) }
+                    \;=\;
+                    \frac{
+                      \sin(a+b) \,+\, \sin(a-b)
+                    }{ \sin(a) }
+                  $$
+                </wc-math>
+                <wc-math class="N x s">
+                  $$
+                    \hphantom{ \iff\quad }
+                    \;=\; 2\cos(a)
+                  $$
+                </wc-math>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #04 -->
+
+
+          <!-- section #05 -->
+          <section id="05">
+            <!-- top quotes -->
+            <header>
+              <!-- quote 1/4 -->
+              <blockquote>
+                <q class="oldSchool">τὸ μὲν γὰρ αὐτοῦ γέγονε καὶ οὐκ ἔστιν,
+                <br/>
+                τὸ δὲ μέλλει καὶ οὔπω ἔστιν.
+                <br/>
+                ἐκ δὲ τούτων καὶ ὁ ἄπειρος καὶ ὁ ἀεὶ λαμβανόμενος χρόνος σύγκειται.</q>
+                <footer>
+                  —
+                  <span class="oldSchool">Αριστοτέλης</span>
+                  (<cite class="oldSchool">Φυσικής ἀκρόασις</cite>,
+                  <span class="small-caps">iv, 10</span>)
+                </footer>
+              </blockquote>
+              <!-- quote 2/4 -->
+              <blockquote>
+                <q class="oldSchool">τὸ δὲ νῦν οὐ μέρος·
+                <br/>
+                μετρεῖ τε γὰρ τὸ μέρος, καὶ συγκεῖσθαι δεῖ τὸ ὅλον ἐκ τῶν μερῶν·
+                <br/>
+                ὁ δὲ χρόνος οὐ δοκεῖ συγκεῖσθαι ἐκ τῶν νῦν.</q>
+                <footer>
+                  — <cite>ad loc.</cite>
+                </footer>
+              </blockquote>
+              <!-- quote 3/4 -->
+              <blockquote>
+                <q class="oldSchool">ἔστω γὰρ ἀδύνατον ἐχόμενα εἶναι ἀλλήλων τὰ νῦν,
+                ὥσπερ στιγμὴν στιγμῆς.</q>
+                <footer>
+                  — <cite>ad loc.</cite>
+                </footer>
+              </blockquote>
+              <!-- quote 4/4 -->
+              <blockquote>
+                <q class="oldSchool">οὐδενὸς γὰρ διαιρετοῦ πεπερασμένου ἓν πέρας ἔστιν,
+                <br/>
+                οὔτε ἂν ἐφ' ἓν ᾖ συνεχὲς οὔτε ἂν ἐπὶ πλείω·
+                <br/>
+                τὸ δὲ νῦν πέρας ἐστίν, καὶ χρόνον ἔστι λαβεῖν πεπερασμένον.</q>
+                <footer>
+                  — <cite>ad loc.</cite>
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>
+              Vaticinium ex eventu
+              <span class="smallCaps">(2/2)</span>
+            </h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #05 -->
+
+
+        </wc-chapter>
+
+
+        <footer>
+          &COPY; &nbsp; No, thanks.
+        </footer>
+
+
+      </main><!-- End Main -->
+
+
+    </wc-cosmic-wrap>
+
+
+  </body>
+
+
+</html>

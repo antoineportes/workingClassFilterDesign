@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+  <head>
+    <title>VII: Stephen Butterworth | Working-class filter design</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="author" content="0im"/>
+    <link rel="canonical" href="https://www.antoineportes.com/workingClassFilterDesign/">
+    <!-- Style -->
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauInfant-Italic[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Ysabeau/YsabeauSC[wght].woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Unifont/unifont-17.0.05.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/Iosevka/IosevkaFixed-Extended.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="../../assets/fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    >
+    <link rel="stylesheet" type="text/css" href="../../assets/css/main.css"/>
+    <!-- Manifest -->
+    <link rel="manifest" href="../../site.webmanifest">
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../../assets/favicon/favicon.ico">
+    <link rel="icon" href="../../assets/favicon/favicon.svg" type="image/svg+xml">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon/apple-touch-icon.png">
+    <!-- ======== SCRIPTS ======== -->
+    <!-- #### Layout #### -->
+    <script
+      defer
+      src="../../assets/javascript/layout.js"
+    >
+    </script>
+    <!-- #### MathJax #### -->
+    <script
+      defer
+      src="../../assets/javascript/mathjax/config.js"
+    >
+    </script>
+  </head>
+
+
+
+  <body>
+
+
+    <nav>
+
+      <a
+        class="toIndex"
+        title="Home"
+        rel="home"
+        href="../../"
+      >
+        <h1>
+          Working-class filter design
+        </h1>
+      </a>
+
+      <div class="dropdown">
+        <button
+          onclick="toggleDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+        >
+          <svg
+            viewBox="0 0 120 120"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g>
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,20 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,60 h 80"
+              />
+              <path
+                style="stroke-width:12;stroke-linecap:round;stroke-linejoin:round;"
+                d="m 20,100 h 80"
+              />
+            </g>
+          </svg>
+          chapters
+        </button>
+        <menu>
+          <!-- I. Analytic signals -->
+          <li>
+            <h3>
+              <em>Chapter <wc-caps>i</wc-caps></em>:
+              Analytic signals
+            </h3>
+            <!-- part A -->
+            <a
+              href="../01/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#1</wc-caps></cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../01/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Geburt der Tragödie</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../01/C.html"
+            >
+              <em>part <wc-caps>c</wc-caps></em>:
+              <cite>Swiß Tome I</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../01/D.html"
+            >
+              <em>part <wc-caps>d</wc-caps></em>:
+              <cite>Swiß Tome II</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../01/E.html"
+            >
+              <em>part <wc-caps>e</wc-caps></em>:
+              <cite>Cardinal sin</cite>
+            </a>
+          </li>
+          <!-- II. RC -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>ii</wc-caps></em>:
+              $ RC $
+            </h3>
+            <!-- part A -->
+            <a
+              href="../02/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#2</wc-caps></cite>
+            </a>
+          </li>
+          <!-- III.  =  I + II -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iii</wc-caps></em>:
+              $ {}\;=\;{} $<wc-caps>i</wc-caps>$ {}+{} $<wc-caps>ii</wc-caps>
+            </h3>
+            <!-- part A -->
+            <a
+              href="../03/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Noobland <wc-caps>#3</wc-caps></cite>
+            </a>
+          </li>
+          <!-- IV. Bode plots -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>iv</wc-caps></em>:
+              Bode plots
+            </h3>
+            <!-- part A -->
+            <a
+              href="../04/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Logarithms</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../04/B.html"
+            >
+              <em>part <wc-caps>b</wc-caps></em>:
+              <cite>Patent Applied For</cite>
+            </a>
+          </li>
+          <!-- V. Poles and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>v</wc-caps></em>:
+              Poles and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../05/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Polynomials</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../05/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Infinitic</cite>
+            </a>
+          </li>
+          <!-- VI. Ones and zeroes -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vi</wc-caps></em>:
+              Ones and zeroes
+            </h3>
+            <!-- part A -->
+            <a
+              href="../06/A.html"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Digital</cite>
+            </a>
+            <!-- part B -->
+            <a
+              href="../06/B.html"
+            >
+              <em>part<wc-caps>b</wc-caps></em>:
+              <cite>Signal</cite>
+            </a>
+            <!-- part C -->
+            <a
+              href="../06/C.html"
+            >
+              <em>part<wc-caps>c</wc-caps></em>:
+              <cite>Processing</cite>
+            </a>
+            <!-- part D -->
+            <a
+              href="../06/D.html"
+            >
+              <em>part<wc-caps>d</wc-caps></em>:
+              <cite>Happy together</cite>
+            </a>
+            <!-- part E -->
+            <a
+              href="../06/E.html"
+            >
+              <em>part<wc-caps>e</wc-caps></em>:
+              <cite>Nerdland <wc-caps>#1</wc-caps></cite>
+            </a>
+          </li>
+          <!-- VII. Stephen Butterworth -->
+          <li class="chapTop">
+            <h3>
+              <em>Chapter <wc-caps>vii</wc-caps></em>:
+              Stephen Butterworth
+            </h3>
+            <!-- part A -->
+            <a
+              href="../07/A.html"
+              class="current"
+            >
+              <em>part <wc-caps>a</wc-caps></em>:
+              <cite>Eponymous</cite>
+            </a>
+            <!-- APPENDIX -->
+            <a
+              href="../07/appendix.html"
+            >
+              <em><wc-caps>Appendix</wc-caps></em>:
+              <cite>Post-apocalupsis trigonometry</cite>
+            </a>
+          </li>
+        </menu>
+      </div>
+
+      <button class="gitHub">
+        <a
+          href="https://github.com/antoineportes/Working-class-filter-design"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="original (GitHub repository)"
+          title="original (GitHub repository)"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 512 512"
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g transform="scale(4)">
+              <path
+                class="octoCat"
+                d="M 82.374999,128 C 90.249999,128 120,97.285025 120,70.18496 120,35.946913 94.843771,8.0000003 63.890627,8 32.937485,7.9999997 8.0000002,35.946913 8,70.18496 7.9999998,97.043069 37.75,128 45.625,128 Z"
+              />
+              <path
+                d="M 54.125061,93.559792 C 37.624947,91.494958 25.999934,79.235401 25.999934,63.362485 c 0,-6.452321 2.250058,-13.420951 6.000066,-18.066659 -1.624947,-4.258577 -1.374955,-13.291907 0.499984,-17.034309 4.999967,-0.645219 11.750008,2.064699 15.750008,5.807102 4.749975,-1.548525 9.749942,-2.322787 15.875005,-2.322787 6.125061,0 11.125028,0.774262 15.625011,2.193743 3.875004,-3.613359 10.750041,-6.323277 15.750008,-5.678058 1.749943,3.484315 1.999935,12.517644 0.374987,16.905265 4,4.903796 6.124927,11.485295 6.124927,18.195703 0,15.872916 -11.624877,27.874385 -28.374983,30.068263 4.249992,2.838962 7.125028,9.033332 7.125028,16.131002 v 13.42095 c 0,3.87145 3.125028,6.06519 6.875037,4.51667 C 110.25006,118.59508 128,95.23736 128,66.330625 128,29.810041 99.250025,3.2178539e-7 63.875003,0 28.499984,-3.2178539e-7 2.6122451e-7,29.810041 0,66.330625 -2.4816324e-7,94.979273 17.624947,118.72412 41.374955,127.62841 44.749975,128.91885 48,126.59606 48,123.11175 v -10.32391 c -1.749942,0.7744 -4,1.29058 -6.000066,1.29058 -8.249992,0 -13.124962,-4.64571 -16.624979,-13.29205 C 24,97.302194 22.500049,95.23736 19.625012,94.850229 c -1.499951,-0.129044 -2.000065,-0.774262 -2.000065,-1.548524 0,-1.54866 2.50005,-2.710053 5.000098,-2.710053 3.625013,0 6.74991,2.322921 9.999935,7.097674 2.500048,3.742404 5.124962,5.419974 8.249992,5.419974 3.125028,0 5.124962,-1.1614 8,-4.129537 2.125061,-2.193878 3.750008,-4.129534 5.250089,-5.419971 z"
+              />
+            </g>
+          </svg>
+        </a>
+      </button>
+
+    </nav>
+
+
+
+    <!--  ======  ..C..O..S..M..I..C.. ..W..R..A..P..  ======  -->
+    <wc-cosmic-wrap style="--sectionOffset: 0">
+
+
+      <!-- ==== .L.E.F.T. .P.A.N.E.L. ==== -->
+      <aside>
+        <!-- Side-bar header -->
+        <header>
+          <!-- chapter title -->
+          <h2>
+            <em>Chapter VII</em>
+            <br/>
+            Stephen Butterworth
+          </h2>
+          <!-- arrow -->
+          <button onclick="toggleSidebar()" title="(collapse side bar)">
+            <span>&xlarr;</span>
+          </button>
+        </header>
+        <details id="OG">
+          <summary>ASCII version</summary>
+          <menu>
+            <li>
+              <a
+                title="GitHub | antoineportes / Working-class-filter-design / Chapter 07: Stephen Butterworth"
+                target="_blank"
+                rel="noopener"
+                href="https://github.com/antoineportes/Working-class-filter-design/blob/main/Chapter 07_ Stephen Butterworth"
+              >view on GitHub</a>
+            </li>
+            <li>
+              <a
+                title="(new tab, just in case)
+(( right click, save as... for direct download ))"
+                target="_blank"
+                rel="noopener"
+                href="https://raw.githubusercontent.com/antoineportes/Working-class-filter-design/refs/heads/main/Chapter 07_ Stephen Butterworth"
+              >download raw text</a>
+            </li>
+          </menu>
+        </details>
+        <!-- Sections list -->
+        <nav>
+          <ul>
+            <!-- top -->
+            <li>
+              <a href="#top">
+                &uparrow; (Top)
+              </a>
+            </li>
+            <!-- #01  Meet Stephen -->
+            <li>
+              <a
+                href="#01"
+                data-target="01"
+                title="Meet Stephen"
+              >
+                Meet Stephen
+              </a>
+            </li>
+            <!-- #02  Meet Isaac? -->
+            <li>
+              <a
+                href="#02"
+                data-target="02"
+                title="Meet Isaac?"
+              >
+                Meet Isaac?
+              </a>
+            </li>
+            <!-- #03  Γνῶθι σεαυτόν -->
+            <li>
+              <a
+                href="#03"
+                data-target="03"
+                title="Γνῶθι σεαυτόν"
+              >
+                <wc-greek>Γνῶθι σεαυτόν</wc-greek>
+              </a>
+            </li>
+            <!-- #04  Life gives you lemons... -->
+            <li>
+              <a
+                href="#04"
+                data-target="04"
+                title="Life gives you lemons..."
+              >
+                Life gives you lemons...
+              </a>
+            </li>
+            <!-- #05  ... grow lemon trees. -->
+            <li>
+              <a
+                href="#05"
+                data-target="05"
+                title="... grow lemon trees."
+              >
+                ... grow lemon trees.
+              </a>
+            </li>
+            <!-- #06  That all you got? -->
+            <li>
+              <a
+                href="#06"
+                data-target="06"
+                title="That all you got?"
+              >
+                That all you got?
+              </a>
+            </li>
+            <!-- #07  That all you got? -->
+            <li>
+              <a
+                href="#07"
+                data-target="07"
+                title="That all you got?"
+              >
+                That all you got?
+              </a>
+            </li>
+            <!-- #08  That all you got? -->
+            <li>
+              <a
+                href="#08"
+                data-target="08"
+                title="That all you got?"
+              >
+                That all you got?
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div class="handle"></div>
+      </aside>
+
+
+      <!-- ==== .M.A.I.N. .W.I.N.D.O.W. ==== -->
+      <main>
+
+
+        <!-- == CHAPTER == -->
+        <wc-chapter id="top">
+          <!-- = Chapter title = -->
+          <h2>
+            <em>Chapter VII</em>:
+            Stephen Butterworth
+          </h2>
+
+
+          <!-- section #01 -->
+          <section id="01">
+            <!-- top quote -->
+            <header>
+              <blockquote>
+                <q>Whatever happened to
+                <br/>
+                All the heroes?
+                <br/>
+                All the Shakespearoes?</q>
+                <footer>
+                  — Hugh Cornwell
+                  (<cite>No more heroes</cite>)
+                </footer>
+              </blockquote>
+            </header>
+            <!-- section title -->
+            <h3>Meet Stephen</h3>
+
+            <wc-ppp>
+              <wc-comment>
+                <wc-ppp class="no-x-pad">
+                  <h4>
+                    <wc-caps>Edit</wc-caps>
+                    from the future:
+                  </h4>
+                  <wc-ppp>
+                    <p class="zz">
+                      Much of the mathematical maturity/confidence I have now
+                      <br/>
+                      came out of the writing of this chapter.
+                    </p>
+                    <p>
+                      Which means I didn't have it when I started it.
+                    </p>
+                    <p class="n">
+                      Reading it back now, I'm embarrassed with my past clumsiness
+                      <br/>
+                      (unnecessary cautiousness with
+                      $ \, + $/$ - \, $ signs, vague concept of moduli,
+                      <br/>
+                      slow progress, back and forth hesitations, ...)
+                    </p>
+                  </wc-ppp>
+                  <wc-ppp>
+                    The math starts being elegant and efficient
+                    at section
+                    <a href="#06" class="smallCaps">06</a>
+                    (until the next future?)
+                    <br/>
+                    and mature at section
+                    <a href="#07" class="smallCaps">07</a>.
+                    <br/>
+                    (You can safely skip <wc-caps>03</wc-caps>
+                    to <wc-caps>05</wc-caps> if you're in a hurry.)
+                  </wc-ppp>
+                  <wc-ppp>
+                    <p>
+                      I've corrected what was downright false
+                      in the first sections' demonstrations.
+                    </p>
+                    <p class="zz">
+                      But I'll leave them as untouched as possible
+                      as a record of the struggle of self-teaching.
+                    </p>
+                    <p>
+                      After all, that's all this book is about, no?
+                    </p>
+                  </wc-ppp>
+                  <wc-pp>
+                    (There are no wrong results:
+                    even the first ones are safe —
+                    <br/>
+                    — which I think makes the struggling's beginning interesting,
+                    <br/>
+                    if not mathematically, perhaps epistemically;
+                    at least psychologically.
+                    <br/>
+                    In fact even the clumsy first solution
+                    is indifferent to whether the order is odd or even,
+                    <br/>
+                    which is already an improvement over extant textbooks.)
+                  </wc-pp>
+                </wc-ppp>
+              </wc-comment>
+            </wc-ppp>
+
+            <div>
+
+              <figure class="portrait">
+                <img
+                  src="../../assets/png/Stephen_Butterworth.png"
+                  alt="fame without a face"
+                  loading="lazy"
+                >
+                <figcaption>
+                  <wc-caps>404</wc-caps>
+                  — Have you seen this man?
+                </figcaption>
+              </figure>
+
+              <wc-ppp>
+                <p>
+                  In <span class="smallCaps">1930</span>,
+                  <a
+                    title="Wikipedia.org | Stephen Butterworth"
+                    target="_blank"
+                    rel="noopener"
+                    href="https://en.wikipedia.org/wiki/Stephen_Butterworth"
+                  >Stephen Butterworth</a>
+                  asked himself a naïve question:
+                  <br/>
+                  what would the simplest low-pass filter be?
+                </p>
+                <p class="zz">
+                  He didn't know yet that <mark>simple</mark>
+                  would mean <mark>perfect</mark>.
+                </p>
+                <p>
+                  Nor could he know that his name
+                  was to become at least one mandatory chapter
+                  <br/>
+                  in every filter theory.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Source: I travelled through time and read his mind.
+                </p>
+                <p class="n">
+                  I'm trying to be poetic.
+                  Would you rather have me quote Aristotle again?
+                </p>
+              </wc-ppp>
+ 
+              <wc-ppp>
+                <p>
+                  Actual source:
+                </p>
+                <wc-pp>
+                  <p>
+                    <a
+                      title='PDF | Butterworth, Stephen — On the Theory of Filter Amplifiers
+  (in "Experimental Wireless & the Wireless Engineer" n° 85, October 1930)'
+                      target="_blank"
+                      rel="noopener"
+                      href="../../sources/Butterworth_Stephen__On_the_Theory_of_Filter_Amplifiers__1930.pdf"
+                    ><cite>On the Theory of Filter Amplifiers</cite>,
+                    S. Butterworth</a>
+                    <br/>
+                    (in <cite>Experimental Wireless & the Wireless Engineer</cite>
+                    n°&nbsp;<wc-caps>85</wc-caps>,
+                    October <wc-caps>1930</wc-caps>)
+                  </p>
+                </wc-pp>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  Stephen was so badass that he didn't even use the Laplace transform.
+                </p>
+                <p class="zz">
+                  This wasn't necessarily an act of rebellion:
+                  there was no standard method yet.
+                </p>
+                <p>
+                  No social norm in filter design. Complete creative Freedom.
+                </p>
+              </wc-ppp>
+
+              <wc-ppp>
+                <p>
+                  There were no digital filters in the late
+                  <wc-caps>1920</wc-caps>'s.
+                  Back then this was pure electronics.
+                </p>
+                <p class="zz">
+                  The problem was to be understood as <mark>design a circuit</mark>.
+                </p>
+                <p>
+                  The 6-page article is pretty short if you reduce it to its maths part.
+                </p>
+              </wc-ppp>
+
+            </div>
+
+            <wc-ppp>
+              <p>
+                I don't know that he used the term <mark>transfer function</mark> —
+                <br/>
+                — but he wrote
+                <mark>ratio of the output [...] to the input [...]</mark>.
+              </p>
+              <p class="n">
+                Nevertheless his method suggests
+                that he knew that the magnitude response of a filter of order $ N $
+                <br/>
+                is the absolute value of a ratio
+                of complex polynomials whose denominator is of degree $ N $.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                He defines $ \, \f_0 \, $ the cutoff frequency
+                and any frequency $ \, \f \, $ as $ \; \f \,=\, x\f_0 \; $.
+              </p>
+              <p class="zz">
+                So $ \; x \,=\, \f/\f_0 \; $.
+              </p>
+              <p>
+                That's our $ \; \omega/\omega_c \; $,
+                so we're in unit-cutoff normalisation.
+              </p>
+              <p class="n">
+                So our numerator is 1 (LP, remember?).
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Then he defines $ \, F \, $ the <mark>filter factor</mark>.
+              </p>
+              <p class="n">
+                He's focusing on magnitude so that's our
+                $ \; \left| H(jω) \right| \; $.
+                <br/>
+                (Or $ \; \left| H(jω') \right| \; $
+                if you accept my rejection of standard unit-cutoff notation.)
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                So our denominator is the square root of a polynomial
+                of degree $ \, 2N \, $ (he uses $ m $ for $ \, 2N \, $).
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                What's the simplest polynomial of degree $ D $?
+                I'd say: $ \; x^D \; $.
+                <br/>
+                (Monic monomial...)
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Ok, so the simplest magnitude response for a LP filter
+                of order $ N $ is:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \sqrt{ \frac{1}{x^{2N}} }
+                $$
+              </wc-math>
+              <p>
+                Except this is not a LP...
+              </p>
+              <p class="zz">
+                We want the magnitude to be 1 when
+                $ \; x \,=\, 0 \; $,
+                and 0 when $ \; x \,=\, \infty \; $.
+              </p>
+              <p>
+                We already have the second condition.
+              </p>
+              <p class="n">
+                Now:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  1 \;=\; \sqrt{ \, 1 \, } \;=\; \sqrt{ \, 1/1 \, }
+                  \;=\; \sqrt{ 1/(1+0) } \;=\; \sqrt{ 1/(1 \,+\, 0^{2N}) }
+                $$
+              </wc-math>
+              <p>
+                Ok so just add 1 to the denominator and we're good.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Stephen writes:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  F \;=\; (1 \,+\, x^m)^{-1/2}
+                $$
+              </wc-math>
+              <p>
+                which translates as:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \left| H(j\omega) \right|^{-2}
+                  \;=\; 1 \,+\, (\omega/\omega_c)^{2N}
+                $$
+              </wc-math>
+              <p>
+                which means:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  \left| H(j\omega) \right|
+                  \;=\;
+                  \sqrt{
+                    \frac{ {\omega_c}^{2N} }{
+                      {\omega_c}^{2N} \,+\, \omega^{2N}
+                    }
+                  }
+                  \;=\;
+                  \sqrt{
+                    \frac{1}{
+                      1 \,+\, (\omega/\omega_c)^{2N}
+                    }
+                  }
+                  \;=\; F
+                $$
+              </wc-math>
+              <wc-comment>
+                <p class="S">
+                  Notice that (assuming $ x $ is never negative):
+                </p>
+                <div class="fakeUL">
+                  <h5>
+                    If $ \; N \,=\, 1 \; $,
+                    we retrieve the magnitude response of a 1-pole $ RC $ low-pass.
+                  </h5>
+                  <wc-ppp>
+                    <p class="n">
+                      We already have one solution.
+                    </p>
+                  </wc-ppp>
+                  <h5>
+                    If $ \; x \,=\, 1 \; $
+                    (that is $ \; \omega \,=\, \omega_c \; $),
+                    $ \; F \:=\: (1+1)^{-1/2} \:=\: \sqrt{ \, 1/2 \,} \; $,
+                  </h5>
+                  <wc-ppp>
+                    <p class="zz">
+                      so any order will have the same magnitude at the cutoff frequency
+                      <br/>
+                      as a 1-pole $ RC $ low-pass.
+                    </p>
+                    <p>
+                      I'm finally allowed to tell you:
+                      I call this number
+                      <mark><b>the Butterworth constant</b></mark>.
+                    </p>
+                    <p class="zz">
+                      Not a standard name as far as I know,
+                      but people usually understand it.
+                    </p>
+                    <p>
+                      It's $ \; \left| \cos \right| \,=\, \left| \sin \right| \; $.
+                      <br/>
+                      (Isosceles right triangle; one per quadrant:
+                      $ \; \pi/4 \mod \pi/2 \; $).
+                    </p>
+                  </wc-ppp>
+                  <h5>
+                    If $ \; x \,\lt\, 1 \; $
+                    (that is $ \; \omega \,\lt\, \omega_c \; $),
+                    $ \, x^{2N} \, $ tends to zero when $ N $ tends to infinity.
+                  </h5>
+                  <wc-ppp>
+                    <p class="zz">
+                      Then $ \; 1 + x^{2N} \; $ tends to 1,
+                      and $ F $ tends to $ \; \sqrt{ \, 1/1 \, } \:=\: 1 \; $.
+                    </p>
+                    <p>
+                      I.e. the pass-band tends to ideal.
+                    </p>
+                    <p class="n">
+                      Indeed, any frequency under the cutoff has a gain of 1,
+                      <br/>
+                      so its magnitude is untouched.
+                    </p>
+                  </wc-ppp>
+                  <h5>
+                    If $ \; x \,\gt\, 1 \; $
+                    (that is $ \; \omega \,\gt\, \omega_c \; $),
+                    $ \, x^{2N} \, $ tends to infinity when $ N $ tends to infinity.
+                  </h5>
+                  <wc-ppp>
+                    <p class="n">
+                      Then $ \, 1 \,+\, x^{2N} \; $ tends to infinity,
+                      and $ F $ tends to $ \; \sqrt{ \, 1/\infty \, } \:=\: 0 \; $.
+                    </p>
+                    <p class="zz">
+                      I.e. the stop-band tends to ideal.
+                    </p>
+                    <p>
+                      Indeed, any frequency over the cutoff has a gain of 0,
+                      <br/>
+                      so its attenuation is total.
+                    </p>
+                  </wc-ppp>
+                  <h5>
+                    Infinite $ N $ means ideal pass-band,
+                    ideal stop-band and no transition-band.
+                  </h5>
+                  <wc-ppp>
+                    <p class="n">
+                      This looks like the formula for the
+                      <a
+                        title="Wikipedia.org | Low-pass filter — Ideal and real filters"
+                        target="_blank"
+                        rel="noopener"
+                        href="https://en.wikipedia.org/wiki/Low-pass_filter#Ideal_and_real_filters"
+                      >engineer's ideal filter</a>.
+                    </p>
+                  </wc-ppp>
+                  <wc-ppp>
+                    <p>
+                      Although it's a bit paradoxical
+                      since it means a gain at cutoff of $ \; \sqrt{ \, 1/2 \, } \; $,
+                      <br/>
+                      and yet no transition-band...
+                    </p>
+                    <p class="n">
+                      But paradoxes tend to show up when you use infinity as a number.
+                    </p>
+                  </wc-ppp>
+                  <wc-pp>
+                    <p>
+                      Still:
+                      <br/>
+                      the transition-band is as infinitesimal,
+                      <br/>
+                      the pass-band is as immaculate,
+                      <br/>
+                      the stop-band is as steep —
+                      <br/>
+                      — as the order is high.
+                    </p>
+                  </wc-pp>
+                </div>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Remember:
+                $ \; \left| z \right| \,=\, 0 \;\iff\; z \,=\, 0 $
+                <br/>
+                so the poles of the transfer function
+                are poles of the magnitude response.
+              </p>
+              <p class="zz">
+                Ok but the only solution to
+                $ \; \sqrt{ \, \xi \, } \,=\, 0 \; $ is $ \; \xi \,=\, 0 \; $.
+              </p>
+              <p>
+                So the poles of
+                $ \; \left| H(j\omega) \right| \; $ are the roots of
+                $ \; \left| H(j\omega) \right|^{-2} $
+                <br/>
+                which, if we keep Stephen's $ \; x \,=\, \omega/\omega_c \; $
+                gives
+                $ \; \left| H(j\omega) \right|^{-2} \:=\: 1 + x^{2N} \; $.
+              </p>
+              <p class="n">
+                Indeed the exponent $ \, -2 \, $ is $ 2 $ times $ \, -1 \, $,
+                where <mark>$ 2 $</mark> means <mark>square</mark>
+                or <mark>ignore the square root</mark>,
+                <br/>
+                and <mark>$ \, -1 \, $</mark> means <mark>inverse</mark>
+                or <mark>ignore the numerator</mark>.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                So we want the solutions to
+                $ \; f(x) \:=\: 1 + x^{2N} \:=\: 0 \; $.
+              </p>
+              <p class="zz">
+                But wait.
+              </p>
+              <p>
+                That's a $ 2N $<sup>th</sup>-degree polynomial:
+                it has $ \, 2N \, $ roots.
+              </p>
+              <p class="zz">
+                Our filter is of order $ N $: it has $ N $ poles.
+              </p>
+              <p>
+                We'll get twice too many solutions... Right. Good.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                When studying polynomials
+                (Chapter <wc-caps>v</wc-caps>, part <wc-caps>a</wc-caps>),
+                we've seen that:
+              </p>
+              <ol class="S">
+                <li>
+                  any polynomial can be expressed in terms of its roots;
+                </li>
+                <li>
+                  any polynomial of degree $ N $
+                  is a product of $ N $ polynomials of degree 1 (affine)
+                  <br/>
+                  (where $ N $ is a positive integer);
+                </li>
+                <li>
+                  if a polynomial is real,
+                  the complex conjugate of a root is also a root.
+                </li>
+              </ol>
+              <p>
+                Which means that any set of half the roots of $ \; f(x) $
+                <br/>
+                can be used to build the denominator
+                of an $ N $-pole filter's transfer function.
+              </p>
+              <p class="zz">
+                So if we don't like some root,
+                good news: we need to drop half of them anyway.
+              </p>
+              <p>
+                E.g. if we want a stable filter
+                we'll drop any $ \, r_n \, $ with
+                $ \; \Re(r_n) \,\gt\, 0 \; $.
+              </p>
+              <p class="n">
+                Just hope at least half of the roots have a negative real part then.
+              </p>
+              <wc-comment class="y">
+                <p>
+                  Of course if we want the ultimate unstable filter
+                  we could do the opposite.
+                </p>
+                <p class="zz">
+                  Dark-energy filter:
+                  <mark>Oh, so you have a stop-band? Cute. I have a black hole.</mark>
+                </p>
+                <p>
+                  Too late, I've just coined the name.
+                </p>
+                <p
+                  class="n"
+                  title="do What The Fuck you want to Public License..."
+                >
+                  (What's the book's license again?)
+                </p>
+              </wc-comment>
+              <wc-comment>
+                <h4>
+                  <wc-caps>Edit</wc-caps> from the future:
+                </h4>
+                <wc-ppp>
+                  <p>
+                    I've written Chapter <wc-caps>vii</wc-caps>
+                    before Chapter <wc-caps>v</wc-caps>.
+                  </p>
+                  <p class="n">
+                    I wasn't super clear on the polynomials-related theorems
+                    <br/>
+                    (notably the complex conjugate root theorem).
+                  </p>
+                </wc-ppp>
+                <wc-ppp>
+                  <p>
+                    I've just re-read
+                    <mark>hope at least half of the roots
+                    have a negative real part</mark>,
+                    <br/>
+                    and thought:
+                  </p>
+                  <blockquote class="N">
+                    <q><wc-caps><b>Dumb!</b></wc-caps> —
+                    they come in conjugate pairs...
+                    <br/>
+                    <wc-mono class="Achtung">[O-word_coming]</wc-mono>
+                    Obviously
+                    <wc-mono class="Achtung">[/O-word_coming]</wc-mono>
+                    exactly half of them &c.</q>
+                  </blockquote>
+                </wc-ppp>
+                <wc-pp>
+                  <p>
+                    Well: dumber.
+                  </p>
+                  <p class="zz">
+                    A polynomial with plenty of purely real roots
+                    can easily be built using the factored form.
+                  </p>
+                  <p>
+                    A polynomial of degree
+                    &nbsp;<wc-caps>10,000</wc-caps>&nbsp;
+                    can have
+                    &nbsp;<wc-caps>10,000</wc-caps>&nbsp;
+                    identical roots:
+                  </p>
+                  <wc-math class="N x s">
+                    $$
+                      P(x) \;=\; x^{10,000}
+                      \;=\;
+                      (x-0)(x-0)(x-0)
+                      \dots\!\dots\!\dots\!\dots
+                    $$
+                  </wc-math>
+                </wc-pp>
+              </wc-comment>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Ok so:
+                $ \; f(x) \:=\: 1 + x^{2N} \:=\: 0 \; $.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              <p>
+                Butterworth didn't solve the equation himself:
+                <br/>
+                he writes
+                <mark>see Todhunter's Trigonometry, p. <wc-caps>307</wc-caps></mark>.
+              </p>
+              <p class="zz">
+                The only work by Isaac Todhunter I could access online
+                <br/>
+                is called
+                <cite>Spherical Trigonometry
+                (for the Use of Colleges and Schools)</cite>.
+              </p>
+              <p>
+                It has 171 pages.
+              </p>
+              <p class="n">
+                I guess we're on our own now.
+              </p>
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #01 -->
+
+
+          <!-- section #02 -->
+          <section id="02">
+            <!-- section title -->
+            <h3>Meet Isaac?</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #02 -->
+
+
+          <!-- section #03 -->
+          <section id="03">
+            <!-- section title -->
+            <h3 class="oldSchool">Γνῶθι σεαυτόν</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #03 -->
+
+
+          <!-- section #04 -->
+          <section id="04">
+            <!-- section title -->
+            <h3>Life gives you lemons...</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #04 -->
+
+
+          <!-- section #05 -->
+          <section id="05">
+            <!-- section title -->
+            <h3>... grow lemon trees.</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+            <wc-ppp id="helloWorld">
+              <p>
+                Any low-pass Butterworth filter ever,
+                of <wc-caps><em><b>any</b></em></wc-caps> order,
+                <br/>
+                has the exact transfer function:
+              </p>
+              <wc-math class="Z s">
+                $$
+                  B(s) \;=\;
+                  \left(
+                    \frac{\omega_c}{s + \omega_c}
+                  \right)^{ \!(N \!\mod\! 2) }
+                  {\LARGE\prod}\limits_{n=0}^{
+                    \left\lfloor N/2 \right\rfloor - 1
+                  }
+                  \!\!\left(
+                    \frac{ {\omega_c}^2 }{
+                      s^2 + 2\sin\!\left(
+                        \pi\frac{ 2N - 1 - 2n }{2N}
+                      \right)\omega_c s + {\omega_c}^2
+                    }
+                  \right)^{
+                    \!\min( 1 \,\mathrel{,}\, N - 1 )
+                  }
+                $$
+              </wc-math>
+            </wc-ppp>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #05 -->
+
+
+          <!-- section #06 -->
+          <section id="06">
+            <!-- section title -->
+            <h3>That all you got?</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #06 -->
+
+
+          <!-- section #07 -->
+          <section id="07">
+            <!-- section title -->
+            <h3>That all you got?</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #07 -->
+
+
+          <!-- section #08 -->
+          <section id="08">
+            <!-- section title -->
+            <h3>That all you got?</h3>
+
+            <wc-ppp>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+              <br/>
+              All work and no play makes Jack a dull boy.
+            </wc-ppp>
+
+          </section><!-- end #08 -->
+
+
+        </wc-chapter>
+
+
+        <footer>
+          &COPY; &nbsp; No, thanks.
+        </footer>
+
+
+      </main><!-- End Main -->
+
+
+    </wc-cosmic-wrap>
+
+
+  </body>
+
+
+</html>

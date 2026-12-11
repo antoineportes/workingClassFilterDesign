@@ -43,6 +43,7 @@
   src:
     url('../fonts/Unifont/unifont-17.0.05.woff2')
     format('woff2');
+  size-adjust: 89%;
 }
 /*  Iosevka  (monospace2)  */
 @font-face
@@ -55,6 +56,7 @@
   src:
     url('../fonts/Iosevka/IosevkaFixed-Extended.woff2')
     format('woff2');
+  size-adjust: 74%;
 }
 /*  Garamond  (Ancient Greek)  */
 @font-face
@@ -66,6 +68,7 @@
   src:
     url('../fonts/EBGaramond/EBGaramond-VariableFont[wght].ttf')
     format('truetype');
+  size-adjust: 108%;
 }
 @font-face
 {
@@ -76,6 +79,7 @@
   src:
     url('../fonts/EBGaramond/EBGaramond-Italic-VariableFont[wght].ttf')
     format('truetype');
+  size-adjust: 108%;
 }
 /* Arabic and Farsi */
 :lang(ar), :lang(fa)
@@ -119,6 +123,7 @@
   --chapter-margin: 5vw;
   --V: 0.7071rem;
   --H: 1.618rem;
+  --H-: -1.618rem;
   --V-extra: 0px;
   --H-extra: 0px;
   --diagram-scale: 1.4142;
@@ -129,6 +134,7 @@
   /* ___________________________________________________________________________ */
   /*  COLOURS                                                                    */
   --collateral: rgba(255, 255, 255, .333);
+  --bilateral: rgba(255, 255, 255, .42);
   --black: #000000;
   --pink-R: 255;
   --pink-G: 110;
@@ -164,6 +170,8 @@
 html
 {
   background-color: var(--black);
+
+  --chapW: calc(100vw - var(--left-pan-width) - 1px);
 }
 html, body
 {
@@ -191,7 +199,8 @@ html, body
 /* #region .C.O.S.M.I.C. .W.R.A.P. */
 /* ___________________________________________________________________________ */
 /* #################         .C.O.S.M.I.C. .W.R.A.P.         ################# */
-wc-cosmic-wrap {
+wc-cosmic-wrap
+{
   position: relative;
   display: grid;
   grid-template-columns: var(--left-pan-width) 1fr;
@@ -200,15 +209,24 @@ wc-cosmic-wrap {
   margin-top: var(--navbar-height);
   overflow: hidden;
   transition: grid-template-columns 0.25s ease-in-out;
-}
-wc-cosmic-wrap:has(aside.collapsed)
+
+  &:has(aside.collapsed)
+  {
+    grid-template-columns: 0px 1fr;
+  }
+  &.is-resizing, &.is-resizing *
+  {
+    transition: none !important;
+  }
+  }
+/*wc-cosmic-wrap:has(aside.collapsed)
 {
   grid-template-columns: 0px 1fr;
 }
 wc-cosmic-wrap.is-resizing, wc-cosmic-wrap.is-resizing *
 {
   transition: none !important;
-}
+}*/
 /* #endregion */
 
 /* #endregion */
@@ -285,164 +303,232 @@ body > nav
   border-bottom: 1px solid var(--subliminal);
   box-sizing: border-box;
   z-index: 2000;
-}
-body > nav a:has(h1)
-{
-  display: block;
-  width: fit-content;
-  height: fit-content;
-  border: 1px solid transparent;
-  padding: 0;
-  cursor: pointer;
-  transition: border-bottom-color 0.2s ease;
-}
-body > nav a:has(h1):hover
-{
-  border-bottom-color: var(--pink);
-}
-body > nav h1
-{
-  display: inline-block;
-  margin: 0;
-  padding: 0;
-  font-size: 123.72%;
-  font-weight: 500;
-  text-decoration: none;
-  color: var(--pink);
-}
-body > nav .dropdown
-{
-  position: relative;
-  display: inline-block;
-}
-body > nav .dropdown button
-{
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 4px;
-  background-color: var(--chapter-bg);
-  border: 1px solid var(--subliminal);
-  padding: 0.45rem 1.2rem;
-  font-family: var(--vanilla);
-  font-size: 93.02%;
-  color: var(--collateral);
-  cursor: pointer;
-  transition: color 0.2s ease;
-}
-body > nav .dropdown button:hover,
-body > nav .dropdown:has(menu.show) button
-{
-  color: var(--lightGrey);
-}
-body > nav .dropdown button svg
-{
-  display: inline-block;
-  height: 16px;
-  width: 16px;
-  stroke: var(--collateral);
-  transition: stroke 0.2s ease;
-}
-body > nav .dropdown button:hover svg,
-body > nav .dropdown:has(menu.show) button svg
-{
-  stroke: var(--lightGrey);
-}
-body > nav .dropdown menu
-{
-  position: absolute;
-  top: calc(100% + 4px);
-  left: 50%;
-  transform: translateX(-50%) translateY(-16px);
-  width: fit-content;
-  background-color: var(--chapter-bg);
-  border: 1px solid var(--subliminal);
-  border-radius: 4px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, var(--inv-phi));
-  list-style: none;
-  padding: 0.5rem 0;
-  margin: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 0.2s ease,
-    transform 0.2s ease;
-}
-body > nav .dropdown menu.show
-{
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(-50%) translateY(0);
-}
-body > nav .dropdown menu li
-{
-  white-space: nowrap;
-}
-body > nav .dropdown menu li a
-{
-  display: block;
-  background-color: transparent;
-  padding: 0.5rem 1.25rem 0.75rem 1.25rem;
-  color: var(--collateral);
-  text-decoration: none;
-  /*font-size: var(--calibri-11);*/
-  font-weight: 333;
-}
-body > nav .dropdown menu li a:hover
-{
-  background-color: var(--subliminal);
-  color: var(--lightGrey);
-}
-body > nav .dropdown menu li a.current
-{
-  color: var(--yellow);
-  font-weight: 618;
-}
 
-button.gitHub
-{
-  display: block;
-  margin: 0;
-  background: none;
-  padding: 0;
-  border: none;
-  overflow: visible;
-}
-button.gitHub a
-{
-  display: flex;
-  border-radius: 4px;
-  padding: 4px;
-  align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  transform-origin: center center;
-  transition:
-    background-color 0.2s ease,
-    scale 0.2s ease;
-}
-button.gitHub a:hover
-{
-  background-color: var(--subliminal);
-  scale: 161.8%;
-}
-button.gitHub a svg
-{
-  display: block;
-}
-button.gitHub a svg path:not(.octoCat)
-{
-  fill: var(--black);
-}
-button.gitHub a svg path.octoCat
-{
-  fill: var(--yellow);
-  transition: fill 0.2s ease;
-}
-button.gitHub a:hover svg path.octoCat
-{
-  fill: var(--pink);
-}
+  /* W-CFD home link */
+  & a.toIndex
+  {
+    display: block;
+    width: fit-content;
+    height: fit-content;
+    border: 1px solid transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: border-bottom-color 0.2s ease;
+
+    &:hover
+    {
+      border-bottom-color: var(--pink);
+    }
+
+    & h1
+    {
+      display: inline-block;
+      margin: 0;
+      padding: 0;
+      font-size: 123.72%;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--pink);
+    }
+  }
+
+  /* DROP-DOWN */
+  & div.dropdown
+  {
+    position: relative;
+    display: inline-block;
+
+    /* Button, closed */
+    & button
+    {
+      /* common */
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 4px;
+      background-color: var(--chapter-bg);
+      border: 1px solid var(--subliminal);
+      padding: 0.45rem 1.2rem;
+      font-family: var(--vanilla);
+      font-size: 93.02%;
+      color: var(--collateral);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      & svg
+      {
+        display: inline-block;
+        height: 16px;
+        width: 16px;
+        stroke: var(--collateral);
+        transition: stroke 0.2s ease;
+      }
+
+      /* hover */
+      &:hover
+      {
+        color: var(--lightGrey);
+        & svg
+        {
+          stroke: var(--lightGrey);
+        }
+      }
+    }
+
+    /* Button, open */
+    &:has(menu.show) button
+    {
+      color: var(--lightGrey);
+      & svg
+      {
+        stroke: var(--lightGrey);
+      }
+    }
+
+    /* Menu */
+    & menu
+    {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      width: max-content;
+      max-width: 40vw;
+      overflow-x: hidden;
+      max-height: 75vh;
+      overflow-y: auto;
+      background-color: var(--chapter-bg);
+      border: 1px solid var(--subliminal);
+      border-radius: 4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, var(--inv-phi));
+      list-style: none;
+      padding: 0.5rem 0;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+
+      &.show
+      {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* list items */
+      & li
+      {
+        padding: 0.2rem 1.1rem 0.4rem;
+        box-sizing: border-box;
+        &.chapTop
+        {
+          border-top: 1px solid var(--subliminal);
+        }
+
+        & em
+        {
+          text-decoration-color: rgba(255, 255, 255, 0.2);
+        }
+
+        & h3
+        {
+          display: block;
+          margin: 0;
+          text-align: left;
+          font-weight: 444;
+          color: var(--bilateral);
+        }
+        &:has(a.current) h3
+        {
+          color: var(--yellow);
+        }
+
+        /* links */
+        & a
+        {
+          display: block;
+          margin: 0;
+          padding: 0 0 0 1.25ch;
+          line-height: 1.9;
+          background-color: transparent;
+          /*padding: 0.5rem 1.25rem 0.75rem 1.25rem;*/
+          color: var(--collateral);
+          text-decoration: none;
+          font-weight: 333;
+
+          &:hover
+          {
+            background-color: var(--subliminal);
+            color: var(--lightGrey);
+          }
+          &.current
+          {
+            color: var(--pink);
+            /*font-weight: 618;*/
+          }
+
+          & cite
+          {
+            font-style: italic;
+            font-size: 84%;
+            font-weight: 388.5;
+            &::before{ content: '\00A0\201C'; }
+            &::after{ content: '\201D'; }
+          }
+        }  /* end: & a */
+      }  /* end: & li */
+    }  /* end: & menu */
+  }  /* end: & div.dropdown */
+
+  /* GitHub button */
+  button.gitHub
+  {
+    display: block;
+    margin: 0;
+    background: none;
+    padding: 0;
+    border: none;
+    overflow: visible;
+
+    & a
+    {
+      display: flex;
+      border-radius: 4px;
+      padding: 4px;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      transform-origin: center center;
+      transition: background-color 0.2s ease, scale 0.2s ease;
+
+      &:hover
+      {
+        background-color: var(--subliminal);
+        scale: 161.8%;
+        & svg path.octoCat
+        {
+          fill: var(--pink);
+        }
+      }
+
+      & svg
+      {
+        display: block;
+        & path
+        {
+          fill: var(--black);
+          &.octoCat
+          {
+            fill: var(--yellow);
+            transition: fill 0.2s ease;
+          }
+        }  /* end: & path */
+      }  /* end: & svg */
+    }  /* end: & a */
+  }  /* end: & button.gitHub */
+}  /*end: body > nav */
+
+
+
 
 /* #endregion */
 
@@ -482,6 +568,10 @@ aside
       /*font-size: var(--calibri-11);*/
       font-weight: 400;
       color: var(--yellow);
+      & small
+      {
+        color: var(--pink);
+      }
     }
 
     & button
@@ -493,9 +583,7 @@ aside
       font-size: 116.28%;
       padding: 4px 8px;
       border-radius: 4px;
-      transition:
-        background-color 0.2s,
-        border 0.2s;
+      transition: background-color 0.2s, border 0.2s;
 
       &:hover
       {
@@ -509,41 +597,61 @@ aside
         transition: transform 0.25s ease;
       }
     }
-  }
+  }  /* end: & header */
 
-  & div#OG
+  & details#OG
   {
-    margin: 0;
-    background-color: rgba(0, 0, 0, 0.45);
-    padding: 8px 8px 4px 8px;
-    border-bottom: 1px solid var(--subliminal);
     font-family: var(--monospace2);
-    font-size: 0.707rem;
-    line-height: 125%;
+    font-size: 88%;
+    position: relative;
 
-    & h6
+    & > summary
     {
+      cursor: pointer;
+      list-style: none;
+      &::-webkit-details-marker
+      {
+        display: none;
+      }
+      border-bottom: 1px solid var(--subliminal);
+      padding: 0 0 0 1rem;
       font-family: inherit;
       font-size: inherit;
-      font-weight: 333;
       color: var(--collateral);
-      text-decoration: none;
-      text-align: left;
-      padding: 0;
-      margin: 0;
+      background-color: transparent;
+
+      &:hover
+      {
+        color: var(--lightGrey);
+        background-color: var(--subliminal);
+      }
+
+      &::after
+      {
+        content: '+';
+        position: absolute;
+        right: 1rem;
+        font-size: 175%;
+      }
     }
 
-    & menu
+    &[open] > summary::after
     {
-      display: flex;
+      content: '-';
+    }
+
+    & > menu
+    {
       margin: 0;
-      padding: 0;
-      justify-content: space-around;
+      background-color: rgba(0, 0, 0, 0.45);
+      padding: 8px 8px 8px 1rem;
+      border-bottom: 1px solid var(--subliminal);
 
       & li
       {
-        display: inline-block;
-        padding: 4px 0;
+        list-style: none;
+        line-height: 100%;
+        padding: 8px 0;
 
         & a
         {
@@ -559,10 +667,10 @@ aside
           {
             opacity: 100%;
           }
-        }
-      }
-    }
-  }
+        }  /* end: & a */
+      }  /* end: & li */
+    }  /* end: & menu */
+  }  /* end: details#OG */
 
   & nav
   {
@@ -575,7 +683,7 @@ aside
       list-style: none;
       padding: 0;
       margin: 0;
-      counter-reset: aside-counter;
+      counter-reset: aside-counter var(--sectionOffset, 0);
 
       & li
       {
@@ -633,10 +741,10 @@ aside
               -3px -3px 9px rgba(0,0,0,0.42);
             color: var(--sky);
           }
-        }
-      }
-    }
-  }
+        }  /* end: & a */
+      }  /* end: & li */
+    }  /* end: & ul */
+  }  /* end: & nav */
 
   & .handle
   {
@@ -650,7 +758,7 @@ aside
     background: transparent;
     transition: background 0.2s ease;
   }
-}
+}  /* end: aside */
 
 aside.collapsed
 {
@@ -671,13 +779,13 @@ aside.collapsed
     }
   }
 
-  & .handle
+  & div.handle
   {
     display: none;
   }
 }
 
-aside .handle:hover,
+aside div.handle:hover,
 wc-cosmic-wrap.is-resizing aside .handle
 {
   background: var(--subliminal);
@@ -744,7 +852,7 @@ wc-chapter
   background-color: var(--chapter-bg);
   padding: 0 0 1px 0;
   /*color:  var(--lightGrey);*/
-  counter-reset: h3-counter;
+  counter-reset: h3-counter var(--sectionOffset, 0);
 
   & h2
   {
@@ -757,6 +865,10 @@ wc-chapter
     font-size: 150.51%;
     font-weight: 500;
     color: var(--yellow);
+    & small
+    {
+      color: var(--pink);
+    }
   }
 }
 /* #endregion */
@@ -796,7 +908,8 @@ section
       font-weight: normal;
       text-indent: 1.5rem;
 
-      & .oldSchool
+      & .oldSchool,
+      wc-greek
       {
         font-weight: inherit;
       }
@@ -931,9 +1044,10 @@ section h4
 /*  Sub-sub-title  */
 section h5
 {
+  display: block;
   margin: 0;
   padding: 0;
-  /*font-size: 1.075rem;*/
+  font-size: inherit;
   font-style: italic;
   font-weight: 666;
   text-decoration: none;
@@ -1026,6 +1140,7 @@ section b /*  bold: GitHub's *[...]*  */
 {
   font-weight: 666;
 }
+
 section strong /*  super bold: GitHub's **[...]**  */
 {
   font-family: inherit;
@@ -1037,12 +1152,23 @@ section strong /*  super bold: GitHub's **[...]**  */
 .small-caps, .smallCaps
 {
   font-family: var(--small-caps);
+  --fontOverride: var(--small-caps);
 }
+
+wc-caps
+{
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-family: var(--small-caps);
+}
+
 cite, i
 {
   font-style: italic;
   text-decoration: none;
 }
+
 /* #region spoilers */
 wc-spoiler
 {
@@ -1067,9 +1193,8 @@ wc-spoiler
 
   &::before, &::after
   {
-    font-family: var(--monospace);
+    font-family: var(--monospace2);
     color: var(--crimson);
-    font-size: 88.37%;
     text-shadow: none;
   }
 
@@ -1080,20 +1205,35 @@ wc-spoiler
   }
 }
 /* #endregion */
+
 wc-ascii
 {
   display: inline;
   font-family: var(--monospace);
-  font-size: 91%;
 }
+wc-mono
+{
+  font-family: var(--monospace2);
+}
+.mono1
+{
+  font-family: var(--monospace);
+}
+.mono2
+{
+  font-family: var(--monospace2);
+}
+
 /* ancient Greek */
-.oldSchool
+.oldSchool,
+wc-greek
 {
   font-family: var(--oldSchool);
   font-weight: 440;
-  font-size: 112.5%;
+  /*font-size: 112.5%;*/
 }
-h3 .oldSchool
+h3 .oldSchool,
+h3 wc-greek
 {
   font-weight: 550;
 }
@@ -1114,6 +1254,7 @@ h3 .oldSchool
 {
   white-space: pre;
 }
+
 mark
 {
   all: unset;
@@ -1133,6 +1274,16 @@ mark
     content: '\201D';
   }
 }
+
+wc-num
+{
+  display: inline;
+  font-family: var(--small-caps);
+  color: var(--sky);
+  font-weight: inherit;
+  line-height: inherit;
+}
+
 wc-ppp blockquote > q
 {
   display: block;
@@ -1159,21 +1310,30 @@ wc-ppp blockquote > q
 }
 figure.portrait
 {
+  display: block;
   position: relative;
   float: right;
   padding: 0;
   box-sizing: content-box;
-  margin: 0 0 0.75rem 0.5rem;
+  margin: 0 var(--H) var(--H) 0.5rem;
   border-radius: 10px;
   overflow: clip;
   width: 300px;
-  height: 300px;
+  max-width: 30vw;
+  aspect-ratio: 1;
+
+  /*@property  and (width <= 850px)
+  {
+    position: relative;
+    float: unset;
+    margin-left: var(--lineHeight);
+  }*/
 
   & img
   {
     display: block;
-    width: 300px;
-    height: 300px;
+    width: 100%;
+    height: 100%;
   }
 
   &::after
@@ -1249,6 +1409,12 @@ hr
   background-color: rgba(255, 255, 255, 0.225);
   border: none;
   padding: 0;
+
+  &.fakePPP
+  {
+    display: inline-block;
+    width: auto;
+  }
 }
 
 /* #endregion */
@@ -1286,6 +1452,37 @@ wc-chapter ul
       color: var(--collateral);
       content: "⌗";
     }
+  }
+}
+
+div.fakeUL
+{
+  display: block;
+  margin: 0;
+  padding: 0;
+
+  & h5
+  {
+    position: relative;
+    margin-left: 3.5rem;
+    font-style: normal;
+    font-weight: inherit;
+    text-indent: -1rem;
+    &::before
+    {
+      position: absolute;
+      font-family: var(--monospace);
+      left: calc(-1rem - 0.5ch);
+      user-select: none;
+      color: var(--collateral);
+      content: "⌗";
+    }
+  }
+
+  & wc-pp, & wc-ppp
+  {
+    margin-left: 3.5rem;
+    padding-left: 0;
   }
 }
 /* #endregion */
@@ -1464,8 +1661,8 @@ wc-code
     white-space: pre;
     color: var(--pip-boy-3000);
     font-family: var(--monospace2);
-    font-size: 77%;
-    line-height: 125%;
+    font-size: 89%;
+    line-height: 120%;
   }
 }
 
@@ -1486,14 +1683,6 @@ mjx-container
     padding: 0 !important;
   }
 }
-/* Monospace hack (force Unifont) */
-/* Breaks if not Modern Latin... */
-[data-semantic-font="monospace"],
-[data-semantic-font="monospace"] *
-{
-  font-family: MJX-MM-ZERO, var(--monospace) !important;
-  font-size: 93.02%;
-}
 wc-math
 {
   display: block;
@@ -1504,6 +1693,11 @@ wc-math
   font-size: 107.98%;
 
   text-align: left;
+
+  &.compact
+  {
+    font-size: 100%;
+  }
 
   &.numbered
   {
@@ -1541,10 +1735,8 @@ wc-math
     & mjx-mtext,
     & mjx-mtext *
     {
-      font-family: MJX-MM-ZERO, var(--vanilla) !important;
-      /* MM-ZERO fixes line height but breaks if not Latin Modern */
       font-size: var(--calibri-11) !important;
-      font-weight: 400 !important;
+      line-height: 1;
     }
   }
 
@@ -1788,6 +1980,24 @@ wc-cosmic-wrap.is-resizing iframe.desmos
 wc-cosmic-wrap:has(#left-pan.collapsed) iframe.desmos
 {
   animation: desmos-shutter-collapse 0.35s ease-out forwards;
+}
+/* #endregion */
+
+
+/* #region .P.L.A.Y.E.R. */
+/* ___________________________________________________________________________ */
+/* #################              .P.L.A.Y.E.R.              ################# */
+/* iframe default override */
+iframe.player
+{
+  display:  block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 532px;
+  margin: var(--lineHeight) auto;
+  border: 1px solid var(--subliminal);
+  border-radius: 4px;
+  padding: 4px;
 }
 /* #endregion */
 
