@@ -31,7 +31,7 @@ window.MathJax =
   },
   output:
   {
-    font: 'mathjax-modern',
+    font: 'mathjax-newcm',
     fontPath: fontsPath,
     mtextInheritFont: true
   },
