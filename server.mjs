@@ -7,9 +7,11 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import os from "node:os";
 
 const root = process.cwd();
 const port = 4000;
+const host = "0.0.0.0";
 
 const mimeTypes =
 {
@@ -127,8 +129,21 @@ http.createServer
 ).listen
 (
   port,
+  host,
   () =>
   {
-    console.log( `Serving ${root} at http://localhost:${port}` );
+    const lanIps = Object.values( os.networkInterfaces() )
+      .flat()
+      .filter(
+        (iface) => iface && iface.family === "IPv4" && !iface.internal
+      )
+
+      console.log( `Serving ${root} at http://localhost:${port}` );
+      lanIps.forEach(
+        (ip) =>
+        {
+          console.log( `LAN: http://${ip}:${port}` );
+        }
+      )
   }
 );
